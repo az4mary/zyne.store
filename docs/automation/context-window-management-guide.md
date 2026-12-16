@@ -1,442 +1,616 @@
-# Context Window Management for Long-Horizon Projects — Operational Playbook
+# Context Window Management & Long-Horizon Systems — Chief Architect Consultation Handbook
 
-> **Author:** Hannah Lindholm, Principal AI Systems Architect  
-> **Scope:** End-to-end operational reference synthesized up to 2 levels deep from [Anthropic Claude Context Windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) (plus Compaction, Context Editing, Task Budgets, Tool Context, Memory Tool, Prompt Caching, *Effective Context Engineering*, and *Effective Harnesses for Long-Running Agents*), [Google Developers Blog — ADK Context-Aware Multi-Agent Architecture](https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/) (plus `google/adk-python`), [Google AI Studio — Long Context](https://aistudio.google.com/docs/long-context) (plus Context Caching, Long Decode, and Token Counting), and [Redis — Context Window Management Developer Guide](https://redis.io/blog/context-window-management-llm-apps-developer-guide/) (plus Agent Memory Server, LangCache, and cited long-context/RAG research).  
-> **Use this doc to:** Architect, run, and govern complex, lengthy AI-assisted projects and production multi-agent systems from kickoff to final delivery **without context rot, instruction drift, latency spirals, or cross-session amnesia**.
+> **Author:** Hannah Lindholm, Chief Context Engineering & Long-Horizon Systems Architect  
+> **Role & Consultation Scope:** Master technical reference and AI-to-AI advisory handbook for managing context windows across **all classes of complex, lengthy projects**—from multi-week software migrations and deep multi-source research to massive data pipelines, multimodal production suites, and high-concurrency enterprise multi-agent systems—from Day 0 to final delivery **without context rot, instruction drift, cache collapse, or cross-session amnesia**.  
+> **Research Depth:** Synthesized 2+ levels deep across Anthropic (Context Windows, Compaction, Context Editing, Task Budgets, Tool Context, Memory Tool, Prompt Caching, *Effective Context Engineering*, *Effective Harnesses*, *Multi-Agent Research System*, *Code Execution with MCP*, *Contextual Retrieval*), Google (ADK Context-Aware Multi-Agent Architecture, `google/adk-python`, AI Studio Long Context, Caching, Long Decode, Tokens, DeepMind *Titans* & *CaMeL*), OpenAI (Responses API, `previous_response_id`, Compaction, Prompt Caching, `configuration_update`), Redis (Context Management, Agent Memory Server, LangCache), landmark engineering systems (Manus AI, Cognition/Devin, LangChain/LangGraph, Drew Breunig, Letta/MemGPT + Sleep-Time Compute, Zep/Graphiti, Mem0, Aider Repo Maps, MIT Recursive Language Models, RAPTOR, Microsoft GraphRAG, LongLLMLingua, vLLM/SGLang/LMCache/SnapKV/StreamingLLM), and empirical degradation benchmarks (Chroma *Context Rot*, *Lost in the Middle*, NoLiMa, RULER, BABILong, MRCR v2, LongBench v2, LoCoMo, LongMemEval, RAGAS, CoALA).
 
 ---
 
 ## Table of Contents
 
-1. [Why Context Degrades & The Unified Mental Model](#1-why-context-degrades--the-unified-mental-model)
-   - [1.1 Three Physical Failure Forces](#11-three-physical-failure-forces)
-   - [1.2 The Compiler & Budget Thesis](#12-the-compiler--budget-thesis)
-   - [1.3 Frontier Model Context Mechanics (Claude vs. Gemini)](#13-frontier-model-context-mechanics-claude-vs-gemini)
-   - [1.4 Token Budget Accounting Model](#14-token-budget-accounting-model)
-2. [Four-Tier Context Architecture (Separate Storage from Working View)](#2-four-tier-context-architecture-separate-storage-from-working-view)
-   - [2.1 Architectural Overview & Pipeline](#21-architectural-overview--pipeline)
+0. [AI-to-AI Consultation Intake & Routing Matrix](#0-ai-to-ai-consultation-intake--routing-matrix)
+1. [The Science of Context Degradation & Why Benchmarks Lie](#1-the-science-of-context-degradation--why-benchmarks-lie)
+   - [1.1 Four Canonical Context Failure Modes](#11-four-canonical-context-failure-modes)
+   - [1.2 Empirical Evidence: Context Rot & Benchmarks Beyond NIAH](#12-empirical-evidence-context-rot--benchmarks-beyond-niah)
+   - [1.3 Unified Mental Model: Compiler, Four Operations & Attention Budget](#13-unified-mental-model-compiler-four-operations--attention-budget)
+   - [1.4 Frontier Model & API Context Mechanics (Claude vs. Gemini vs. OpenAI)](#14-frontier-model--api-context-mechanics-claude-vs-gemini-vs-openai)
+   - [1.5 Token Budget Accounting Model](#15-token-budget-accounting-model)
+2. [Four-Tier Context Architecture & Memory Engineering](#2-four-tier-context-architecture--memory-engineering)
+   - [2.1 Architectural Overview & Compiler Pipeline](#21-architectural-overview--compiler-pipeline)
    - [2.2 Tier Breakdown & Lifecycle Rules](#22-tier-breakdown--lifecycle-rules)
-   - [2.3 Long-Term Memory Taxonomy (CoALA) & Decay](#23-long-term-memory-taxonomy-coala--decay)
+   - [2.3 Long-Term Memory Paradigms Compared (CoALA, Letta, Zep/Graphiti, Mem0, Redis)](#23-long-term-memory-paradigms-compared-coala-letta-zepgraphiti-mem0-redis)
+   - [2.4 Sleep-Time Compute, Bi-Temporal Facts & Memory Decay](#24-sleep-time-compute-bi-temporal-facts--memory-decay)
 3. [Start-to-Finish Project Execution Protocol (Zero-Degradation Multi-Session Harness)](#3-start-to-finish-project-execution-protocol-zero-degradation-multi-session-harness)
    - [3.1 Phase 0 — Initializer Session (Day-0 Scaffolding)](#31-phase-0--initializer-session-day-0-scaffolding)
    - [3.2 Phase 1 — Session Boot Sequence (< 5% Context Warmup)](#32-phase-1--session-boot-sequence--5-context-warmup)
-   - [3.3 Phase 2 — Single-Feature Incremental Execution Loop](#33-phase-2--single-feature-incremental-execution-loop)
-   - [3.4 Phase 3 — Clean-State Handoff & Context Reset](#34-phase-3--clean-state-handoff--context-reset)
+   - [3.3 Phase 2 — Single-Feature Incremental Loop & Attention Recitation](#33-phase-2--single-feature-incremental-loop--attention-recitation)
+   - [3.4 Phase 3 — Clean-State Handoff & Deliberate Context Reset](#34-phase-3--clean-state-handoff--deliberate-context-reset)
    - [3.5 Long-Horizon Failure Modes & Structural Fixes](#35-long-horizon-failure-modes--structural-fixes)
-4. [In-Session Hygiene: Pruning, Context Editing, Compaction & Budgets](#4-in-session-hygiene-pruning-context-editing-compaction--budgets)
-   - [4.1 Preventing Bloat at the Source (Prompts & Tools)](#41-preventing-bloat-at-the-source-prompts--tools)
-   - [4.2 Surgical Context Editing (Tool & Thinking Clearing)](#42-surgical-context-editing-tool--thinking-clearing)
-   - [4.3 Compaction Strategies Compared](#43-compaction-strategies-compared)
-   - [4.4 Advisory Task Budgets & Effort Calibration](#44-advisory-task-budgets--effort-calibration)
-5. [Multi-Agent Context Isolation & Handoff Engineering](#5-multi-agent-context-isolation--handoff-engineering)
-   - [5.1 Preventing Context Explosions](#51-preventing-context-explosions)
-   - [5.2 Agents-as-Tools vs. Scoped Agent Transfer](#52-agents-as-tools-vs-scoped-agent-transfer)
+4. [In-Session Hygiene: Production Laws, Pruning, Compaction & RLMs](#4-in-session-hygiene-production-laws-pruning-compaction--rlms)
+   - [4.1 Six Production Laws of Agent Context (Manus & Field Lessons)](#41-six-production-laws-of-agent-context-manus--field-lessons)
+   - [4.2 Prompt Altitude & Tool Context Ladder (Including Code Execution with MCP)](#42-prompt-altitude--tool-context-ladder-including-code-execution-with-mcp)
+   - [4.3 Surgical Context Editing (Tool & Thinking Clearing)](#43-surgical-context-editing-tool--thinking-clearing)
+   - [4.4 Compaction, Context Folding & Recursive Language Models (MIT RLM)](#44-compaction-context-folding--recursive-language-models-mit-rlm)
+   - [4.5 Advisory Task Budgets, Effort Calibration & Gemini Long Decode](#45-advisory-task-budgets-effort-calibration--gemini-long-decode)
+5. [Multi-Agent Context Architecture: When to Isolate vs. When to Stay Linear](#5-multi-agent-context-architecture-when-to-isolate-vs-when-to-stay-linear)
+   - [5.1 The Anthropic vs. Cognition Law (Parallel Reads vs. Linear Writes)](#51-the-anthropic-vs-cognition-law-parallel-reads-vs-linear-writes)
+   - [5.2 Delegation Patterns & Filesystem Artifact Bypass](#52-delegation-patterns--filesystem-artifact-bypass)
    - [5.3 Conversation Translation (Narrative Casting & Action Attribution)](#53-conversation-translation-narrative-casting--action-attribution)
-   - [5.4 Choosing Compaction vs. Note-Taking vs. Sub-Agents](#54-choosing-compaction-vs-note-taking-vs-sub-agents)
-6. [Long Context vs. RAG, Hybrid Retrieval & Caching Economics](#6-long-context-vs-rag-hybrid-retrieval--caching-economics)
-   - [6.1 Direct Long Context vs. Hybrid RAG vs. JIT Agentic Search](#61-direct-long-context-vs-hybrid-rag-vs-jit-agentic-search)
-   - [6.2 Static-to-Volatile Prefix Ordering & Query Placement](#62-static-to-volatile-prefix-ordering--query-placement)
-   - [6.3 Prefix Caching (Gemini & Claude) and Semantic Caching (Redis)](#63-prefix-caching-gemini--claude-and-semantic-caching-redis)
-   - [6.4 High-Precision RAG Infrastructure (Chunking, Hybrid Search & Indexing)](#64-high-precision-rag-infrastructure-chunking-hybrid-search--indexing)
-7. [Observability, Guardrails & Degradation Diagnostics](#7-observability-guardrails--degradation-diagnostics)
-   - [7.1 Pre-Flight Token Counting & Telemetry Metrics](#71-pre-flight-token-counting--telemetry-metrics)
-   - [7.2 Degradation Thresholds & Escalation Ladder](#72-degradation-thresholds--escalation-ladder)
-   - [7.3 Symptom-to-Root-Cause Diagnostic Table](#73-symptom-to-root-cause-diagnostic-table)
-8. [Ready-to-Use Templates & Operational Checklists](#8-ready-to-use-templates--operational-checklists)
-   - [8.1 Starter State Artifacts (`feature_list.json`, `progress.md`, `init.ps1`)](#81-starter-state-artifacts-feature_listjson-progressmd-initps1)
-   - [8.2 Cache-Friendly Request Envelope Pattern](#82-cache-friendly-request-envelope-pattern)
-   - [Checklist A — Day-0 Project Kickoff (Initializer)](#checklist-a--day-0-project-kickoff-initializer)
-   - [Checklist B — Every-Session Shift Handoff (Start & End)](#checklist-b--every-session-shift-handoff-start--end)
-   - [Checklist C — Mid-Session Context Hygiene & Emergency Recovery](#checklist-c--mid-session-context-hygiene--emergency-recovery)
-   - [Checklist D — Production Multi-Agent & RAG Context Audit](#checklist-d--production-multi-agent--rag-context-audit)
-9. [Appendix: 2-Level Source Documentation Map](#9-appendix-2-level-source-documentation-map)
+   - [5.4 Architecture Selection Matrix](#54-architecture-selection-matrix)
+6. [Advanced Retrieval, Repo Compression & Caching Infrastructure](#6-advanced-retrieval-repo-compression--caching-infrastructure)
+   - [6.1 Retrieval & Compression Paradigm Matrix (Long Context, Contextual Retrieval, RAG, RAPTOR, GraphRAG, LongLLMLingua)](#61-retrieval--compression-paradigm-matrix-long-context-contextual-retrieval-rag-raptor-graphrag-longllmlingua)
+   - [6.2 Repository-Scale Coding Context (Aider Repo Maps, AST/LSP & Hierarchical Instructions)](#62-repository-scale-coding-context-aider-repo-maps-astlsp--hierarchical-instructions)
+   - [6.3 Static-to-Volatile Prefix Ordering & Query-at-End Rule](#63-static-to-volatile-prefix-ordering--query-at-end-rule)
+   - [6.4 Caching Economics Across Cloud APIs, Semantic Caches & Self-Hosted Engines](#64-caching-economics-across-cloud-apis-semantic-caches--self-hosted-engines)
+   - [6.5 Emerging Neural-Memory Architectures (DeepMind Titans & Infini-Attention)](#65-emerging-neural-memory-architectures-deepmind-titans--infini-attention)
+7. [Project-Archetype Consultation Blueprints (6 End-to-End Playbooks)](#7-project-archetype-consultation-blueprints-6-end-to-end-playbooks)
+   - [Blueprint 1 — Massive Software Build, Refactor & Codebase Migration](#blueprint-1--massive-software-build-refactor--codebase-migration)
+   - [Blueprint 2 — Deep Research, Legal, Financial & Due-Diligence Synthesis](#blueprint-2--deep-research-legal-financial--due-diligence-synthesis)
+   - [Blueprint 3 — Data Engineering, Analytics & Large-Dataset ETL](#blueprint-3--data-engineering-analytics--large-dataset-etl)
+   - [Blueprint 4 — Long-Form Writing, Documentation & Multi-Deliverable Creative Suites](#blueprint-4--long-form-writing-documentation--multi-deliverable-creative-suites)
+   - [Blueprint 5 — Multimodal Video, Audio & Visual Design Projects](#blueprint-5--multimodal-video-audio--visual-design-projects)
+   - [Blueprint 6 — High-Concurrency Production Multi-Agent & Enterprise SaaS Systems](#blueprint-6--high-concurrency-production-multi-agent--enterprise-saas-systems)
+8. [Context Security, Prompt Injection Defense & Multi-Tenant Governance](#8-context-security-prompt-injection-defense--multi-tenant-governance)
+   - [8.1 CaMeL Architecture (Separating Control Flow from Data Flow)](#81-camel-architecture-separating-control-flow-from-data-flow)
+   - [8.2 MCP Boundary PII Tokenization & Zero Data Retention (ZDR)](#82-mcp-boundary-pii-tokenization--zero-data-retention-zdr)
+   - [8.3 Multi-Tenant Prefix & Semantic Cache Isolation](#83-multi-tenant-prefix--semantic-cache-isolation)
+9. [Observability, Stress-Testing & Degradation Diagnostics](#9-observability-stress-testing--degradation-diagnostics)
+   - [9.1 Pre-Flight Token Counting & 8 Production Telemetry Metrics](#91-pre-flight-token-counting--8-production-telemetry-metrics)
+   - [9.2 Escalation Ladder (Green / Yellow / Orange / Red)](#92-escalation-ladder-green--yellow--orange--red)
+   - [9.3 Stress-Testing Your Own Context Pipeline](#93-stress-testing-your-own-context-pipeline)
+   - [9.4 Symptom-to-Root-Cause Diagnostic Table](#94-symptom-to-root-cause-diagnostic-table)
+10. [Ready-to-Use Templates & Operational Checklists](#10-ready-to-use-templates--operational-checklists)
+    - [10.1 Starter Project State Artifacts (`feature_list.json`, `progress.md`, `init.ps1`)](#101-starter-project-state-artifacts-feature_listjson-progressmd-initps1)
+    - [10.2 AI-to-AI Consultation Brief Template (`CONSULTATION-BRIEF.md`)](#102-ai-to-ai-consultation-brief-template-consultation-briefmd)
+    - [10.3 Cache-Friendly Request Envelope Pattern](#103-cache-friendly-request-envelope-pattern)
+    - [Checklist A — Day-0 Project Kickoff (Initializer)](#checklist-a--day-0-project-kickoff-initializer)
+    - [Checklist B — Every-Session Shift Handoff (Start & End)](#checklist-b--every-session-shift-handoff-start--end)
+    - [Checklist C — Mid-Session Context Hygiene & Emergency Recovery](#checklist-c--mid-session-context-hygiene--emergency-recovery)
+    - [Checklist D — Production Multi-Agent & RAG Context Audit](#checklist-d--production-multi-agent--rag-context-audit)
+    - [Checklist E — Context Security & Multi-Tenant Readiness](#checklist-e--context-security--multi-tenant-readiness)
+11. [Verified Source Compendium (2-Level Primary Sources + Extended Frontier Research)](#11-verified-source-compendium-2-level-primary-sources--extended-frontier-research)
 
 ---
 
-## 1. Why Context Degrades & The Unified Mental Model
+## 0. AI-to-AI Consultation Intake & Routing Matrix
 
-Modern frontier models advertise **1M–2M token context windows**. Treating that capacity as a dumping ground for raw logs, full repositories, and infinite chat history is the single fastest way to derail a complex project. Every major provider and infrastructure benchmark agrees on the same operational law: **context capacity is not the same as effective reasoning capacity**.
+When another AI agent consults this handbook for a specific project, run the **6-Question Diagnostic Intake** first, then follow the exact route prescribed below.
 
-### 1.1 Three Physical Failure Forces
+### 6-Question Consultation Intake
+1. **Archetype & Coupling:** Is the work primarily *coupled writes* (codebase/architecture edits), *parallel read/synthesis* (research/legal/audit), *structured data/ETL*, *long-form authoring*, *multimodal media*, or *live multi-user SaaS*?
+2. **Corpus Scale:** Does the working knowledge fit under 200K tokens (direct + cached), 200K–2M tokens (hybrid/Files API/RLM), or > 2M tokens (Contextual Hybrid RAG / RAPTOR / GraphRAG)?
+3. **Horizon & Turn Count:** Will execution span < 15 turns (single window), 15–100 turns (in-session editing + compaction), or hours/days/weeks (mandatory Phase-0 multi-session harness + Git/file state)?
+4. **Temporal Volatility:** Do facts, requirements, or user states change and supersede older facts over time? (If yes → bi-temporal tracking or explicit `SUPERSEDED` ledger to prevent Context Clash.)
+5. **Tool Surface:** How many tools/MCP servers are attached? (≥ 10 tools → Tool Search `defer_loading`, Logit Masking, or Code Execution with MCP.)
+6. **Trust & Tenancy:** Does context ingest untrusted external content (web pages, emails, user uploads) or serve multiple tenants? (If yes → Section 8 CaMeL + ACL/cache isolation is mandatory.)
 
-| Failure Force | Mechanism | Observed Production Impact |
-| :--- | :--- | :--- |
-| **1. Attention Dilution & Context Rot** | Transformer self-attention computes pairwise relationships across all `n` tokens (`O(n²)` interactions). Models also train disproportionately on shorter sequences and rely on positional interpolation at extreme lengths. | **Lost-in-the-Middle** (Liu et al., 2023): models attend strongly to start/end tokens and miss mid-context facts. **Effective context length** (RULER, 2024) is consistently shorter than advertised limits. Single-needle recall can reach ~99%, but multi-needle cross-document synthesis degrades sharply as irrelevant tokens accumulate. |
-| **2. Cost & Latency Spirals** | Every turn re-sends prior turns, system prompts, tools, and unpruned tool outputs unless explicitly cached or pruned. | Benchmarks show **> 7× latency increases** by 15,000 words of unoptimized context. Retrieving 10 mediocre 500-token chunks instead of 3 crisp chunks adds 3,500 wasted input tokens per turn—compounding across hundreds of agent turns. |
-| **3. Hard Limits & Truncation Cliffs** | Unbounded transcripts, raw JSON/CSV tool responses, preserved thinking blocks, and multimodal files eventually hit window or request-size ceilings. | Requests fail with HTTP `400 invalid_request_error` ("prompt is too long"), truncate mid-edit (`stop_reason: "model_context_window_exceeded"`), or leave half-finished code without documentation. |
+### Instant Consultation Routing Table
 
-### 1.2 The Compiler & Budget Thesis
+| Consulting Agent's Project Profile | Go First To | Primary Architecture | Target Working Ceiling | Non-Negotiable Safeguards |
+| :--- | :--- | :--- | :--- | :--- |
+| **Large codebase build / migration / refactor** | [Blueprint 1](#blueprint-1--massive-software-build-refactor--codebase-migration) + [Sec 3](#3-start-to-finish-project-execution-protocol-zero-degradation-multi-session-harness) + [Sec 6.2](#62-repository-scale-coding-context-aider-repo-maps-astlsp--hierarchical-instructions) | AST Repo Map + Single-Writer Linear Loop + Parallel Read-Only Explorers | **80K–150K tokens** | `feature_list.json` (JSON), `progress.md`, `init.ps1`, single-feature shifts, E2E verification before `passes: true`. |
+| **Deep research / legal / financial due diligence** | [Blueprint 2](#blueprint-2--deep-research-legal-financial--due-diligence-synthesis) + [Sec 5](#5-multi-agent-context-architecture-when-to-isolate-vs-when-to-stay-linear) + [Sec 6.1](#61-retrieval--compression-paradigm-matrix-long-context-contextual-retrieval-rag-raptor-graphrag-longllmlingua) | Orchestrator-Worker Parallel Sub-Agents + Contextual Retrieval / RAPTOR / GraphRAG | **60K–120K per worker** | Filesystem artifact bypass (avoid "telephone game"), cached multi-needle fan-out, citation & contradiction ledger. |
+| **Data engineering / analytics / giant CSVs or DBs** | [Blueprint 3](#blueprint-3--data-engineering-analytics--large-dataset-etl) + [Sec 4.2](#42-prompt-altitude--tool-context-ladder-including-code-execution-with-mcp) + [Sec 4.4](#44-compaction-context-folding--recursive-language-models-mit-rlm) | Code Execution / Python REPL + Schema-Only Handles + MIT RLM Pattern | **40K–80K tokens** | **Zero-Row-Dump Rule:** never paste raw tables into chat; filter/aggregate in sandboxed code; return top-5 previews + summary stats. |
+| **Books / doc suites / brand & marketing systems** | [Blueprint 4](#blueprint-4--long-form-writing-documentation--multi-deliverable-creative-suites) + [Sec 6.3](#63-static-to-volatile-prefix-ordering--query-at-end-rule) | Cached Style Bible + Rolling Continuity Ledger + Isolated QA Sub-Agent | **50K–100K tokens** | Immutable static prefix (`style-bible.md`), entity/terminology registry, fresh-window editorial pass to avoid few-shot drift. |
+| **Video / audio / design / PDF-heavy workflows** | [Blueprint 5](#blueprint-5--multimodal-video-audio--visual-design-projects) + [Sec 1.4](#14-frontier-model--api-context-mechanics-claude-vs-gemini-vs-openai) + [Sec 6.4](#64-caching-economics-across-cloud-apis-semantic-caches--self-hosted-engines) | Gemini Files API URI Caching (Fixed Order) + Timestamp Chapter Index | **150K–500K cached** | Upload media once, keep URI ordering byte-identical, place variable questions at the very end, split multi-needle queries. |
+| **Production multi-agent SaaS / customer agents** | [Blueprint 6](#blueprint-6--high-concurrency-production-multi-agent--enterprise-saas-systems) + [Sec 2](#2-four-tier-context-architecture--memory-engineering) + [Sec 8](#8-context-security-prompt-injection-defense--multi-tenant-governance) | ADK / LangGraph Compiler + Redis State & LangCache + Zep Graphiti + Sleep-Time Compute | **32K–64K routine** | Static-to-volatile prefix lock, KV-cache hit rate > 70%, CaMeL control/data isolation, per-tenant cache keys & ZDR. |
 
-Across Anthropic's *Effective Context Engineering*, Google ADK's production architecture, Gemini's long-context optimization model, and Redis's developer guide, a single unified discipline emerges:
+---
 
-1. **Context is a compiled view, not a mutable string buffer (ADK Thesis):** Never append everything directly into one monolithic prompt. Separate **durable storage** (Session event logs, Artifacts, Long-Term Memory, Git/files) from the ephemeral **Working Context** compiled for a single LLM call through explicit, ordered transformations.
-2. **Minimize tokens while maximizing signal (Attention Budget):** Good context engineering means assembling **the smallest possible set of high-signal tokens** that maximize the probability of the exact behavior you want right now.
-3. **Scope by default; retrieve just-in-time (JIT):** Every model turn and every sub-agent starts with the *minimum* required context and pulls deeper detail on demand via targeted search, file handles, artifacts, or memory queries.
-4. **Never rely on a single context window for a multi-hour/multi-week project:** Design explicit external state artifacts and clean-state shift handoffs so session #40 performs at the exact same quality bar as session #1.
+## 1. The Science of Context Degradation & Why Benchmarks Lie
 
-### 1.3 Frontier Model Context Mechanics (Claude vs. Gemini)
+Modern frontier models advertise **1M–2M token context windows**. Treating that capacity as a dumping ground for raw logs, full repositories, and infinite chat history is the fastest way to derail a lengthy project. Across every frontier lab, infrastructure vendor, and academic benchmark, one engineering law holds universally: **advertised window size is not effective reasoning capacity**.
 
-Knowing the exact token accounting rules of your model family prevents silent overflow and broken prompt caches:
+### 1.1 Four Canonical Context Failure Modes
 
-| Dimension | Anthropic Claude (Messages API — 2026) | Google Gemini (Interactions / `generateContent` — 2026) |
-| :--- | :--- | :--- |
-| **Context Window** | **1M tokens default** on Claude Opus 4.6–5.5, Sonnet 4.6–5.5, Haiku 5.5, Fable/Mythos 5–5.2 (no beta header required; standard pricing except Haiku 5.5 > 100K surcharge). **200K** on earlier models. | **1M tokens (`1,048,576`)** on Gemini 4 (`gemini-4-neon`, `gemini-4-carbon`, `gemini-4-hydrogen`) and Gemini 3/2.5; up to 2M on legacy Pro tiers. |
-| **Output Budget** | Up to **128K `max_tokens`** per request (1M-window models). Output + thinking + input all share the context window. | **Gemini 4:** Unified 1M window **shared across input, thinking, and output**. Default `max_output_tokens` is 64K (65,536); **Long Decode** raises output up to `1,048,576 - input` via sequential 64K hops (32K non-streaming on Carbon). **Gemini 3 / 2.5:** Separate 1M input + 64K output budgets. |
-| **Thinking Token Retention** | **Preserved by default** on Opus 4.5+, Sonnet 4.6+, Haiku 5.5+, Fable/Mythos (carried into subsequent turns and billed as input). Earlier models auto-strip prior thinking after user turns. Tool-use loops require returning unmodified signed thinking blocks with tool results. | Thinking tokens (`total_thought_tokens`) share the output/window budget; tracked separately in `usage`. |
-| **Overflow Behavior** | Input > window → HTTP `400 invalid_request_error`. On Claude 4.5+, if `input + max_tokens > window`, request is accepted and stops cleanly with `stop_reason: "model_context_window_exceeded"`. | On Gemini 4, if `input + max_output_tokens > 1,048,576`, API automatically caps output to remaining space (`1,048,576 - input`). |
-| **Multimodal & Payload Limits** | Up to **600 images or PDF pages** per request (100 on 200K models); HTTP request-size limits may trigger before token limits. | Native text, PDF, image, audio, and video via **Files API** (upload once, pass lightweight URIs in fixed order across turns). Approx. 4 chars/token (~60–80 English words per 100 tokens). |
-| **Cache Occupancy Rule** | `input_tokens + cache_read_input_tokens + cache_creation_input_tokens` **all count 1:1** toward the context window. Caching lowers price/TTFT, *not* window occupancy. | `total_cached_tokens` **counts 1:1** toward both context window size and standard TPM limits (and at discounted rate toward spend-based rate limits). |
+Drew Breunig's taxonomy classifies every real-world long-context breakdown into four distinct failure modes—each requiring a *different* fix:
 
-### 1.4 Token Budget Accounting Model
+| Failure Mode | Exact Mechanism | Concrete Long-Project Example | Primary Countermeasures |
+| :--- | :--- | :--- | :--- |
+| **1. Context Poisoning** | A hallucination, wrong assumption, or malicious injection enters the context or persistent summary and gets recursively cited as ground truth. | An agent misreads a build error, writes a false diagnosis into `progress.md`, and spends 15 turns trying to "fix" a nonexistent bug. | Grounded E2E verification, Git diff ground truth, CaMeL provenance separation, quarantine & rollback. |
+| **2. Context Distraction** | Sheer token volume causes the model to over-attend to repetitive local history, drowning out pre-trained capabilities and core system instructions. | After 60 turns of verbose tool traces, a frontier model starts ignoring explicit formatting rules and repeats prior edits verbatim. | Context Pruning (`clear_tool_uses`), Compaction, `todo.md` end-of-prompt recitation, deliberate shift resets. |
+| **3. Context Confusion** | Superfluous, tangential, or irrelevant information (or bloated overlapping tool definitions) enters the window and degrades decision quality because the LLM tries to account for everything present. | Loading 60 MCP tools upfront or injecting 10 loosely related RAG chunks causes wrong tool selection and arithmetic/logic slips. | Tool Loadout (`defer_loading` / logit masking / Code Mode), high-precision top-*k* retrieval, Context Quarantine. |
+| **4. Context Clash** | Contradictory instructions, outdated specs, or mutated state facts coexist simultaneously inside the active window. | Session 1 specified REST v1; Session 9 switched to GraphQL; flat vector RAG retrieves *both* chunks and the agent generates hybrid broken code. | Bi-temporal memory (Zep/Graphiti edge invalidation), explicit `SUPERSEDED` markers, single-source-of-truth specs, Context Offloading. |
 
-Treat every LLM call like a financial budget divided into six explicit buckets. Track them separately so you immediately see which bucket is bloating:
+### 1.2 Empirical Evidence: Context Rot & Benchmarks Beyond NIAH
+
+Why do naive **Needle-in-a-Haystack (NIAH)** benchmarks create a false sense of security? Standard NIAH tests plant *one* isolated fact with high lexical overlap against the question. Real complex projects fail on *semantic inference, distractors, coherent prose, and multi-hop reasoning*:
+
+| Study / Benchmark | What It Tests | Key Empirical Finding | Operational Takeaway |
+| :--- | :--- | :--- | :--- |
+| **Lost in the Middle** (Liu et al., 2023) | Retrieval accuracy by token position | U-shaped recall curve: strong at start and end, steep drop in the middle. | Put immutable rules at the **start** and the active goal/question/plan at the **very end**. |
+| **Chroma *Context Rot*** (2025, 18 frontier models) | Lexical vs. low-similarity semantic needles, plausible distractors, coherent vs. shuffled haystacks | (1) Low-similarity semantic pairs degrade far faster than literal keyword matches; (2) even **one plausible distractor** measurably increases error (Claude tends to abstain conservatively; GPT tends to hallucinate confidently); (3) **shuffled haystacks outperform logically structured ones** across all 18 models because narrative coherence creates attention traps. | Keep haystacks **small and distractor-free**; never assume coherent documentation protects against rot. |
+| **NoLiMa** (Modarressi et al., 2025) | Long-context retrieval with **zero literal lexical overlap** | By **32K tokens**, most frontier models drop below **50%** of their short-context baseline accuracy. | Never rely on raw long-context attention for implicit conceptual links; pair with Contextual Retrieval or structured indices. |
+| **RULER** (Hsieh et al., 2024) | Multi-needle retrieval, variable tracking, aggregation | Effective context length is dramatically shorter than advertised maximums once tasks require tracking multiple concurrent variables. | Split multi-variable extractions into focused passes over a cached prefix. |
+| **BABILong** (2024) | Multi-step deduction/induction/counting embedded in PG19 books | Standard LLMs effectively utilize only **10–20%** of their advertised window on multi-hop reasoning. | Offload counting, filtering, and joins to **code execution** (Python/SQL/RLM), not pure attention. |
+| **MRCR / MRCR v2** (DeepMind / OpenAI) | Multi-round coreference resolution across same-distribution distractors | Steep **30–60 point accuracy drops** past 32K–128K tokens when resolving chronological multi-needle references. | Maintain explicit chronological state logs and structured IDs rather than implicit pronoun chains. |
+| **LongBench v2** (2025) | Deep multi-doc QA, codebases, structured data | Direct single-pass prompting hovers near/below 50%; extended inference-time reasoning compute (`thinking`/`effort`) improves scores but cannot eliminate bloat. | Combine tight context curation **with** calibrated reasoning effort. |
+| **Latency Scaling Study** (2026) | Prefill/decode latency vs. context size | **> 7× latency increase** at 15,000 words of uncached context due to `O(n²)` pairwise token attention. | Treat every uncached token as both a latency tax and an accuracy risk. |
+
+### 1.3 Unified Mental Model: Compiler, Four Operations & Attention Budget
+
+Synthesizing Google ADK, LangChain, Anthropic, and Manus produces a single, complete mental model:
+
+1. **Context as a Compiled View (ADK Thesis):** Never treat prompt history as a raw mutable string buffer. Separate **durable storage** (Session logs, Artifacts, Memory, Git/files) from the ephemeral **Working Context** compiled per LLM call via explicit, ordered, observable processor passes.
+2. **The Four Canonical Operations (LangChain):** Every context-engineering action reduces to one of four primitives:
+   - **Write:** Persist state, notes, and bulky outputs *outside* the window (scratchpads, files, memory stores, Git).
+   - **Select:** Pull only the exact high-signal slices needed right now (JIT search, hybrid RAG, tool search, memory queries).
+   - **Compress:** Shrink what must remain in-window via **reversible offloading first** (drop payload, keep path/URL) and **lossy compaction/summarization second**.
+   - **Isolate:** Quarantine noisy exploration, untrusted data, or independent research inside separate sub-agent windows or sandboxes.
+3. **Attention Budget Law (Anthropic):** Find **the smallest possible set of high-signal tokens** that maximize the likelihood of the desired outcome.
+
+### 1.4 Frontier Model & API Context Mechanics (Claude vs. Gemini vs. OpenAI)
+
+| Dimension | Anthropic Claude (Messages API — 2026) | Google Gemini (Interactions / `generateContent` — 2026) | OpenAI (Responses API — 2026) |
+| :--- | :--- | :--- | :--- |
+| **Context Window** | **1M default** (Opus 4.6–5.5, Sonnet 4.6–5.5, Haiku 5.5, Fable/Mythos 5–5.2; Haiku 5.5 surcharge > 100K). **200K** on earlier models. | **1M (`1,048,576`)** on Gemini 4 (`neon`, `carbon`, `hydrogen`) & Gemini 3/2.5; up to 2M on legacy Pro. | Up to **1M** (GPT-4.1 / frontier series) and 200K–400K+ on reasoning tiers. |
+| **Output & Shared Budget** | Up to **128K `max_tokens`** (1M models); input + thinking + output share window. | **Gemini 4:** Unified 1M window shared across input + thinking + output; default 64K output, **Long Decode** scales to `1,048,576 - input` via 64K hops. **Gemini 3/2.5:** Separate 1M input + 64K output. | Output + hidden reasoning tokens share context budget; `max_output_tokens` caps generation + reasoning. |
+| **Server-Side State & Chaining** | Client sends `messages` (or Managed Agents / server-side compaction blocks). | `previous_interaction_id` on Interactions API (must keep `tools`, `system_instruction`, `generation_config` identical for cache hits). | `previous_response_id` chains server-side state so clients send only new turn items (`instructions` do not auto-carry over, enabling clean prompt updates). |
+| **Native Compaction** | **On-Demand** (`compact-2026-09-04`, signed `compaction` block, background mode, keeps recent turns + preserved thinking) & **Threshold Compaction**. | ADK **Session-layer async sliding-window compaction** (`compaction_interval` + `overlap_size`). | `context_management` with `compact_threshold` generating encrypted opaque compaction items (**ZDR-safe** with `store=false`). |
+| **Thinking / Reasoning Continuity** | **Preserved by default** on Opus 4.5+, Sonnet 4.6+, Haiku 5.5+, Fable/Mythos (billed as input on later turns). Never edit earlier turns client-side or prefix verification fails! Tool cycles require unmodified signed thinking blocks. | `total_thought_tokens` tracked in `usage`; adjust `thinking_level` carefully to preserve prefix caches. | Stateless ZDR reasoning returns `encrypted_content` blocks to pass back safely. **Crucial:** use inline `configuration_update` items to change `reasoning.effort` mid-session *without* invalidating the prompt cache! |
+| **Prefix Caching Floor & Economics** | Opt-in `cache_control: {"type": "ephemeral"}` (automatic sliding or explicit breakpoints); 5-min / 1-hr TTL; 25% write markup pays back on hit #2. | **Implicit caching default:** 4,096-token floor (2,048 on 2.5); **95% discount** on Gemini 4 (90% on 3/2.5); trailing **2,050-token** recompute; **Jan 12, 2027:** 1.25× write + 5-min guaranteed TTL. Explicit caches on Gemini 3/2.5. | Automatic prefix caching starting at **1,024 tokens** (50–90% discounts); `prompt_cache_options.comparison_response_id` diagnoses exact cache-miss root causes! |
+| **Overflow Behavior** | Input > window → `400 invalid_request_error`. Claude 4.5+: `input + max_tokens > window` runs and stops with `stop_reason: "model_context_window_exceeded"`. | Gemini 4 auto-caps `max_output_tokens` to `1,048,576 - input`. | Request rejection or configured `truncation` / auto-compaction trigger. |
+| **Cache Occupancy Rule** | Cached + uncached input tokens **all count 1:1** toward window size. | `total_cached_tokens` counts **1:1** toward window size & standard TPM. | Cached tokens count **1:1** toward context window occupancy. |
+
+### 1.5 Token Budget Accounting Model
+
+Divide every active working context into six explicit buckets—and monitor each bucket separately:
 
 ```text
-Total Working Context Budget (Target Operational Ceiling: <= 40–60% of physical window)
-├── 1. Static Control Plane     [Fixed prefix: system prompt, persona, rules, schemas]       ~5–10%
-├── 2. Tool Definitions         [Core active tools only; defer 10+ tools via tool search]    ~2–8%
-├── 3. Grounding / Reference    [Cached docs, Files API URIs, or top-k hybrid RAG chunks]   ~15–30%
-├── 4. Session Working Memory   [Compacted summary + last N verbatim turns + active files]  ~15–25%
-├── 5. Active User Turn / Task  [Current objective placed at the END of the prompt]          ~2–5%
-└── 6. Output & Thinking Margin [Reserved headroom for reasoning, tool calls, and code]     ~20–30%
+Target Routine Working Ceiling: <= 40–60% of Physical Window (Typically 64K–150K for Agent Loops)
+├── 1. Static Control Plane     [Fixed prefix: system prompt, rules, identity, schemas]    ~5–10%
+├── 2. Tool Definitions         [Core active tools; defer 10+ tools / use Code Mode]       ~2–8%
+├── 3. Grounding / Reference    [Cached docs, Repo Map, Files API URIs, top-k RAG chunks]  ~15–30%
+├── 4. Session Working Memory   [Compacted summary + last N verbatim turns + active files] ~15–25%
+├── 5. Active Turn & Plan       [Current task + todo.md recitation at the VERY END]        ~2–5%
+└── 6. Output & Thinking Margin [Reserved headroom for reasoning, tool calls, and output]  ~20–30%
 ```
 
-> **Rule of Thumb:** Even on a 1M-token model, operate routine agentic turns inside a **working ceiling of 80K–200K tokens** (or lower for fast sub-tasks). Reserve the upper range (300K–800K+) deliberately for one-shot global synthesis passes (e.g., full-codebase audits, multi-hour video analysis, or many-shot in-context learning)—never for drifting 80-turn chat histories.
+> **Serialization & Tokenization Efficiency Guardrails:** English prose averages ~4 chars/token (~60–80 words per 100 tokens), but **verbose JSON with repeated keys, UUIDs, minified bundles, non-Latin scripts, and raw base64 strings** can consume **2×–4× more tokens per character**. When passing structured records into context, prefer compact Markdown tables, TSV/CSV, or stripped-key projections over raw nested JSON, and **never** inline base64-encoded binaries or images into text blocks (use native multimodal/Files API handles instead).
 
 ---
 
-## 2. Four-Tier Context Architecture (Separate Storage from Working View)
+## 2. Four-Tier Context Architecture & Memory Engineering
 
-To prevent degradation from start to finish, structure your project—whether run via interactive coding agents or deployed as a production multi-agent app—into **four distinct tiers**.
-
-### 2.1 Architectural Overview & Pipeline
+### 2.1 Architectural Overview & Compiler Pipeline
 
 ```mermaid
 flowchart TD
     subgraph Durable["Durable External State (Source of Truth)"]
         S["Tier 1: Session and Event Log (Structured turns, tool traces, Git log)"]
         A["Tier 2: Artifact Store (Files, CSVs, PDFs, logs, repos)"]
-        M["Tier 3: Long-Term Memory (Episodic, Procedural, Semantic / Vector + JSON)"]
+        M["Tier 3: Long-Term Memory (CoALA Episodic, Procedural, Semantic / Bi-Temporal Graph + Vector)"]
+    end
+
+    subgraph Async["Offline / Asynchronous Maintenance"]
+        ST["Sleep-Time Agent / Async Compactor (Consolidate logs, invalidate stale edges, rewrite Core Memory)"]
     end
 
     subgraph Compiler["Context Compiler Pipeline (Ordered Passes)"]
-        P1["1. Static Prefix Loader (static_instruction + core tools)"]
-        P2["2. Selection and Filter (Drop noise, apply rules / compaction)"]
-        P3["3. JIT and Proactive Retrieval (Handles, hybrid RAG, memory snippets)"]
-        P4["4. Cache-Aware Assembly (Static -> Semi-static -> Volatile -> Query)"]
+        P1["1. Static Prefix Loader (static_instruction + fixed tool schemas)"]
+        P2["2. Selection and Hygiene (Filter noise, context edits, compaction)"]
+        P3["3. JIT and Proactive Retrieval (Artifact handles, hybrid RAG, Repo Map, memory snippets)"]
+        P4["4. Cache-Aware Assembly (Static -> Semi-static -> Volatile -> Query + Plan End)"]
     end
 
     W["Tier 0: Working Context (Ephemeral Per-Call LLM Prompt)"]
     LLM["Frontier Model Invocation"]
 
     S --> P2
+    S --> ST
+    ST --> M
     A -->|"Lightweight Handles / Ephemeral Expansion"| P3
     M -->|"Reactive and Proactive Recall"| P3
     P1 --> P2 --> P3 --> P4 --> W --> LLM
     LLM -->|"New Events / Notes / Commits"| S
     LLM -->|"Write / Update Artifacts"| A
-    LLM -->|"Extract Facts and Summaries"| M
+    LLM -->|"Extract Facts and Decisions"| M
 ```
 
 ### 2.2 Tier Breakdown & Lifecycle Rules
 
-| Tier | Analogy | What Lives Here | Lifecycle & Operational Rule |
+| Tier | Analogy | Contents | Operational Law |
 | :--- | :--- | :--- | :--- |
-| **Tier 0: Working Context** | CPU L1 / Active RAM | Static instructions, active tools, compacted summary, last *N* turns, JIT-loaded file excerpts, current query. | **Ephemeral.** Rebuilt fresh per invocation via ordered processors. Thrown away after the call. Changes to prompt formatting never require migrating durable storage. |
-| **Tier 1: Session & Event Log** | Transaction Journal | Chronological strongly-typed `Event` records (user turns, assistant replies, tool calls/results, control signals, errors), structured scratchpad variables, Git history. | **Durable per workflow/session.** Source of truth for observability, replay/time-travel debugging, and asynchronous session-layer compaction. |
-| **Tier 2: Artifact Store** | Object / File Storage | Large datasets (5MB CSVs, raw API dumps, build logs, PDFs, videos, repository source files). | **Handle Pattern + Ephemeral Expansion.** Never paste raw multi-megabyte payloads into chat history. Expose only `{name, path, summary, version}` in working context; load raw bytes temporarily via tool (`LoadArtifactsTool` / targeted `read_file` ranges / `Files API`), then offload immediately once processed. |
-| **Tier 3: Long-Term Memory** | Persistent Hard Drive | Cross-session knowledge: architectural decisions, user/client preferences, feature progress checklists, debugging playbooks, domain knowledge bases. | **Searchable, never permanently pinned in full.** Populated via structured extraction, summarization, or semantic vectorization. Accessed reactively (agent calls search/memory tool) or proactively (pre-processor injects top relevant snippets). |
+| **Tier 0: Working Context** | CPU L1 / Active RAM | Static prefix, active tools, compacted summary, recent *N* turns, JIT excerpts, current goal. | **Ephemeral.** Recompiled fresh per turn via ordered processors. Never mutated as an ad-hoc string buffer. |
+| **Tier 1: Session & Event Log** | Transaction Journal | Chronological strongly-typed `Event` records (messages, tool calls/results, errors, control signals), scratchpad variables, Git history. | **Durable per session/workflow.** Enables model-agnostic replay, time-travel debugging, observability, and session-layer compaction. |
+| **Tier 2: Artifact Store** | Object / File System | Large payloads (CSVs, JSON responses, build logs, PDFs, videos, source repos). | **Handle Pattern + Ephemeral Expansion.** Expose only `{name, path, schema/summary, version}` in working context. Load raw slices temporarily (`LoadArtifactsTool` / `Files API` / `read_file` line ranges / Python REPL), then offload immediately. |
+| **Tier 3: Long-Term Memory** | Persistent Hard Drive | Cross-session knowledge: architectural decisions, entity states, user/client preferences, debugging playbooks, domain facts. | **Searchable, never dumped wholesale.** Accessed reactively (agent calls `load_memory_tool`) or proactively (`preload_memory_tool`), governed by temporal validity and decay rules. |
 
-### 2.3 Long-Term Memory Taxonomy (CoALA) & Decay
+### 2.3 Long-Term Memory Paradigms Compared (CoALA, Letta, Zep/Graphiti, Mem0, Redis)
 
-Drawing from the CoALA framework (as operationalized in Redis Agent Memory Server and ADK `MemoryService`), match your project's memory types to actual need instead of storing everything indiscriminately:
+Different long-horizon projects require different memory engines. Match the engine to your project's state-mutation profile:
 
-| Memory Type | What It Stores | Project Example | Recommended Storage Format |
-| :--- | :--- | :--- | :--- |
-| **Episodic** | Specific past events, completed milestones, and prior shift outcomes. | *"Session 14 migrated `auth.ts` and discovered OAuth callback fails on trailing slash."* | Append-only `progress.md`, Git commit history, timestamped vector entries. |
-| **Procedural** | Learned workflows, operational runbooks, and tool usage recipes. | *"Always run `npm run lint` and Playwright smoke test before marking a feature passing."* | Versioned Agent Skills (`SKILL.md`), `AGENTS.md`, `init.sh`/`init.ps1`. |
-| **Semantic** | Stable domain facts, schemas, API contracts, and business constraints. | *"Client SLA is 4h for Tier-1 accounts; database uses Postgres 16 with row-level security."* | Structured JSON/Markdown specs (`architecture.md`), hybrid vector + BM25 index. |
+| Framework / Model | Core Architecture | Strengths | Best-Fit Projects | Watch-Outs |
+| :--- | :--- | :--- | :--- | :--- |
+| **CoALA Taxonomy** (Conceptual Foundation) | Separates **Episodic** (past events/commits), **Procedural** (skills/runbooks/debugging recipes), and **Semantic** (facts/schemas/policies). | Prevents dumping all memories into one undifferentiated vector bucket. | Every project (use as your schema blueprint). | Only implement the memory types your project genuinely uses. |
+| **Letta (MemGPT)** | OS-style virtual memory: **Core Memory** (in-context labeled RAM blocks) + **Recall Memory** (searchable message log) + **Archival Memory** (vector/SQL DB) + **Sleep-Time Compute**. | Self-editing bounded RAM blocks; non-blocking background consolidation eliminates "memory rot." | Long-lived personal/project companions, evolving assistants, multi-week autonomous research agents. | Requires careful Core Memory schema design & async worker orchestration. |
+| **Zep (Graphiti)** | **Bi-Temporal Knowledge Graph** tracking both **Valid Time** (real-world truth window) and **Ingestion Time** (when recorded), with non-destructive edge invalidation + hybrid vector/BM25/graph retrieval. | **Eliminates Context Clash** when requirements, rules, or facts change over time; zero-LLM-call retrieval; strong on **LongMemEval**. | Enterprise CRM/ops, evolving software specs, legal/compliance timelines, long multi-stakeholder projects. | Higher schema/graph infrastructure overhead than flat key-value stores. |
+| **Mem0** | Layered vector + key-value + optional graph memory with dynamic extraction, consolidation, and token-efficient retrieval. | Rapid plug-and-play adoption; 90%+ token savings vs. full-history replay; strong on **LoCoMo** conversational recall. | Multi-session conversational apps, support agents, personalization layers. | Less explicit temporal edge invalidation than bi-temporal graphs unless paired with strict timestamps. |
+| **Redis Agent Memory Server** | Unified in-memory platform: sub-millisecond short-term checkpointers (LangGraph) + RedisJSON structured extraction + Redis Query Engine (HNSW/BM25 hybrid) + native TTL/eviction. | Ultra-low latency (< 1ms short-term state; 90% precision @ 200ms on 1B vectors); single infra stack with LangCache. | High-concurrency production agents making multiple memory retrievals per reasoning loop. | Requires explicit summarization/extraction prompts and eviction policies. |
+| **Git + Structured Files (`feature_list.json`, `progress.md`, ADRs)** | Plain version-controlled files inside the repository workspace. | Zero infrastructure, human-auditable, diffable, 100% deterministic rollback, survives unlimited context resets. | Coding agents, technical documentation, repository-based engineering projects (like `zyne.store`). | Must cap file size (< 150 lines for `progress.md`; archive old logs) to avoid boot bloat. |
 
-**Mandatory Memory Decay Controls (Anti-Pollution):**
-Without forgetting rules, long-term memory degrades retrieval accuracy over time. Always implement at least one decay control:
-1. **Recency Weighting:** Attach `updated_at` timestamps and score newer architectural/state memories higher than superseded ones.
-2. **TTL / Eviction Policies:** Automatically expire transient scratchpads and stale session caches (e.g., Redis TTL/eviction policies).
-3. **Supersede-on-Write:** When an architectural decision changes, explicitly mark the old entry `SUPERSEDED by ADR-012` (or overwrite structured state in JSON) rather than leaving conflicting facts in the retrieval index.
+### 2.4 Sleep-Time Compute, Bi-Temporal Facts & Memory Decay
+
+Three advanced memory techniques separate brittle prototypes from zero-degradation long-horizon systems:
+
+1. **Sleep-Time Compute (Letta Pattern):** Instead of forcing the primary agent to burn live-turn tokens and latency reorganizing its own memory, run an **asynchronous background maintenance pass** during idle windows (or between project shifts). The sleep-time agent reviews raw event/Git logs, deduplicates fragments, retires superseded notes, and rewrites crisp Core Memory blocks so the next shift boots into pristine context.
+2. **Bi-Temporal Fact Tracking (Zep/Graphiti Pattern):** Whenever a project requirement, API endpoint, pricing rule, or architecture choice changes, **never let the old fact sit unmodified beside the new fact**. Record `[valid_from, valid_until]` (or mark `[SUPERSEDED by ADR-014 on 2026-12-16]`). You retain historical auditability while preventing the active agent from citing obsolete rules.
+3. **Active Memory Decay:** Pair **recency-weighted scoring** (newer verified facts outrank stale ones) with **TTL/eviction policies** for transient scratchpads and **periodic pruning** of resolved blocker notes.
 
 ---
 
 ## 3. Start-to-Finish Project Execution Protocol (Zero-Degradation Multi-Session Harness)
 
-Compaction alone is **not sufficient** for complex projects spanning dozens of hours or hundreds of tasks. Anthropic's long-running agent harness research uncovered two catastrophic failure modes even with frontier models and compaction:
-1. **One-shotting:** The agent tries to build too much in a single window, hits context limits mid-implementation, and leaves undocumented, half-broken code.
-2. **Premature victory:** A later session scans existing files, sees partial progress, and declares the project complete while skipping unbuilt edge cases or unverified flows.
-
-Solve both by running your entire project as a **disciplined multi-shift engineering harness** where every new context window boots cleanly in under 5% of its token budget.
+Even with 1M-token windows and server-side compaction, Anthropic's long-running harness research proves that unconstrained agents fail in two predictable ways: **one-shotting** (trying to do too much in one window and crashing mid-edit) and **premature victory** (seeing partial progress in a later session and declaring the project done). Treat every multi-hour or multi-week project as a **disciplined shift-handoff engineering harness**.
 
 ### 3.1 Phase 0 — Initializer Session (Day-0 Scaffolding)
 
-Dedicate the **very first session** exclusively to creating the durable external scaffolding that every future session will rely on—*before* writing production features:
+Dedicate the very first session exclusively to building durable external state before implementing features:
 
-1. **Create `feature_list.json` (Structured Scope Contract):**
-   - Expand the project specification into granular, testable end-to-end features (50–200+ items for large apps), each with explicit verification `steps` and `"passes": false`.
-   - **Why JSON instead of Markdown?** Empirical harness testing shows models are far less likely to accidentally rewrite, drop, or corrupt structured JSON records compared to freeform Markdown checklists.
-   - **Hard Invariant:** Embed a strict rule in your project prompt/rules: *"Never delete, weaken, or edit existing feature specifications in `feature_list.json`. Only flip `"passes": false` to `"passes": true` after verified end-to-end testing."*
-2. **Create `progress.md` (Shift Handoff Log):**
-   - A concise, reverse-chronological log capturing: last completed feature, current repo health, key decisions made, known blockers/gotchas, and exact next target.
-3. **Create `init.sh` / `init.ps1` (Deterministic Environment Bootstrap):**
-   - One command that starts services, runs migrations/builds, and executes a fast baseline smoke test. Eliminates 2,000–10,000 tokens of trial-and-error setup in every future session.
-4. **Create `architecture.md` / `DECISIONS.md` (Stable Reference):**
-   - Concise map of directory layout, data models, interfaces, and non-negotiable invariants (kept under ~3,000 tokens so it stays cheap to cache).
-5. **Commit the Baseline to Git:**
-   - Every future session now has a clean, inspectable `git log` and rollback safety net.
+1. **`feature_list.json` (Structured Scope Contract):**
+   - Decompose the entire project into atomic, end-to-end verifiable items (20–200+ entries), each with explicit user/system verification `steps` and `"passes": false`.
+   - **Why JSON over Markdown?** Models are empirically far less likely to accidentally rewrite, condense, or drop structured JSON fields than Markdown bullet lists.
+   - **Hard Invariant:** *"Never delete, weaken, or modify existing feature specifications in `feature_list.json`. Only flip `"passes": false` to `"passes": true` after every step passes end-to-end verification."*
+2. **`progress.md` (Shift Handoff Log):** Reverse-chronological log (< 150 lines; archive older entries into `progress-archive.md`).
+3. **`init.ps1` / `init.sh` (Deterministic Bootstrap & Smoke Test):** One command that starts services, runs build/typecheck, and executes a fast baseline smoke test—saving 2K–10K tokens of rediscovery every shift.
+4. **`architecture.md` / `DECISIONS.md` (Immutable Reference Map):** Directory tree, core interfaces, invariants, and numbered ADRs (< 3,000 tokens so it stays cheap to cache).
+5. **Initial Git Baseline Commit:** Guarantees clean diffing and instant rollback from Shift 1 onward.
 
 ### 3.2 Phase 1 — Session Boot Sequence (< 5% Context Warmup)
 
-Every subsequent session (or fresh context window after a reset) must execute the exact same 5-step boot routine before touching code:
+Every fresh context window executes the identical 5-step boot routine before making changes:
 
-1. **Verify working directory & branch:** `pwd` + `git status -sb`.
-2. **Read shift handoff state:** Read `progress.md` + `git log --oneline -20`.
-3. **Read active scope:** Inspect `feature_list.json` (or query only `passes == false` entries via script/filter if the list is huge).
-4. **Run baseline verification:** Execute `init.ps1` / `init.sh` and run a core end-to-end smoke test.
-5. **Heal before building:** If baseline functionality is broken, **fix the regression first** before picking up a new feature. Building new features on top of a broken baseline compounds context confusion exponentially.
+1. Verify working directory & branch (`pwd`, `git status -sb`).
+2. Read `progress.md` + `git log --oneline -20`.
+3. Inspect `feature_list.json` (or filter via script for `"passes": false` if > 50 items) and select **one** highest-priority target.
+4. Run `init.ps1` / `init.sh` + core smoke test.
+5. **Heal regressions first:** If the baseline smoke test fails, fix the broken baseline before starting any new feature.
 
-### 3.3 Phase 2 — Single-Feature Incremental Execution Loop
+### 3.3 Phase 2 — Single-Feature Incremental Loop & Attention Recitation
 
-1. **Lock scope to ONE feature (or one atomic milestone)** per working cycle.
-2. **Navigate Just-in-Time (Progressive Disclosure):** Use `glob`, `grep`, directory listings, and targeted line-range reads rather than dumping entire folders into context. Metadata (folder paths, filenames, file sizes, timestamps) provides high-signal routing cues at near-zero token cost.
-3. **Keep tool outputs lean:** Pipe verbose test runners, build logs, or database dumps through filters (`head`, `tail`, `--quiet`, error-only flags) or redirect full logs to a file in the project workspace and read only the failing slice.
-4. **Verify end-to-end like a real user:** Unit tests and `curl` checks alone frequently miss UI/integration breakage. Use real browser automation, integration tests, or live CLI execution against every step listed in `feature_list.json`.
-5. **Never mark a feature `passes: true` until every verification step passes.**
+1. **Enforce single-feature focus:** Never bundle 3–5 unrelated subsystems into one context window.
+2. **Use Just-in-Time Progressive Disclosure:** Navigate via `glob`, `grep`, Repo Maps, and targeted line ranges rather than dumping entire directories.
+3. **Manipulate Attention via `todo.md` Recitation (Manus Pattern):** During long multi-step executions (20–50+ tool calls), maintain a concise active checklist and periodically rewrite/append the current step status near the **end of the context window**. This continuously pulls the active objective into the model's high-attention recency zone, neutralizing Lost-in-the-Middle goal drift.
+4. **Filter verbose tool output before it hits context:** Pipe test/build commands through quiet/error-only flags, `head`/`tail`, or redirect full logs to a workspace file and read only the failure lines.
+5. **Verify End-to-End Like a Real User:** Unit tests and `curl` probes miss UI, routing, auth, and integration failures. Run real browser automation, live API/CLI execution, or integration suites against every step in `feature_list.json`.
 
-### 3.4 Phase 3 — Clean-State Handoff & Context Reset
+### 3.4 Phase 3 — Clean-State Handoff & Deliberate Context Reset
 
-End every feature milestone (or whenever context utilization crosses **~50–60%** of your working ceiling) with a clean-state commit and deliberate window reset:
+At the end of every verified feature—or whenever working context crosses **50–65%** of your target ceiling:
 
-1. **Leave the repository merge-ready:** Zero broken builds, zero stray debug artifacts, zero half-implemented files.
-2. **Update `feature_list.json`:** Flip `"passes": true` only for verified features.
-3. **Update `progress.md`:** Append a 5–10 line entry (completed feature ID, files touched, non-obvious gotchas discovered, exact next feature ID).
-4. **Commit & push to Git** with a clear, descriptive message (so `git log` doubles as structured episodic memory).
-5. **Start a fresh context window** for the next feature. A clean boot from structured artifacts beats a degraded 180K-token compacted session every time.
+1. Verify the repository is **merge-ready** (clean build, passing smoke + E2E tests, zero leftover debug clutter).
+2. Flip `"passes": true` in `feature_list.json` *only* for verified features.
+3. Append a 5–10 line entry to `progress.md` (completed ID, files touched, non-obvious gotchas, exact next feature ID).
+4. Commit & push to Git with a clear, descriptive message.
+5. **Deliberately reset to a fresh context window.** A clean 5%-context boot from verified external artifacts consistently outperforms a 180K-token compacted chat thread.
 
 ### 3.5 Long-Horizon Failure Modes & Structural Fixes
 
-| Failure Mode | Why It Happens | Initializer (Day-0) Prevention | Execution-Session Prevention |
-| :--- | :--- | :--- | :--- |
-| **Premature project victory** | Agent sees partial app and assumes job is finished. | Author exhaustive `feature_list.json` with all items `"passes": false`. | Read `feature_list.json` at boot; work until zero required items remain `false`. |
-| **One-shotting & mid-feature exhaustion** | Agent tries to implement 5 subsystems in one window and overflows. | Decompose spec into atomic, single-session features. | Enforce **one feature per cycle** + advisory `task_budget` / soft reset at 50–60% context. |
-| **Broken/undocumented handoff state** | Session ends mid-edit with failing tests and no notes. | Initialize Git repo + `progress.md` template. | Boot with baseline smoke test; end only in a clean, tested, committed state + updated `progress.md`. |
-| **False completion (untested bugs)** | Agent trusts code inspection or unit tests over real behavior. | Include explicit user-journey `steps` inside every JSON feature entry. | Require end-to-end execution (browser/CLI/API) before setting `"passes": true`. |
-| **Bootstrap & exploration token waste** | Each new session re-discovers how to build, run, and test the repo. | Create deterministic `init.sh` / `init.ps1` + concise `architecture.md`. | Run `init` immediately at Step 4 of boot sequence. |
+| Failure Mode | Initializer (Day-0) Prevention | Execution-Session Prevention |
+| :--- | :--- | :--- |
+| **Premature project victory** | Exhaustive `feature_list.json` initialized to `"passes": false`. | Read `feature_list.json` at boot; project is unfinished while any required item is `false`. |
+| **One-shotting & mid-edit overflow** | Granular single-shift feature decomposition. | Strict one-feature scope + `task_budget` + proactive reset at 55–65% ceiling. |
+| **Broken/undocumented handoff** | Git repo + `progress.md` template. | Boot with smoke test; end only on clean, tested, committed state + `progress.md` update. |
+| **False completion (untested bugs)** | Explicit E2E `steps` embedded in every JSON feature entry. | Mandatory end-to-end execution before flipping `"passes": true`. |
+| **Bootstrap token waste** | Deterministic `init.ps1` / `init.sh` + concise `architecture.md`. | Execute `init` at Step 4 of every boot sequence. |
 
 ---
 
-## 4. In-Session Hygiene: Pruning, Context Editing, Compaction & Budgets
+## 4. In-Session Hygiene: Production Laws, Pruning, Compaction & RLMs
 
-When a single complex task *must* span many turns inside one session (e.g., deep debugging, multi-file refactoring, or live conversational workflows), apply a **four-layer defense** from lightest touch to heaviest.
+When a single complex task *must* run for 20–100+ turns inside one thread, combine **Manus's six production laws**, **surgical server-side editing**, **compaction/folding**, and **Recursive Language Models (RLMs)**.
 
-### 4.1 Preventing Bloat at the Source (Prompts & Tools)
+### 4.1 Six Production Laws of Agent Context (Manus & Field Lessons)
 
-1. **System Prompt at the "Goldilocks Altitude":**
-   - Avoid **too low** (brittle, bloated `if/else` decision trees hardcoded for every edge case).
-   - Avoid **too high** (vague platitudes that assume unstated conventions).
-   - Aim for **clear, direct heuristics** organized into clean XML tags or Markdown headers (`<background>`, `<instructions>`, `## Tool Guidance`, `## Output Schema`). Start minimal, test on real traces, and add instructions *only* to fix observed failure modes.
-2. **Curated Canonical Few-Shot Examples:**
-   - Replace sprawling lists of edge-case rules with 2–5 diverse, canonical examples. For LLMs, concrete examples carry higher behavioral signal per token than prose paragraphs.
-3. **Tool Context Optimization Ladder (4 Steps — Anthropic):**
+Derived from running production general-purpose agents across 50+ tool-call trajectories (where input:output token ratios reach **100:1**):
+
+1. **Optimize KV-Cache Hit Rate Above Almost Everything Else:** With a 10× price difference between cached and uncached input tokens (and up to 20× on Gemini 4's 95% discount), KV-cache hit rate dominates both unit economics and Time-to-First-Token (TTFT). Never place second-level timestamps at the start of the system prompt; enforce **deterministic JSON key serialization** in tool arguments and metadata.
+2. **Keep History Strictly Append-Only:** Never splice, rewrite, or mutate earlier turns in place—doing so invalidates the entire downstream KV-cache (and breaks preserved-thinking prefix checks on Claude).
+3. **Mask, Don't Remove Tools (Logit Masking / State Machine):** Dynamically adding or removing tool schemas mid-session blows up the KV-cache prefix *and* confuses the model when past turns reference vanished tools. Keep master tool definitions static, group tools by clean name prefixes (e.g., `browser_`, `shell_`, `db_`), and constrain valid actions per state via **logit masking** or `defer_loading` tool search.
+4. **Treat the Filesystem as Unlimited, Reversible Context:** Prefer **reversible offloading** over lossy summarization. Drop a 40KB webpage or API dump from chat history *only* if its file path or URL stays in context so the model can re-read or `grep` it losslessly later.
+5. **Keep Failed Actions & Stack Traces in Context:** Do **not** scrub every failed attempt or error message out of history. Seeing the failed tool call and exact stack trace updates the model's posterior beliefs and prevents it from repeating the exact same broken action in an infinite loop. (Prune stale *successful* giant payloads; preserve concise *error lessons*!)
+6. **Prevent Few-Shot Trap / Behavioral Drift via Controlled Diversity:** After 30 repetitive action-observation cycles of identical phrasing (e.g., reviewing 30 resumes or 30 files), LLMs start blindly mimicking their own prior rhythm—even copying past mistakes or hallucinations. Inject subtle template/phrasing variation or isolate batch items into fresh worker contexts.
+
+### 4.2 Prompt Altitude & Tool Context Ladder (Including Code Execution with MCP)
+
+- **System Prompt "Goldilocks Altitude":** Avoid brittle hardcoded `if/else` trees (too low) and vague platitudes (too high). Write clear heuristics inside structured XML/Markdown sections, paired with 2–5 diverse canonical few-shot examples instead of laundry lists of edge cases.
+- **The 5-Step Tool Context Optimization Ladder:**
 
 | Step | Technique | When to Adopt | Context & Cost Impact |
 | :--- | :--- | :--- | :--- |
-| **1** | **Prompt-cache stable tool definitions** | Day 1 (all agents) | Keeps tool tokens in window, but cuts repeated input cost by up to 90–95% (25% write markup pays back on hit #2). |
-| **2** | **Tool Search (`defer_loading: true`)** | **10+ tools** (or large MCP catalogs) | Loads only lightweight discovery tool upfront; Claude/Gemini fetch schemas on demand without invalidating the static prefix cache. |
-| **3** | **Programmatic Tool Calling** | Repetitive multi-step tool chains | Collapses 5–20 tool roundtrips into a single sandboxed script; intermediate payloads **never enter conversation history**. |
-| **4** | **Server-Side Context Editing** | Long loops with bulky `tool_result`s | Automatically strips stale tool outputs and old thinking blocks once processed. |
+| **1** | **Prompt-cache stable tool definitions** | Day 1 (all agents) | Amortizes fixed tool schemas at 90–95% read discount. |
+| **2** | **Tool Search (`defer_loading: true`)** | **10+ tools** | Keeps schemas out of baseline prompt; loads exact tools on demand without invalidating prefix caches. |
+| **3** | **Logit Masking (Prefix-Grouped Actions)** | High-turn custom serving / state machines | Restricts valid actions per workflow phase while keeping tool prefix 100% static. |
+| **4** | **Code Execution with MCP ("Code Mode")** | Large MCP catalogs (50–1,000+ tools) or multi-step data pipelines | Presents MCP servers as a discoverable filesystem/TypeScript/Python code API. Agent explores `./servers/` on demand and runs loops/filters/joins inside a sandbox. **Cuts token usage by up to 98.7% (150K → 2K tokens)**, eliminates double-copying large transcripts through the model, and enables **automatic PII tokenization** at the MCP boundary! |
+| **5** | **Server-Side Context Editing** | Heavy multi-turn tool loops | Surgically strips stale `tool_result` blocks and old thinking blocks once processed. |
 
-> **Tool Design Rule:** Keep tool sets minimal and non-overlapping. If a human engineer cannot immediately decide which of two tools to call, an LLM will waste tokens guessing and retrying.
+### 4.3 Surgical Context Editing (Tool & Thinking Clearing)
 
-### 4.2 Surgical Context Editing (Tool & Thinking Clearing)
+Before resorting to lossy summarization, prune low-signal payloads surgically. On Claude (`anthropic-beta: context-management-2025-06-27`), context editing runs **server-side** while your client retains the full unmodified transcript (preserving cryptographic thinking prefix checks):
 
-Before summarizing entire conversations, strip low-value tokens surgically. On Anthropic's Messages API (`anthropic-beta: context-management-2025-06-27`), context editing executes **server-side** while your client keeps the full unmodified transcript (preserving cryptographic thinking prefix integrity on preserved-thinking models):
+- **Tool Result Clearing (`clear_tool_uses_20250919`):**
+  - Clears oldest `tool_result` blocks chronologically once `trigger` (default `100,000` input tokens, or `tool_uses` count) is crossed, keeping the last `keep` pairs (default `3`).
+  - **Cache Break-Even Rule (`clear_at_least`):** Clearing invalidates cached prompt prefixes downstream. Set `clear_at_least` (e.g., `25,000–50,000` tokens) so you only pay a cache-write penalty when reclaiming meaningful capacity.
+  - **Protect Essential Tools (`exclude_tools`):** Always exempt memory, planning, and active skill tools (`["memory", "activate_skill"]`) so active instructions are never silently stripped.
+  - Keep `clear_tool_inputs: false` so the model still remembers *what* it queried without dragging raw payloads along. Async tools with `status: "running"` (and their eventual outputs) are never cleared.
+- **Thinking Block Clearing (`clear_thinking_20251015`):**
+  - Sets `keep: {type: "thinking_turns", value: N}` or `"all"`. Keeping `"all"` maximizes prompt cache hits; setting `value: 1` or `3` reclaims space on preserved-thinking models (Opus 4.5+, Sonnet 4.6+, Haiku 5.5+, Fable/Mythos).
+  - **Ordering Rule:** Always list `clear_thinking_20251015` **first** in the `edits` array when combined with tool clearing.
+  - **Preserved-Thinking Invariant:** Never edit earlier turns client-side on preserved-thinking models—prefix verification will invalidate all downstream thinking blocks.
+- **Memory Tool Pre-Clear Synergy:** Enabling Context Editing + Memory Tool triggers an automatic pre-clear warning as context approaches `trigger`, letting the model persist key findings to disk before eviction.
 
-1. **Tool Result Clearing (`clear_tool_uses_20250919`):**
-   - Replaces oldest `tool_result` blocks in chronological order with a concise placeholder once the prompt crosses `trigger` (default: `100,000` input tokens, or configurable by `tool_uses`).
-   - **`keep`** (default: `3` tool uses): preserves the most recent active tool pairs.
-   - **`clear_at_least`**: **critical for prompt caching!** Clearing invalidates cached prompt prefixes downstream of the edit. Set `clear_at_least` high enough (e.g., `20,000–50,000` tokens) so you only pay a cache-rewrite penalty when reclaiming substantial space.
-   - **`exclude_tools`**: protect critical state/skill/memory tools from ever being cleared (e.g., `["memory", "activate_skill"]`).
-   - **`clear_tool_inputs`** (default `false`): keep `false` so the model still remembers *what* it queried without dragging the 20KB payload along.
-   - *Async tool safety:* Tool calls answered with `status: "running"` (and their eventual results) are never cleared.
-2. **Thinking Block Clearing (`clear_thinking_20251015`):**
-   - Controls how many recent assistant turns retain internal thinking blocks (`keep: {type: "thinking_turns", value: N}` or `"all"`).
-   - **Tradeoff:** Keeping thinking blocks (`"all"`) maximizes prompt cache hits; clearing older thinking (`value: 1` or `3`) reclaims window space on models that preserve thinking by default (Opus 4.5+, Sonnet 4.6+, Haiku 5.5+, Fable/Mythos).
-   - **Ordering rule:** When combining both strategies in `edits`, **always list `clear_thinking_20251015` first**.
-   - **Never mutate earlier turns client-side on preserved-thinking models:** Client-side history edits break server prefix verification and invalidate thinking blocks in every subsequent turn.
-3. **Pair Context Editing with the Memory Tool:**
-   - When both are active, Claude receives an automatic warning as context approaches the clearing threshold—giving it a chance to write critical findings into durable memory files *before* raw tool results are evicted.
-4. **Protect Active Skill & Policy Injections:**
-   - Never let pruning or compaction silently strip active `SKILL.md` instructions or workspace rules (`AGENTS.md`); exempt them via `exclude_tools`, dedicated XML tags (`<skill_content>`), or re-injection in the static prefix.
+### 4.4 Compaction, Context Folding & Recursive Language Models (MIT RLM)
 
-### 4.3 Compaction Strategies Compared
+When raw history itself grows past your working ceiling—or when a single task's input data spans **10M+ tokens**—pick the right compression/scaling engine:
 
-When conversation history itself—not just raw tool outputs—approaches your operational threshold, compact older turns into a high-fidelity structured summary:
-
-| Strategy | Trigger & Mechanism | Pros | Limitations / Watch-Outs | Best Fit |
+| Mechanism | How It Works | Pros | Watch-Outs | Ideal Use Case |
 | :--- | :--- | :--- | :--- | :--- |
-| **Claude Server-Side On-Demand Compaction** (`compact-2026-09-04`) | Application sends dedicated `compaction: {"type": "summarize"}` call; returns a single signed `compaction` block placed first in `messages`. | Full app control over timing; supports **keeping recent turns verbatim**, **preserved thinking**, and **background compaction** without pausing UX. | Must pass identical `system` & `tools`; cannot combine with `context_management` on the same call; fails if last turn has an unanswered tool call; must trigger *before* overflowing window. | Production long-running agent loops needing zero-pause compaction and exact control. |
-| **Claude Threshold Compaction** | Single parameter on normal requests; API auto-compacts when input crosses token threshold. | Minimal integration code (one parameter). | Runs synchronously inside the triggering request; reinserted turns lose preserved thinking unless dropped (`prefix_mismatch_behavior: "drop_block"`). | Rapid rollout for standard multi-turn assistants. |
-| **ADK Session-Layer Sliding-Window Compaction** | Asynchronous background LLM summarizer triggered by invocation threshold over `(compaction_interval, overlap_size)`; writes a `compaction` Event back into the Session. | Completely decouples compaction logic from agent code; downstream `contents` processor automatically renders compacted history; preserves raw audit trail. | Requires event-sourced session store and careful overlap tuning so boundary context is not clipped. | Event-driven multi-agent frameworks (Google ADK, LangGraph checkpointers). |
-| **Custom / Client-Side Summarizer** | Your harness calls an LLM to summarize older turns and replaces history with a custom structured state block. | 100% model-agnostic (works identically across Gemini, Claude, OpenAI, local models); fully customizable schema. | Breaks native preserved-thinking prefix checks on Claude; requires maintaining summarization prompts and evals. | Cross-provider harnesses and intentional cross-window shift resets. |
+| **Claude Server-Side On-Demand Compaction** (`compact-2026-09-04`) | Separate `compaction: {"type": "summarize"}` call returns one signed `compaction` block placed first in `messages`. | Full timing control; supports **background compaction**, keeping recent turns verbatim, and preserved thinking. | Must send identical `system` & `tools`; cannot combine with `context_management` on same call; fails if last turn has an unanswered tool call. | Production long-running Claude agent loops needing zero-pause compaction. |
+| **OpenAI Responses Compaction** (`compact_threshold`) | Server auto-compacts past threshold into an encrypted opaque compaction item (`store=false` ZDR-safe) and re-emits inline `configuration_update`. | Zero custom summarizer code; preserves `reasoning.effort` without breaking upstream caches. | Prune pre-compaction items locally after checkpoint to minimize payload latency. | Long-horizon OpenAI Responses API & coding agents. |
+| **ADK Session Sliding-Window Compaction** | Async background summarizer over `(compaction_interval, overlap_size)` writes a `compaction` Event back into the Session log. | Decoupled from agent logic; downstream `contents` processor auto-renders clean views; preserves full audit log. | Overlap size must be tuned so boundary facts aren't split. | Event-sourced multi-agent apps (ADK, LangGraph). |
+| **Context Folding (Trajectory Compression)** | Folds completed sub-trajectories (e.g., finished debugging branches) into compact structured outcome summaries while keeping failed-path lessons & external pointers reversible. | Preserves causal structure without flattening everything into one blurry prose paragraph. | Requires explicit phase/sub-task boundaries in the harness. | Complex multi-phase engineering & investigative workflows. |
+| **Custom Recall-First Summarizer** | Dedicated LLM pass tuned on messy traces: **maximize recall first** (decisions, file paths, unresolved bugs, constraints), **prune precision second**; anchor last 3–5 verbatim turns + ~5 active files. | 100% provider-agnostic; fully inspectable & customizable schema. | Invalidates native Claude preserved-thinking prefix checks; requires eval maintenance. | Multi-provider harnesses and cross-session shift summaries. |
+| **MIT Recursive Language Models (RLMs)** | Treats a massive input (10M+ tokens) as an **external environment variable inside a Python REPL**. The LLM writes code to slice, regex-search, partition, and recursively invoke sub-LLM calls over targeted chunks—never stuffing the raw corpus into one prompt. | Scales orders of magnitude beyond native windows without lossy summarization; beats vanilla long-context & compaction on dense multi-hop tasks at comparable/lower cost. | Requires safe code-execution sandbox & recursion depth/budget caps. | Ultra-massive datasets (10M+ token log dumps, full legal discovery vaults, giant multi-repo audits). |
 
-**How to Tune Compaction Prompts (Anthropic Methodology):**
-1. **Maximize Recall First:** Run your compaction prompt against real, messy multi-hour traces and ensure it preserves **architectural decisions, file paths, exact error traces, unresolved bugs, and verified constraints**.
-2. **Prune for Precision Second:** Strip conversational filler, redundant retries, and superseded dead ends.
-3. **Anchor Recent Working Set:** Always retain the **last 2–5 verbatim turns** and the **~5 most recently modified/referenced files** alongside the compacted summary so the model never suffers "post-compaction disorientation."
+### 4.5 Advisory Task Budgets, Effort Calibration & Gemini Long Decode
 
-### 4.4 Advisory Task Budgets & Effort Calibration
-
-- **Task Budgets (Claude `task-budgets-2026-03-13`):** Pass `output_config: { effort: "high", task_budget: { type: "tokens", total: 64000 } }`. The API injects a live token countdown across thinking, tool calls, tool results, and output so the model **self-regulates and wraps up gracefully** (committing progress and summarizing remaining work) instead of crashing mid-refactor.
-- **Complement with `effort`:** `effort` controls reasoning depth *per step*; `task_budget` caps total spend across the *entire agentic loop*.
-- **Gemini 4 Long Decode Discipline:** Default `max_output_tokens` is 64K. Only raise `max_output_tokens` above 65,536 (using `background: true` on the Interactions API or client `continuation_token` loops) for genuinely deep single-pass synthesis/reasoning tasks—never to compensate for an unbounded, meandering edit loop.
+- **Claude Task Budgets (`task-budgets-2026-03-13`):** Set `output_config: { effort: "high", task_budget: { type: "tokens", total: 64000 } }`. Claude receives a live countdown across thinking, tools, and output, letting it **self-regulate and finish gracefully** (summarizing state instead of crashing mid-refactor). Use `effort` for per-step reasoning depth and `task_budget` for total loop spend.
+- **Gemini 4 Long Decode:** Default `max_output_tokens` is 64K (65,536). Raise past 64K (up to `1,048,576 - input`) via `background: true` (server-managed sequential hops) or client `continuation_token` loops **only** for genuinely deep single-pass reasoning/synthesis—never to subsidize an unfocused edit loop.
 
 ---
 
-## 5. Multi-Agent Context Isolation & Handoff Engineering
+## 5. Multi-Agent Context Architecture: When to Isolate vs. When to Stay Linear
 
-### 5.1 Preventing Context Explosions
+One of the highest-impact architectural decisions a consulting AI agent will make is **whether to parallelize across sub-agents or stay single-threaded**. Getting this wrong causes either context explosions or broken conflicting code.
 
-In a single-agent loop, context grows linearly with turns. In a naive multi-agent system where every sub-agent inherits the parent's full transcript and appends its own tool traces back to the parent, context grows **multiplicatively**—triggering immediate cost explosions and cross-task instruction conflicts.
+### 5.1 The Anthropic vs. Cognition Law (Parallel Reads vs. Linear Writes)
 
-**Golden Rule of Multi-Agent Context:** Every sub-agent runs inside an **isolated, clean working context** scoped strictly to its sub-task, and returns only a **condensed artifact or 1,000–2,000 token synthesis** to the coordinator.
+Two landmark 2025–2026 engineering studies—Anthropic's *Multi-Agent Research System* and Cognition's *Don't Build Multi-Agents*—are **not contradictions**; together they define the exact law of multi-agent context engineering:
 
-### 5.2 Agents-as-Tools vs. Scoped Agent Transfer
+| Dimension | Parallel Multi-Agent Excels (Anthropic Law) | Single-Threaded Linear Excels (Cognition Law) |
+| :--- | :--- | :--- |
+| **Workload Nature** | **Breadth-first, read-heavy exploration & search** ("search is compression"): multiple independent directions can be investigated simultaneously without stepping on each other. | **Tightly coupled, write-heavy engineering & design**: every edit embeds *implicit decisions* (naming, types, invariants, error handling) that later edits depend on. |
+| **Empirical Evidence** | Multi-agent Opus lead + Sonnet workers beat single-agent Opus by **+90.2%** on complex breadth-first research (token usage explained **80%** of BrowseComp variance). | Parallel writer swarms make conflicting implicit decisions and suffer "telephone game" context loss across brief handoff prompts, producing broken integrations. |
+| **Token Economics** | Single agents use **~4×** chat tokens; multi-agent systems use **~15×** chat tokens—economically justified only for high-value parallelizable work. | Linear trajectories maximize **KV-cache reuse** (often > 80% cache hit rate) and avoid duplicate exploration overhead. |
+| **Optimal Production Hybrid** | **Fan-out parallel read-only sub-agents** for codebase exploration, web/doc research, QA testing, and multi-angle code review (returning 1K–2K token syntheses or filesystem artifacts). | **Serialize all state-mutating writes through a single writer** (or strictly partitioned interface-contract modules with zero overlapping file ownership) backed by compaction + shift resets. |
 
-Google ADK and Anthropic's multi-agent architecture converge on two clean delegation patterns:
+> **When Parallel Writers Are Unavoidable (Interface-Contract Worktree Protocol):** If a massive codebase *must* use parallel coding workers, enforce three strict gates: (1) **freeze shared types, schemas, and API contracts first** in a single-threaded architect pass; (2) isolate each worker in its own **Git worktree/branch** with **disjoint file ownership**; and (3) merge all branches through a **single integrator** that runs full end-to-end tests before advancing to the next milestone.
 
-| Pattern | Control Flow | What the Sub-Agent Sees | What Returns to Coordinator | Ideal Use Cases |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. Agents as Tools (Isolated Workers)** | Coordinator calls specialist like a pure function; coordinator retains control. | **Zero ancestral chat history.** Only task-specific system prompt, tightly scoped brief, and explicit artifact handles. | Distilled summary (1K–2K tokens) or path to a written artifact/diff. Raw search logs stay quarantined inside the worker. | Parallel codebase exploration, research fan-out, test/QA runners, code review angles, document extraction. |
-| **2. Agent Transfer (Scoped Hierarchy)** | Control hands off to a specialist agent that continues driving the session/user interaction. | Governed by explicit scoping knobs (e.g., ADK `include_contents="none"` for clean slate + constructed handoff prompt, vs. selective slice of session events). | Updated Session events and artifacts visible to the next transferred agent via the same compiler pipeline. | Multi-stage pipelines (Triage → Architect → Implementer → Verifier) where specialists talk directly to tools or users. |
+### 5.2 Delegation Patterns & Filesystem Artifact Bypass
+
+1. **Agents as Tools (Isolated Workers):** Coordinator invokes a specialist like a pure function. Worker receives **zero ancestral chat history**—only a focused brief + explicit artifact handles—spends 20K–100K tokens exploring/testing, and returns a distilled **1,000–2,000 token synthesis**.
+2. **Scoped Agent Transfer (ADK Hierarchy):** Control transfers to a specialist driving the session forward, controlled explicitly by `include_contents` (`"none"` + constructed handoff prompt by default; full history only when genuinely required).
+3. **Filesystem Artifact Bypass (Eliminating the "Game of Telephone" — Anthropic):** Never force a sub-agent to copy a 15-page report, generated code module, or dataset back through the coordinator's chat window only for the coordinator to re-emit it. Have the sub-agent **write structured outputs directly to the filesystem / artifact store** and return only a lightweight pointer + 200-token executive summary + verification status!
 
 ### 5.3 Conversation Translation (Narrative Casting & Action Attribution)
 
-Foundation models only understand three fixed roles: `system`, `user`, and `assistant`. They have **no native concept of "Assistant A vs. Assistant B."** If Agent B inherits raw `assistant` messages produced by Agent A, Agent B will hallucinate that *it* executed Agent A's actions or possesses Agent A's tools.
+Foundation models only recognize `system`, `user`, and `assistant`—not `Assistant A` vs. `Assistant B`. When passing cross-agent history during a handoff, apply ADK's active translation:
+- **Narrative Casting:** Re-cast prior agents' `assistant` outputs as framed context (e.g., `[For context — SecurityAuditor reported]: ...`) so the receiving agent never hallucinates that it generated those turns.
+- **Action Attribution:** Summarize or tag upstream tool calls so the receiving agent trusts verified outcomes without assuming it owns upstream tools or redundantly re-executing them.
 
-When transferring history between agents, apply **active handoff translation** (ADK pattern):
-1. **Narrative Casting:** Re-cast prior agents' `assistant` messages as contextual narrative (e.g., converting to user/context framing tagged `[For context — ResearchAgent reported]: ...`) rather than raw `assistant` turns.
-2. **Action Attribution:** Mark or summarize tool calls performed by upstream agents so the receiving agent relies on the verified *outcomes* without confusing tool ownership or re-running identical calls.
+### 5.4 Architecture Selection Matrix
 
-### 5.4 Choosing Compaction vs. Note-Taking vs. Sub-Agents
-
-| Project / Task Characteristic | Primary Mechanism | Why It Wins |
-| :--- | :--- | :--- |
-| Deep conversational back-and-forth on a single thread | **Compaction + Context Editing** | Preserves dialogue continuity while shedding stale tool outputs and old turns. |
-| Multi-session software engineering with clear milestones | **Structured Note-Taking + Git Harness** (`feature_list.json`, `progress.md`) | Survives unlimited context resets with zero summarization drift; deterministic verification. |
-| Broad exploration, parallel research, or independent module work | **Isolated Sub-Agents (Agents as Tools)** | Quarantines 50K–200K tokens of noisy search/trial-and-error per worker; coordinator stays razor-sharp. |
-| Multi-stage production app with distinct specialists | **Tiered ADK Compiler + Scoped Agent Transfer** | Enforces least-privilege context boundaries with narrative casting and shared durable Session/Artifact stores. |
+| Project / Sub-Task Situation | Recommended Context Strategy |
+| :--- | :--- |
+| Tightly coupled multi-file feature implementation | **Single-threaded linear writer** + AST Repo Map + `todo.md` recitation + shift reset. |
+| Open-ended multi-source research, due diligence, or repo-wide audit | **Orchestrator + parallel read-only sub-agents** + filesystem artifact bypass. |
+| Long conversational debugging on one thread | **Server-side Context Editing (`clear_tool_uses`) + On-Demand Compaction**. |
+| Multi-week delivery with 50–200 requirements | **Phase-0 Multi-Session Harness** (`feature_list.json`, `progress.md`, `init.ps1`, Git). |
+| Dense analysis over 10M+ token logs or document vaults | **MIT RLM (Python REPL slicing + recursive sub-LLM calls)** or **RAPTOR / GraphRAG**. |
+| High-concurrency multi-stage production SaaS | **ADK / LangGraph Compiler + Scoped Transfer + Redis State + Bi-Temporal Memory**. |
 
 ---
 
-## 6. Long Context vs. RAG, Hybrid Retrieval & Caching Economics
+## 6. Advanced Retrieval, Repo Compression & Caching Infrastructure
 
-### 6.1 Direct Long Context vs. Hybrid RAG vs. JIT Agentic Search
+### 6.1 Retrieval & Compression Paradigm Matrix (Long Context, Contextual Retrieval, RAG, RAPTOR, GraphRAG, LongLLMLingua)
 
-Stop treating "Long Context vs. RAG" as a binary ideology. Choose by corpus size, change frequency, and query structure:
+| Paradigm | Core Mechanism | Quantitative / Empirical Edge | Best Fit | Primary Failure Mode |
+| :--- | :--- | :--- | :--- | :--- |
+| **Direct Long Context + Prefix Caching** | Pass full corpus (< 200K–500K tokens) directly with cached static prefix. | Zero chunking loss; global cross-reference reasoning; 90–95% read discount when cached. | Medium codebases, 10–40 PDFs, native audio/video, many-shot in-context learning (100s–1,000s of examples). | Multi-needle recall drop (split 100 needles into 100 cached queries); cost spikes if uncached. |
+| **Contextual Retrieval** (Anthropic) | Prepend a 50–100 token LLM-generated context header situating each chunk inside its parent document *before* embedding + BM25 indexing, plus Reranking. | Cuts failed retrievals by **49%** (Contextual Embeddings + Contextual BM25) and **67%** with Reranking. | Enterprise manuals, legal/finance docs, technical KBs where chunks lose meaning out of context. | One-time indexing LLM cost (offset via prompt caching the parent document during ingestion). |
+| **Hybrid RAG (Vector + BM25 + RRF)** | Semantic vector search (HNSW/FLAT) + exact keyword BM25 fused via Reciprocal Rank Fusion; semantic chunking (512–1,024 tokens + overlap). | High precision on both conceptual queries and exact identifiers/SKUs/error codes. | Large fast-changing KBs (thousands to millions of records). | Over-retrieving noisy top-*k* (retrieving 10 mediocre docs hurts accuracy vs. 3 crisp ones). |
+| **RAPTOR** (Tree-Organized Retrieval) | Recursively embed, soft-cluster (GMM), and summarize chunks bottom-up into a multi-abstraction tree; search across both leaf details and high-level summary nodes. | Bridges granular detail and cross-chapter thematic reasoning. | Long narrative reports, academic/legal corpora, multi-hop cross-section synthesis. | Summary error propagation from lower nodes; higher indexing cost. |
+| **Microsoft GraphRAG** | Extract entities/relationships/claims into a knowledge graph, cluster via Leiden community detection, pre-generate community reports; answer Global queries via Map-Reduce. | Solves **corpus-wide global sensemaking** (*"What are the systemic risk themes across 5,000 filings?"*) that flat RAG cannot answer. | Intelligence, fraud/compliance, supply-chain dependencies, massive enterprise vaults. | Very high indexing cost; sensitive to entity-extraction prompt quality. |
+| **JIT Agentic Search** | Agent navigates live workspaces via `glob`, `grep`, SQL, and file metadata (`head`/`tail`). | Zero stale-index lag; progressive disclosure; minimal baseline tokens. | Live codebases, active project folders, operational databases. | Higher multi-turn latency; requires crisp tools to prevent dead-end wandering. |
+| **LongLLMLingua** | Post-retrieval information-theoretic prompt compression using a small model to strip low-perplexity filler tokens conditioned on the query. | Compresses retrieved context 2×–5× while mitigating Lost-in-the-Middle. | Tight token/cost budgets after heavy retrieval (composable on top of RAG/RAPTOR). | Over-compression can strip exact numbers, punctuation, or syntax needed for code/legal text. |
 
-| Approach | Optimal Corpus / Workload | Strengths | Failure Modes |
-| :--- | :--- | :--- | :--- |
-| **Direct Long Context + Context Caching** | Fits comfortably inside 50K–500K tokens (a medium codebase, 10–40 PDFs, hours of native video/audio, many-shot in-context learning with 100s–1,000s of examples). | Global cross-document reasoning; zero chunk-boundary breakage; native multimodal audio/video/PDF understanding; skips vector infra complexity. | Expensive without caching; degrades on **multi-needle** extraction (for 100 distinct needles needing ~99% accuracy, send 100 cached queries instead of 1 mega-query). |
-| **Hybrid RAG (Vector + BM25)** | Large or fast-growing enterprise knowledge bases (thousands to millions of documents, product catalogs, support tickets) exceeding window budgets. | Scales to billions of vectors at sub-second latency; keeps working context tiny (< 10K retrieved tokens); predictable per-query cost. | Poor chunking or noisy top-*k* (e.g., retrieving 10 mediocre docs instead of 3 strong ones) causes hallucinations and wasted tokens; misses global synthesis across unretrieved docs. |
-| **JIT Agentic Search (`glob`, `grep`, SQL, File Handles)** | Dynamic workspaces, live repositories, databases, and structured file trees (Claude Code pattern). | Zero stale-index lag; progressive disclosure (folder names, timestamps, sizes guide exploration); reads only exact needed lines. | Higher multi-turn latency than pre-computed retrieval; requires crisp search tools and guardrails against wandering dead ends. |
-| **Hybrid (Recommended for Complex Projects)** | Long-horizon engineering & production AI apps. | **Pin/cache** small high-signal static foundations (`architecture.md`, rules, core manuals) + **JIT search / Hybrid RAG** for dynamic files, docs, and long-term memory. | Requires disciplined prefix ordering so dynamic retrievals never invalidate static caches. |
+### 6.2 Repository-Scale Coding Context (Aider Repo Maps, AST/LSP & Hierarchical Instructions)
 
-### 6.2 Static-to-Volatile Prefix Ordering & Query Placement
+For large software repositories (50K–1M+ LOC), never stuff raw source files into the prompt:
 
-Prefix caching (both Claude and Gemini) hashes your request **strictly from token 0 forward**. A single mutated timestamp, request ID, or dynamically reordered tool near the top of your prompt **destroys 100% of your cache hits downstream**.
+1. **AST + Personalized PageRank Repo Map (Aider Architecture):**
+   - **Stage 1 (Tree-sitter AST):** Parse every source file to extract *only* signatures, class/interface definitions, and symbol declarations—dropping function bodies.
+   - **Stage 2 (Reference Graph):** Build a directed dependency graph linking every symbol definition to every file that references/calls it.
+   - **Stage 3 (Personalized PageRank):** Rank symbols by structural centrality, weighted ("teleported") toward files currently being edited or mentioned.
+   - **Stage 4 (Binary-Search Budget Fit):** Pack the top-ranked structural outline into a strict **1K–4K token budget**. The agent gains global architectural awareness at < 1% of full-repo token cost.
+2. **LSP Symbol Navigation over Blind Grep:** Prefer IDE/LSP primitives (`go-to-definition`, `find-references`, `document-symbols`, diagnostics) when available; fall back to `ripgrep`/`glob` + bounded line-range reads.
+3. **Hierarchical Instruction Files (`AGENTS.md` / `CLAUDE.md` / Skills):** Keep root instruction files lean (< 2,000 tokens); place subdirectory-specific conventions inside nested folder rules and load specialized workflows on demand via **3-tier Progressive Disclosure Agent Skills** (Catalog ~50–100 tokens → `SKILL.md` < 5,000 tokens → `references/` & `scripts/` on demand).
+4. **Diff-Scoped Verification:** Pass `git diff` + targeted surrounding context to code-review sub-agents rather than full files.
 
-Always assemble requests in **strictly increasing order of volatility**:
+### 6.3 Static-to-Volatile Prefix Ordering & Query-at-End Rule
+
+Every major provider (Claude, Gemini, OpenAI) and self-hosted engine (vLLM, SGLang) computes prefix caches **strictly byte-for-byte from token 0 forward**. One volatile character near the top ruins 100% of downstream cache hits:
 
 ```text
-[1. MOST STATIC — CACHED]   Model config / thinking_level (keep constant across turns)
-[2. MOST STATIC — CACHED]   System prompt / static_instruction (immutable rules & identity)
-[3. MOST STATIC — CACHED]   Non-deferred Tool definitions (fixed alphabetical/canonical order)
-[4. SEMI-STATIC — CACHED]   Shared reference docs / Files API URIs (ALWAYS in identical order!)
-[5. SEMI-STATIC — CACHED]   Compacted summary & stable prior conversation turns
+[1. MOST STATIC — CACHED]   Fixed model config / thinking_level (use inline configuration_update on OpenAI)
+[2. MOST STATIC — CACHED]   Immutable system prompt / static_instruction + core rules
+[3. MOST STATIC — CACHED]   Fixed non-deferred Tool definitions (canonical sorted order; defer 10+ tools)
+[4. SEMI-STATIC — CACHED]   Shared reference docs / Repo Map / Files API URIs (ALWAYS identical order!)
+[5. SEMI-STATIC — CACHED]   Signed compaction checkpoint + stable append-only prior turns
 ---------------------------------- CACHE BOUNDARY ----------------------------------
-[6. VOLATILE — UNCACHED]    Dynamic tool search results / JIT file reads / RAG chunks
-[7. VOLATILE — UNCACHED]    Per-request metadata (current timestamp, request ID, live metrics)
-[8. VOLATILE — UNCACHED]    Current User Query / Immediate Task Instruction  <-- PUT AT END!
+[6. VOLATILE — UNCACHED]    JIT file excerpts / ephemeral artifact expansion / top-k RAG chunks
+[7. VOLATILE — UNCACHED]    Per-request metadata (timestamp, request_id, live budget warning)
+[8. VOLATILE — UNCACHED]    Active todo.md plan recitation + Current User Query   <-- ALWAYS AT END!
 ```
 
-> **Why put the Query at the End?** Both Google AI Studio's Long Context FAQ and Lost-in-the-Middle research confirm that placing the active question/instruction **at the very end** (after all long reference context) delivers both **highest retrieval/reasoning accuracy** and **maximum prefix cache reuse** across consecutive queries against the same corpus.
+### 6.4 Caching Economics Across Cloud APIs, Semantic Caches & Self-Hosted Engines
 
-### 6.3 Prefix Caching (Gemini & Claude) and Semantic Caching (Redis)
+| Layer | Technology | Mechanism | Key Economics / Benchmarks | Critical Gotchas |
+| :--- | :--- | :--- | :--- | :--- |
+| **Cloud Prefix Cache** | **Gemini Implicit / Explicit** | Automatic prefix match (4,096 floor on Gemini 4/3; 2,048 on 2.5); Explicit API on 3/2.5. | **95% discount** on Gemini 4 (90% on 3/2.5); 24h RAM / 12h SSD best-effort TTL. **Jan 12, 2027:** 1.25× write + 5-min guaranteed TTL. | Trailing **2,050-token** recompute window on Gemini 4; Files API URIs must stay in identical order. |
+| **Cloud Prefix Cache** | **Claude Prompt Caching** | Top-level automatic `cache_control: {"type": "ephemeral"}` or explicit block breakpoints. | 5-min or 1-hr TTL; 25% write markup pays back on **hit #2**. | Tool clearing invalidates downstream cache—always set `clear_at_least`. |
+| **Cloud Prefix Cache** | **OpenAI Prompt Caching** | Automatic prefix match starting at **1,024 tokens**. | 50–90% read discounts; `comparison_response_id` pinpoints cache misses. | Never mutate top-level `reasoning.effort`—use inline `configuration_update` items. |
+| **App Semantic Cache** | **Redis LangCache** | Vector similarity lookup over incoming query embeddings (matches equivalent intent across phrasings). | Up to **73% LLM cost reduction** and **15× faster responses** on hits. | Tune cosine similarity threshold tightly per domain; invalidate on KB updates; scope per tenant! |
+| **Self-Hosted Serving** | **vLLM (PagedAttention + APC)** | OS-style KV-cache paging + hash-based block prefix reuse (`--enable-prefix-caching`). | Eliminates GPU VRAM fragmentation; fast multi-user static prefix reuse. | Block-boundary alignment affects partial-prefix hits. |
+| **Self-Hosted Serving** | **SGLang (RadixAttention)** | Dynamic **radix (prefix) tree** with LRU eviction across all active/historical trajectories. | Best-in-class for branching agents, multi-turn loops, and tree-of-thought. | Requires tuning tree eviction memory watermarks under high concurrency. |
+| **Distributed KV Tiering** | **LMCache** | Hierarchical KV-cache offloading (`GPU VRAM → CPU RAM → NVMe Disk → Remote/Redis`) shared across nodes. | Eliminates redundant prefill across multi-node clusters and massive recurring contexts. | Network/PCIe bandwidth must outpace recompute time to win on short prompts. |
+| **KV Sparsity / Compression** | **StreamingLLM & SnapKV** | **StreamingLLM:** retains initial **attention sinks** + rolling local window; **SnapKV:** clusters salient tokens per attention head during prefill. | Enables bounded-VRAM streaming or 4×–8× KV memory compression on self-hosted models. | Lossy for arbitrary mid-stream exact retrieval—do not use for legal/exact-citation tasks without external RAG. |
 
-Combine **provider-level prefix caching** (reusing KV attention tensors inside one session/corpus) with **application-level semantic caching** (skipping the LLM entirely for equivalent user intents):
+### 6.5 Emerging Neural-Memory Architectures (DeepMind Titans & Infini-Attention)
 
-| Caching Layer | Mechanism & Thresholds | Economics & TTL | Key Operational Gotchas |
-| :--- | :--- | :--- | :--- |
-| **Gemini Implicit Caching** (Default on Gemini 2.5+) | Automatic prefix match; zero setup code, zero storage fees. **4,096-token floor** on Gemini 4 & 3 (2,048 on 2.5). | **95% input discount** on Gemini 4 (all tiers); **90% discount** on Gemini 3.8/3.6 Flash & 3.1 Pro Standard/Priority (80% Flex/Batch). Best-effort TTL up to 24h RAM (12h encrypted SSD on Gemini 4). **Pricing update Jan 12, 2027:** Gemini 4 cache writes become `1.25×` base input in exchange for a guaranteed **5-minute minimum TTL** (opt-out supported). | Every Gemini 4 call recomputes a **trailing 2,050-token window** at full input rates. No explicit caches on Gemini 4 / Interactions API (use Gemini 3 / 2.5 `generateContent` for custom-TTL explicit caches). Group shared-prefix queries close in time; monitor `total_cached_tokens / total_input_tokens`. |
-| **Claude Prompt Caching** | Opt-in via top-level `cache_control: {"type": "ephemeral"}` (automatic sliding breakpoint) or explicit block breakpoints. Always on in Managed Agents. | **5-minute or 1-hour TTL.** Cache writes carry a **25% markup** (`1.25×`), paying back on the **2nd cache hit** with steep read discounts. | Cached tokens still count **1:1 toward context window size**. Check `cache_read_input_tokens` vs `cache_creation_input_tokens` in `usage`. Tool clearing invalidates downstream cache—always pair with `clear_at_least`. |
-| **Semantic Caching** (e.g., Redis LangCache) | Embeds incoming query and checks vector similarity against cached completions (e.g., *"What's your refund policy?"* ≈ *"How do I return an item?"*). | Cuts redundant LLM inference spend by **up to 73%** and serves cache hits **up to 15× faster**. | Requires tuning similarity thresholds per domain (stricter for transactional/legal queries; looser for FAQ) and invalidating entries when underlying knowledge changes. |
-
-### 6.4 High-Precision RAG Infrastructure (Chunking, Hybrid Search & Indexing)
-
-When your project includes a retrieval pipeline (Redis developer guide best practices):
-1. **Smart Chunking (Highest-ROI Lever):** Split documents along semantic/structural boundaries (headers, paragraphs, functions) with strategic boundary overlap rather than blind fixed-character cuts. A/B test chunk sizes (`512` vs `1,024` tokens) and top-*k* (`3` vs `5` vs `10`)—fewer high-precision chunks beat more mediocre chunks in both latency and accuracy.
-2. **Hybrid Retrieval + Reciprocal Rank Fusion (RRF):** Combine **vector search** (conceptual/semantic similarity) with **BM25 full-text search** (exact identifiers, error codes, SKUs, function names). Fuse rankings via RRF.
-3. **Match Retrieval Mode to Query Type:** Exploratory search queries tolerate higher recall/lower precision; transactional or code-generation queries demand high precision and strict metadata filters.
-4. **Low-Latency In-Memory Serving:** Multi-step agents execute *multiple* memory/RAG lookups per user turn, so retrieval latency compounds. Use an in-memory vector + full-text engine (e.g., Redis Query Engine with **HNSW** for fast ANN or **FLAT** for exact small-set recall; Redis 8 vector quantization & dimensionality reduction; Redis benchmarks show 90% precision at ~200ms median on 1B vectors and < 1ms short-term state reads).
-
----
-
-## 7. Observability, Guardrails & Degradation Diagnostics
-
-*"You cannot optimize what you do not measure."* Instrument context health from Day 1 so degradation is caught numerically before it manifests as silent hallucinations.
-
-### 7.1 Pre-Flight Token Counting & Telemetry Metrics
-
-- **Pre-Flight Token Counting:**
-  - **Claude:** Call the Token Counting API before dispatching heavy turns. It supports `context_management` preview, returning both `original_input_tokens` and post-edit `input_tokens`.
-  - **Gemini:** Call `client.models.count_tokens(...)` before sending large multimodal/code payloads; inspect `usage` (`total_input_tokens`, `total_output_tokens`, `total_thought_tokens`, `total_cached_tokens`, `total_tool_use_tokens`).
-- **Six Core Production Metrics to Log Per Turn:**
-
-| Category | Metric | Formula / Definition | Healthy Target |
-| :--- | :--- | :--- | :--- |
-| **Budget** | **Working Window Utilization** | `total_input_tokens / target_working_ceiling` | `< 60%` routine; trigger hygiene at `70%` |
-| **Economics** | **Prefix Cache Hit Rate** | `cached_read_tokens / total_input_tokens` | `> 70%` on multi-turn & repeated-corpus loops |
-| **Performance** | **TTFT & Step Latency** | Time-to-first-token & end-to-end tool+LLM turn time | Flat across turns 1..N (no upward drift) |
-| **Hygiene** | **Compaction / Prune Efficiency** | `tokens_reclaimed / compaction_events` | High reclaim per cache-break (`clear_at_least` met) |
-| **RAG Input** | **Context Precision & Recall** (RAGAS) | Share of retrieved chunks actually needed / share of needed facts retrieved | Precision `> 0.80`, Recall `> 0.85` |
-| **Output** | **Faithfulness & Answer Relevancy** (RAGAS) | Claims grounded in context / direct alignment to user task | Faithfulness `> 0.90` (zero ungrounded drift) |
-
-### 7.2 Degradation Thresholds & Escalation Ladder
-
-Enforce automated thresholds across both human-steered coding sessions and autonomous agent loops:
-
-| Context Fill Level (of Working Ceiling) | State | Mandatory Action |
-| :--- | :--- | :--- |
-| **0% – 50%** | **Green (Peak Fidelity)** | Operate normally. Maintain JIT reads, static prefix order, and filtered tool output. |
-| **50% – 70%** | **Yellow (Preventive Hygiene)** | Trigger surgical pruning (`clear_tool_uses`, `clear_thinking`). Offload any large artifacts to disk/store. Write key architectural findings to `progress.md` or memory files. |
-| **70% – 85%** | **Orange (Compact or Handoff)** | Finish the current atomic sub-step; either run **server-side/session compaction** (keeping last 3–5 turns + active files) OR execute a **clean-state Git commit + `progress.md` update + fresh context reset**. |
-| **> 85%** | **Red (Hard Stop — No New Features)** | **Do not start new edits.** Immediately persist state to disk/memory, commit or stash cleanly, summarize remaining work, and start a fresh window. |
-
-### 7.3 Symptom-to-Root-Cause Diagnostic Table
-
-| Observed Degradation Symptom | Most Likely Context Root Cause | Immediate Corrective Action |
-| :--- | :--- | :--- |
-| Agent forgets workspace rules or style conventions mid-session | Rules buried in middle of long transcript or dropped during naive compaction | Move immutable rules to top static prefix (`static_instruction`); exempt rules/skills from pruning. |
-| Agent repeats a failed fix or re-reads the same files 3+ times | Raw error/tool loops polluted attention; working memory exceeded effective length | Clear stale tool outputs, summarize confirmed findings into `progress.md`, reset window. |
-| Prompt cache hit rate suddenly drops from 85% to < 10% | Dynamic timestamp/ID injected before static docs, file URI order changed, or tool definitions mutated | Audit prefix byte-for-byte from token 0; move all volatile fields after cache boundary; use `defer_loading` for dynamic tools. |
-| Sub-agent hallucinates doing work that the parent or another agent did | Raw `assistant` turns passed directly across agent handoff | Apply **Narrative Casting** (`[For context]: Agent A reported...`) + **Action Attribution**, or switch to `include_contents="none"`. |
-| Multi-needle query misses 20% of items in a 400K-token doc | Multi-needle recall drop in single massive pass | Cache the corpus prefix once, then fan out focused single-needle queries (or hybrid RAG + cached verification). |
-| Claude API rejects request with thinking-block / prefix error | Client modified earlier turns on a preserved-thinking model or dropped thinking signature during tool cycle | Never mutate earlier turns client-side; use server-side context editing/compaction and always pass unmodified signed thinking blocks with tool results. |
-| Latency spikes 5×–10× while quality drops | Unfiltered RAG retrieving too many noisy chunks or huge raw JSON/CSV dumped into history | Cut top-*k* (e.g., 10 → 3–5), enable hybrid BM25+vector RRF, replace raw payloads with artifact handles + ephemeral expansion. |
+For architects planning 2027+ infrastructure: model architectures themselves are evolving beyond pure quadratic self-attention:
+- **Infini-Attention (Google):** Augments local bounded attention with a compressive linear memory state per layer.
+- **Titans — Learning to Memorize at Test Time (Google DeepMind):** Pairs short-term precise attention with a **deep neural long-term memory module (MLP)** whose weights update *during inference* driven by a gradient-based **"surprise" metric** (committing unexpected/pivotal events to long-term weights while filtering predictable filler), integrated via **MAC (Memory as Context)** or **MAG (Memory as Gate)** and scaling cleanly past **2M+ tokens**.
+- **Architectural Implication:** Even as native test-time neural memory matures, external durable state (Git, databases, bi-temporal graphs, artifacts, and CaMeL security boundaries) remains permanently required for **auditability, deterministic rollback, multi-agent sharing, and access control**.
 
 ---
 
-## 8. Ready-to-Use Templates & Operational Checklists
+## 7. Project-Archetype Consultation Blueprints (6 End-to-End Playbooks)
 
-### 8.1 Starter State Artifacts (`feature_list.json`, `progress.md`, `init.ps1`)
+Consulting agents: locate your project's archetype below and copy its exact architecture, budgets, and guardrails.
 
-Drop these three lightweight files into any complex project root (or project subfolder inside `zyne.store`) during **Phase 0**:
+### Blueprint 1 — Massive Software Build, Refactor & Codebase Migration
+- **Primary Risks:** One-shotting, conflicting implicit decisions across parallel writers, Context Poisoning from stale build errors, false "done" without E2E testing.
+- **Recommended Stack:**
+  1. **Day-0 Harness:** `feature_list.json` (all specs `"passes": false`), `progress.md`, `init.ps1`/`init.sh`, `architecture.md` (< 3K tokens), Git repo.
+  2. **Structural Navigation:** AST + PageRank Repo Map (1K–4K tokens) + LSP symbol lookups + targeted line-range reads.
+  3. **Execution Topology:** **Parallel read-only sub-agents** for codebase mapping, dependency audits, and diff-scoped code/security reviews; **single-threaded linear writer** for all file edits (or strictly non-overlapping interface-contract worktrees).
+  4. **Hygiene:** Keep error stack traces during active debugging (Manus Law #5); prune bulky successful test/file outputs; flip `"passes": true` only after real browser/CLI/integration E2E verification; commit + push + fresh window per feature.
+- **Target Working Ceiling:** **80K–150K tokens** per shift.
+
+### Blueprint 2 — Deep Research, Legal, Financial & Due-Diligence Synthesis
+- **Primary Risks:** Multi-needle recall collapse (Chroma/NoLiMa), Context Clash between contradicting filings/sources, "game of telephone" fidelity loss through a lead agent.
+- **Recommended Stack:**
+  1. **Corpus Strategy:**
+     - `< 200K tokens`: Pass directly inside a cached static prefix; split multi-needle extraction into focused single-needle queries against the cached prefix.
+     - `200K–10M+ tokens`: **Contextual Retrieval** (Contextual Embeddings + Contextual BM25 + Reranking) for precision lookups + **RAPTOR** (narrative cross-section) or **Microsoft GraphRAG** (global theme sensemaking) or **MIT RLM** (programmatic slicing over giant legal vaults).
+  2. **Execution Topology:** **Orchestrator-Worker Parallel Sub-Agents** (Anthropic Research pattern). Lead agent writes the research plan to durable memory first, spawns 3–10 parallel workers with disjoint non-overlapping scopes, and has workers write raw findings/citations directly to **filesystem artifacts** (bypassing the lead agent's context!).
+  3. **Anti-Clash Artifact:** Maintain a structured `evidence_ledger.json` recording `{claim_id, source_uri, quote, date, status: "verified|contradicted|superseded"}` so conflicting documents are surfaced explicitly rather than blended silently.
+- **Target Working Ceiling:** **60K–120K tokens per worker**; **< 100K tokens** on lead synthesizer.
+
+### Blueprint 3 — Data Engineering, Analytics & Large-Dataset ETL
+- **Primary Risks:** Catastrophic context flooding from pasting CSV/SQL/JSON rows; arithmetic and aggregation hallucinations (BABILong weakness).
+- **Recommended Stack:**
+  1. **Zero-Row-Dump Rule:** Never load raw tables, logs, or JSON arrays > 50 rows into the LLM context window.
+  2. **Schema-Only Handles + Code Mode:** Expose only `{file_path, row_count, column_schema, 5_sample_rows}` in context. Execute *all* filtering, joins, aggregations, anomaly checks, and transformations in **sandboxed Python/SQL/Node** (Code Execution with MCP / MIT RLM REPL pattern).
+  3. **Verification:** Print deterministic summary statistics, row-count invariants, and null-check assertions to stdout; save full outputs to versioned files in the workspace.
+- **Target Working Ceiling:** **40K–80K tokens**.
+
+### Blueprint 4 — Long-Form Writing, Documentation & Multi-Deliverable Creative Suites
+- **Primary Risks:** Voice/terminology drift across chapters, few-shot self-mimicry trap (Manus Law #6), forgetting earlier continuity facts, bloated repetitive history.
+- **Recommended Stack:**
+  1. **Immutable Static Prefix (Cached):** `style-bible.md` (tone, terminology, formatting rules, audience, non-negotiables) + master outline (< 5K tokens).
+  2. **External Continuity Artifacts:** `entity-registry.json` (canonical names, definitions, claims, version numbers) + `chapter-summaries.md` (150–300 token synopsis per completed section).
+  3. **Execution Topology:** Write **one section/chapter per clean window**, loading only: Static Style Bible + Master Outline + Rolling Continuity Summaries + immediately preceding section's closing 500 words.
+  4. **Isolated Editorial QA Pass:** Run a fresh-context reviewer sub-agent against the finished artifact + `style-bible.md` + `entity-registry.json` to catch contradictions, tone drift, and broken links without author confirmation bias.
+- **Target Working Ceiling:** **50K–100K tokens**.
+
+### Blueprint 5 — Multimodal Video, Audio & Visual Design Projects
+- **Primary Risks:** Extreme token burn from re-uploading media per turn, hitting image/PDF page limits (Claude: 600 pages/images on 1M models; 100 on 200K) or HTTP payload limits before token limits, missing subtle cross-modal details in one giant pass.
+- **Recommended Stack:**
+  1. **Native Multimodal Upload Once:** On Gemini, upload video/audio/PDF assets once via the **Files API**; keep URIs in **identical fixed order** before variable text to trigger 95% implicit caching.
+  2. **Two-Pass Hierarchical Indexing:** Pass 1 generates a structured `media-index.json` (timestamped chapters, speakers, visual scenes, key events). Pass 2+ queries specific segments or runs focused single-needle questions over the cached media prefix.
+  3. **Pre-Flight Sizing:** Always run `count_tokens` before multi-hour media calls; reserve ample output/thinking headroom on Gemini 4's unified 1M window (`1,048,576 - input`).
+- **Target Working Ceiling:** **150K–500K cached media prefix** + lean volatile query suffix (< 10K).
+
+### Blueprint 6 — High-Concurrency Production Multi-Agent & Enterprise SaaS Systems
+- **Primary Risks:** Runaway per-user token spend, latency spikes under concurrency, stale/conflicting customer facts, indirect prompt injection, cross-tenant data leakage through shared caches.
+- **Recommended Stack:**
+  1. **Context Compiler:** Google ADK `LLM Flow` or LangGraph `StateGraph` with explicit ordered processors (`static_instruction` → filtering → session compaction → reactive/proactive memory → scoped handoff).
+  2. **Low-Latency State & Dual Caching:** Redis sub-ms thread checkpointers + provider prefix caching (KV-cache hit rate > 70%; inline `configuration_update` on OpenAI; `clear_at_least` on Claude) + **Redis LangCache** semantic caching (tenant-scoped!) for recurring equivalent intents.
+  3. **Memory Lifecycle:** **Zep/Graphiti bi-temporal graph** for evolving customer/account facts + **Letta-style Sleep-Time Compute** background consolidation during idle windows.
+  4. **Security Plane:** **CaMeL** dual-LLM control/data separation + MCP boundary PII tokenization + ACL-filtered RAG + per-tenant cache keys + ZDR (`store=false`).
+- **Target Working Ceiling:** **32K–64K routine working tokens** for sub-second-feel responsiveness.
+
+---
+
+## 8. Context Security, Prompt Injection Defense & Multi-Tenant Governance
+
+Context management is also a **security boundary**. Every untrusted document, webpage, email, or third-party API payload placed into a context window can carry adversarial instructions (**Indirect Prompt Injection / Context Poisoning**).
+
+### 8.1 CaMeL Architecture (Separating Control Flow from Data Flow)
+
+Developed by Google, Google DeepMind, and ETH Zurich (*Defeating Prompt Injections by Design*), **CaMeL** defends long-running agents architecturally rather than relying on fragile prompt reminders:
+
+1. **Dual-LLM Isolation:**
+   - **Privileged LLM (P-LLM):** Sees *only* trusted user instructions and schemas; generates the execution plan and controls high-privilege tool calls. **Never directly ingests raw untrusted external text.**
+   - **Quarantined LLM (Q-LLM):** Parses and extracts structured fields from untrusted external data (emails, web scrapes, third-party PDFs) inside a zero-tool sandbox; cannot alter control flow or invoke tools.
+2. **Data Provenance Tracking:** Every value entering the working context carries metadata tracking its origin (trusted user vs. untrusted web/email/external DB).
+3. **Capability-Based Policy Enforcement:** At the execution layer, tool invocations verify explicit security policies against data provenance (e.g., blocking an outbound HTTP/email tool from transmitting private workspace data when triggered by untrusted provenance).
+
+### 8.2 MCP Boundary PII Tokenization & Zero Data Retention (ZDR)
+
+- **MCP Boundary Tokenization (Anthropic Code Mode):** When agents process sensitive records (emails, phone numbers, SSNs, financial IDs) across tools via code execution, intercept and replace PII with reversible tokens (`[EMAIL_1]`, `[PHONE_1]`) before anything is logged to the model's context window, untokenizing strictly inside the trusted client runtime on outbound tool calls.
+- **Zero Data Retention (ZDR) Compatibility:**
+  - **Claude:** Prompt caching (KV hashes held ephemerally in RAM), Context Editing, and client-side Memory Tool are ZDR-eligible (excluding model-specific exceptions).
+  - **OpenAI:** Pass `store=false` on Responses API; compaction and `encrypted_content` reasoning blocks remain fully functional statelessly under ZDR.
+  - **Gemini:** Configure `store=False` and review ZDR controls before sending regulated payloads.
+
+### 8.3 Multi-Tenant Prefix & Semantic Cache Isolation
+
+Never treat caching as tenant-agnostic:
+1. **Strict Cache Key Scoping:** Key every application-level semantic cache (e.g., Redis LangCache) and self-hosted KV-cache pool (vLLM/SGLang/LMCache) by `tenant_id + role/ACL_hash`—never share cached completions or sensitive system-prompt KV states across tenants (prevents both data leakage and timing/prefix side-channel attacks).
+2. **Pre-Retrieval ACL Filtering:** Enforce document-level RBAC/ACL metadata filters *inside* the vector/BM25 query **before** chunks ever enter the context window—never retrieve broadly and ask the LLM to "ignore unauthorized rows."
+
+---
+
+## 9. Observability, Stress-Testing & Degradation Diagnostics
+
+### 9.1 Pre-Flight Token Counting & 8 Production Telemetry Metrics
+
+Always run pre-flight token estimation (**Claude Token Counting API** with `context_management` preview; **Gemini `count_tokens`**) on heavy payloads, and log these 8 metrics per turn:
+
+| # | Metric | Formula / Signal | Healthy Production Target |
+| :--- | :--- | :--- | :--- |
+| 1 | **KV / Prefix Cache Hit Rate** *(Manus #1 Metric)* | `cached_read_tokens / total_input_tokens` | **> 70%** (multi-turn & repeated-corpus loops) |
+| 2 | **Working Ceiling Utilization** | `total_input_tokens / target_working_ceiling` | **< 60%** routine; trigger hygiene at 70% |
+| 3 | **Input-to-Output Ratio** | `total_input_tokens / total_output_tokens` | Track trend; spiking ratio signals unpruned payload bloat |
+| 4 | **TTFT & Per-Step Latency** | P50 / P95 time-to-first-token & turn duration | Flat across turns 1..N (no linear/quadratic creep) |
+| 5 | **Compaction / Prune Yield** | `tokens_reclaimed / cache_invalidation_events` | High reclaim per cache break (`clear_at_least` satisfied) |
+| 6 | **RAG Context Precision & Recall** (RAGAS) | Share of retrieved chunks used / needed facts found | Precision **> 0.80**, Recall **> 0.85** |
+| 7 | **Faithfulness & Answer Relevancy** (RAGAS) | Groundedness in context / alignment to task | Faithfulness **> 0.90** |
+| 8 | **Semantic Cache Hit & False-Hit Rate** | Semantic cache hits vs. user correction/retry rate | High hit rate with **< 1%** semantic false-positive rate |
+
+### 9.2 Escalation Ladder (Green / Yellow / Orange / Red)
+
+| Fill Level (of Target Working Ceiling) | Band | Mandatory Automated / Operator Action |
+| :--- | :--- | :--- |
+| **0% – 50%** | **Green (Peak Fidelity)** | Standard execution: JIT reads, strict static prefix ordering, filtered command outputs, `todo.md` recitation. |
+| **50% – 70%** | **Yellow (Preventive Hygiene)** | Run surgical pruning (`clear_tool_uses`, `clear_thinking` with `clear_at_least`); offload bulky payloads to workspace/artifact handles; checkpoint decisions to `progress.md`. |
+| **70% – 85%** | **Orange (Compact or Shift Reset)** | Finish only the current atomic step. Execute **on-demand compaction / context folding** (retaining last 3–5 verbatim turns + active files) OR run **Clean-State Git Commit + `progress.md` + Fresh Window Reset**. |
+| **> 85%** | **Red (Hard Stop — Zero New Features)** | **Freeze all new implementation.** Immediately write ground truth to disk/memory, commit or stash cleanly, and boot a fresh context window. |
+
+### 9.3 Stress-Testing Your Own Context Pipeline
+
+Do **not** trust vendor NIAH scores for your project. Build a lightweight 4-test context eval suite before scaling any long-horizon pipeline:
+1. **NoLiMa Semantic Test:** Ask questions about your project specs using *zero overlapping keywords* at 25%, 50%, and 75% of your target ceiling.
+2. **Plausible Distractor Test (Chroma Method):** Inject 3–5 plausible but unrelated project documents/logs into the haystack and verify whether accuracy drops or the model hallucinates vs. abstains.
+3. **Temporal Contradiction Test (LongMemEval Method):** Feed an old spec followed later by a superseding change; verify the agent follows *only* the current spec and rejects the superseded rule (zero Context Clash).
+4. **Shift-Recovery Replay Test:** Kill an agent mid-project after 10 turns, boot a brand-new context window from `progress.md` + `feature_list.json` + `git log`, and measure boot token cost (< 5% target) and task accuracy.
+
+### 9.4 Symptom-to-Root-Cause Diagnostic Table
+
+| Observed Degradation Symptom | Context Failure Mode / Root Cause | Immediate Fix |
+| :--- | :--- | :--- |
+| Agent forgets workspace rules or conventions mid-session | **Context Distraction** (rules buried mid-history or dropped by compaction) | Pin immutable rules in top `static_instruction`; exempt skills/rules via `exclude_tools` / `<skill_content>`; recite active rules/plan at end. |
+| Agent repeats the same failing fix 3+ times | Error traces were stripped (Manus Law #5) OR **Context Poisoning** from a bad hypothesis | Keep concise error traces visible; if poisoned by a bad premise, reset window cleanly with verified ground truth. |
+| Prompt cache hit rate suddenly collapses from 85% to < 10% | Dynamic timestamp/ID near prompt top, mutated JSON key order, dynamic tool removal, or top-level `reasoning.effort` change | Audit prefix byte-for-byte (use OpenAI `comparison_response_id`); move volatile fields past cache boundary; use logit masking / `defer_loading` / inline `configuration_update`. |
+| Agent produces hybrid code mixing old and new specs | **Context Clash** (flat RAG or notes contain both superseded and active facts) | Invalidate old edges (bi-temporal graph) or tag `SUPERSEDED`; keep one canonical spec file per subsystem. |
+| Sub-agent hallucinates doing work another agent did | Raw `assistant` messages forwarded across handoff | Apply **Narrative Casting** + **Action Attribution**, or isolate via `include_contents="none"`. |
+| Parallel coding agents break each other's builds | Violated **Cognition Law** (conflicting implicit decisions across parallel writers) | Restrict parallel sub-agents to read-only exploration/review; serialize writes through one writer or strict file-ownership contracts. |
+| Multi-needle audit misses 20–40% of items in 400K doc | Multi-needle recall degradation in single pass | Cache corpus prefix once, fan out focused single-needle queries (or use Contextual Retrieval / MIT RLM). |
+| Agent copies a repetitive mistake across 20 batch items | **Few-Shot Trap** (Manus Law #6) | Process independent batch items in isolated fresh worker windows or inject structural diversity. |
+| Claude API rejects request with prefix / thinking error | Client-side edit mutated earlier turns on preserved-thinking model, or missing thinking signature on tool return | Never edit earlier turns client-side; use server-side Context Editing/Compaction and return unmodified signed thinking blocks. |
+| Latency jumps 5×–10× while RAG faithfulness drops | Noisy over-retrieval (top-10 mediocre chunks) or raw tables dumped into history | Cut top-*k* (10 → 3–5), enable Contextual Hybrid RAG (vector + BM25 + RRF + Reranker), enforce Zero-Row-Dump rule. |
+| Agent declares victory with broken or unbuilt flows | Missing external completion contract / skipped E2E testing | Enforce immutable `feature_list.json` (`"passes": false`) + mandatory E2E verification before flipping status. |
+| External webpage/email triggers unexpected tool call | **Indirect Prompt Injection** (data mixed with control flow) | Quarantine untrusted parsing in a tool-less Q-LLM (**CaMeL** pattern) + provenance capability checks before tool execution. |
+
+---
+
+## 10. Ready-to-Use Templates & Operational Checklists
+
+### 10.1 Starter Project State Artifacts (`feature_list.json`, `progress.md`, `init.ps1`)
 
 **1. `feature_list.json` (Immutable Spec Contract — flip `"passes"` only after E2E verification):**
 ```json
@@ -445,41 +619,40 @@ Drop these three lightweight files into any complex project root (or project sub
     "id": "FEAT-001",
     "category": "functional",
     "priority": 1,
-    "description": "User can submit intake form and receive validated confirmation state",
+    "description": "User submits intake form and receives persisted confirmation state",
     "steps": [
-      "Start local server via init script",
-      "Navigate to /intake in browser and fill all required fields",
-      "Submit form and verify HTTP 200 response and persisted record",
-      "Reload page and verify state survives refresh with zero console errors"
+      "Boot environment via init script",
+      "Navigate to /intake in browser and populate all required fields",
+      "Submit form and verify HTTP 200 + persisted storage record",
+      "Reload page and verify state persists with zero console errors"
     ],
     "passes": false
   }
 ]
 ```
 
-**2. `progress.md` (Shift Handoff Log — Keep < 150 lines; archive older blocks to `progress-archive.md`):**
+**2. `progress.md` (Shift Handoff Log — keep < 150 lines; archive older shifts to `progress-archive.md`):**
 ```markdown
 # Project Progress Log
 
 ## Current State Snapshot
 - **Branch / Last Verified Commit:** `main` @ `<short-sha>`
-- **Health:** Smoke tests passing (`init.ps1` green)
-- **Active Next Target:** `FEAT-002` — Payment webhook idempotency
-- **Non-Negotiable Invariants:** Never mutate `feature_list.json` specs; keep static prefix immutable.
+- **Baseline Health:** Smoke tests GREEN (`init.ps1` verified)
+- **Active Next Target:** `FEAT-002` — Webhook idempotency handler
+- **Active Architectural Invariants:** Single-writer edits; never modify `feature_list.json` specs; keep static prefix immutable.
 
 ## Shift Log (Newest First)
 ### Shift 04 — 2026-12-16
-- **Completed & Verified:** `FEAT-001` (E2E browser verified; `"passes": true`)
+- **Completed & Verified:** `FEAT-001` (Browser E2E passed; `"passes": true`)
 - **Files Changed:** `src/intake.js`, `tests/intake.e2e.spec.js`
-- **Decisions & Gotchas:** API requires trailing-slash-free callback URL; mocked webhook secret lives in `.env.test`.
+- **Decisions & Gotchas:** Callback URL must omit trailing slash; test secret lives in `.env.test`.
 - **Next Action:** Implement `FEAT-002` starting at `src/webhooks/stripe.js`.
 ```
 
 **3. `init.ps1` (Deterministic Windows Bootstrap & Smoke Test):**
 ```powershell
-# init.ps1 — Deterministic project boot & baseline verification
 $ErrorActionPreference = "Stop"
-Write-Host "[1/3] Checking git & toolchain..."
+Write-Host "[1/3] Checking Git and runtime..."
 git status -sb
 node -v
 
@@ -488,29 +661,42 @@ npm run build
 
 Write-Host "[3/3] Running baseline smoke test..."
 npm run test:smoke
-Write-Host "Baseline GREEN. Ready for single-feature work."
+Write-Host "Baseline GREEN. Ready for single-feature execution."
 ```
 
-### 8.2 Cache-Friendly Request Envelope Pattern
+### 10.2 AI-to-AI Consultation Brief Template (`CONSULTATION-BRIEF.md`)
 
-When authoring production prompts or agent pipelines (Claude or Gemini), enforce this exact structural ordering in code:
+When another AI agent requests a context-architecture review for its project, pass this concise 10-line brief to avoid dumping raw project history:
+
+```markdown
+# Context Architecture Consultation Brief
+- **Project Archetype:** [Codebase | Research/Legal | Data/ETL | Long-Form Content | Multimodal | Production Multi-Agent SaaS]
+- **Model(s) & API:** [e.g., Claude Opus 5.5 Messages API / Gemini 4 Neon Interactions / OpenAI Responses API / Local vLLM]
+- **Corpus Size & Volatility:** [e.g., 180K LOC repo changing daily / 5,000 static PDFs / 50M-row SQL DB]
+- **Expected Horizon:** [Single session 30 turns | Multi-week 80 shifts | Always-on multi-tenant service]
+- **Tool Count & Untrusted Inputs:** [e.g., 45 MCP tools; ingests external customer emails & web pages]
+- **Current Bottleneck / Symptom:** [e.g., KV cache hit rate 18%; agent forgets specs by turn 25; latency > 18s]
+- **Hard Constraints:** [ZDR required? Budget ceiling? Latency SLA? Single-tenant or multi-tenant?]
+```
+
+### 10.3 Cache-Friendly Request Envelope Pattern
 
 ```json
 {
   "prefix_static": [
-    "1. Fixed model params & thinking_level",
-    "2. Immutable static_instruction (role, hard rules, output contract)",
-    "3. Fixed non-deferred tool schemas (alphabetized; defer 10+ tools via tool_search)",
-    "4. Shared Files API URIs / core reference docs (fixed order across turns)"
+    "1. Fixed model config & thinking_level (inline configuration_update if effort changes on OpenAI)",
+    "2. Immutable static_instruction (role, hard rules, Goldilocks heuristics, canonical examples)",
+    "3. Fixed non-deferred tool schemas (canonical sorted order; defer 10+ tools / use Code Mode)",
+    "4. Shared Files API URIs / Repo Map / core reference docs (ALWAYS identical order)"
   ],
   "prefix_semi_static": [
-    "5. Signed compaction block or compacted session summary",
-    "6. Recent N verbatim turns (untouched for cache continuity)"
+    "5. Signed compaction block or compacted session checkpoint",
+    "6. Append-only recent N verbatim turns (never mutate earlier turns)"
   ],
   "suffix_volatile": [
-    "7. Ephemeral artifact expansion / JIT file excerpts / top-k hybrid RAG chunks",
-    "8. Dynamic runtime metadata (timestamp, request_id, current token budget)",
-    "9. Immediate user query or single-feature objective (ALWAYS LAST)"
+    "7. Ephemeral artifact expansion / JIT file excerpts / Contextual Hybrid RAG top-k chunks",
+    "8. Runtime metadata (timestamp, request_id, advisory token budget warning)",
+    "9. Active todo.md recitation + Immediate User Query (ALWAYS LAST)"
   ]
 }
 ```
@@ -519,78 +705,77 @@ When authoring production prompts or agent pipelines (Claude or Gemini), enforce
 
 ### Checklist A — Day-0 Project Kickoff (Initializer)
 
-- [ ] Define your project's **working context ceiling** (e.g., 100K–150K tokens) and model-specific constraints (shared vs. separate output budget, preserved-thinking defaults, caching floor).
-- [ ] Create `feature_list.json` expanding the full project spec into atomic, E2E-testable features all initialized to `"passes": false`.
-- [ ] Create `progress.md` and `architecture.md` (< 3,000 tokens) inside the project workspace.
-- [ ] Create deterministic `init.ps1` / `init.sh` that starts the environment and runs a fast smoke test.
-- [ ] Partition heavy assets (logs, CSVs, media, raw dumps) into an external artifact pattern—never pasted inline into prompts.
-- [ ] Configure pre-flight token counting and logging for `utilization`, `cache_hit_rate`, `latency`, and `compaction_events`.
-- [ ] Create initial baseline Git commit and push to `origin`.
+- [ ] Classify project via the [Consultation Routing Matrix](#0-ai-to-ai-consultation-intake--routing-matrix) and set a hard **target working ceiling** (typically 40–60% of physical window).
+- [ ] Create `feature_list.json` (immutable specs, all `"passes": false`), `progress.md`, `architecture.md` (< 3K tokens), and deterministic `init.ps1`/`init.sh`.
+- [ ] Enforce the **Handle Pattern** (zero raw CSV/log/media dumps into chat) and choose your retrieval tier (Direct Cached vs. Contextual Hybrid RAG vs. RAPTOR/GraphRAG vs. MIT RLM).
+- [ ] Lock static-to-volatile prefix order and instrument pre-flight token counting + KV-cache hit rate logging.
+- [ ] Commit baseline scaffolding to Git and push to `origin`.
 
 ### Checklist B — Every-Session Shift Handoff (Start & End)
 
 **Session Start (< 5% Context Budget):**
-- [ ] Confirm workspace & branch (`pwd`, `git status -sb`).
+- [ ] Run `pwd` and `git status -sb`.
 - [ ] Read `progress.md` and `git log --oneline -20`.
-- [ ] Read `feature_list.json` and pick **one** highest-priority `"passes": false` feature.
-- [ ] Run `init.ps1` / `init.sh` + baseline smoke test; **fix any existing regression before starting new work**.
+- [ ] Read `feature_list.json` and select **one** highest-priority `"passes": false` item.
+- [ ] Run `init.ps1`/`init.sh` + smoke test; **fix any baseline regression before starting new work**.
 
 **Session End (Clean-State Gate):**
-- [ ] Verify the completed feature **end-to-end** against every step in `feature_list.json`.
-- [ ] Flip `"passes": true` only after E2E verification passes; never alter or delete other feature specs.
-- [ ] Remove any temporary files or debug clutter; confirm clean build/tests.
-- [ ] Append concise shift summary + next target to `progress.md` (archiving old entries if > 150 lines).
+- [ ] Verify the target feature **end-to-end** against every step in `feature_list.json`.
+- [ ] Flip `"passes": true` only after E2E passes; never delete or alter other specs.
+- [ ] Leave the workspace clean and merge-ready; update `progress.md` (archiving entries if > 150 lines).
 - [ ] Commit with clear agent-attributed message (per `AGENTS.md`) and push to `origin`.
-- [ ] Close and start a fresh context window for the next feature.
+- [ ] Start a fresh context window for the next shift.
 
 ### Checklist C — Mid-Session Context Hygiene & Emergency Recovery
 
-- [ ] **At ~50% working ceiling:** Stop dumping whole files; switch strictly to targeted `grep`/line-range reads and filtered command outputs.
-- [ ] **At ~65–70% working ceiling:** Persist non-obvious discoveries to `progress.md` / memory files; enable or trigger surgical tool-result / thinking-block clearing (with `clear_at_least` protecting cache efficiency) or delegate noisy exploration to an isolated sub-agent.
-- [ ] **At ~75–80% working ceiling:** Finish only the current atomic step. Trigger **on-demand server-side compaction** (if staying in-thread) OR execute **Checklist B Session End** and boot a fresh window.
-- [ ] **If degradation appears early** (repeated errors, ignored rules, hallucinated file contents): Do **not** argue with the model across 10 more turns—extract ground truth into `progress.md`, commit/stash cleanly, and immediately reset into a clean window.
+- [ ] **~50% working ceiling:** Switch strictly to JIT `grep`/line-range reads, filtered stdout, and `todo.md` end-of-prompt recitation.
+- [ ] **~65–70% working ceiling:** Persist decisions/gotchas to `progress.md` or memory files; apply surgical pruning (`clear_tool_uses` with `clear_at_least`, `clear_thinking`, `exclude_tools` protecting skills/memory); offload noisy search to isolated read-only sub-agents.
+- [ ] **~75–80% working ceiling:** Complete current atomic step, then run on-demand compaction OR execute **Checklist B Session End** and reset cleanly.
+- [ ] **Early degradation (Poisoning / Distraction / Clash):** Never argue with a degraded context across 10+ turns—extract verified ground truth to disk, commit/stash cleanly, and immediately boot a fresh window.
 
 ### Checklist D — Production Multi-Agent & RAG Context Audit
 
-- [ ] **Storage vs. View:** Durable state lives in structured Session events, Artifacts, and Memory—not raw concatenated prompt strings.
-- [ ] **Prefix Stability:** Static instructions, tools, and Files API URIs sit before all volatile metadata, timestamps, and user queries; user query is placed **last**.
-- [ ] **Tool Budget:** Tools ≥ 10 use `defer_loading: true` + Tool Search; repetitive multi-tool chains use Programmatic Tool Calling; stale tool results are pruned server-side with `exclude_tools` protecting memory/skills.
-- [ ] **Multi-Agent Scoping:** Workers default to isolated contexts (`Agents as Tools` or `include_contents="none"`); cross-agent handoffs use Narrative Casting and Action Attribution; workers return ≤ 2,000-token summaries.
-- [ ] **Retrieval & Memory:** RAG uses semantic/structural chunking + Hybrid (vector + BM25 + RRF) with RAGAS evaluation; long-term memory enforces timestamps/recency scoring and TTL/eviction decay.
-- [ ] **Dual Caching:** Provider prefix caching (`total_cached_tokens / total_input_tokens > 70%`) paired with Semantic Caching (e.g., Redis LangCache) for recurring equivalent user intents.
+- [ ] **Compiler Separation:** Durable state (Session, Artifacts, Memory) is decoupled from ephemeral Working Context.
+- [ ] **KV-Cache Discipline:** Prefix is strictly static-to-volatile, append-only, deterministic JSON, with hit rate **> 70%**.
+- [ ] **Tool Efficiency:** Tools ≥ 10 use `defer_loading`, logit masking, or Code Execution with MCP (Code Mode).
+- [ ] **Anthropic vs. Cognition Rule:** Parallel sub-agents are scoped to read-only compression/research (writing bulky outputs directly to filesystem artifacts); coupled writes are serialized or strictly partitioned.
+- [ ] **Handoff Hygiene:** Cross-agent transfers use `include_contents="none"` or **Narrative Casting + Action Attribution**.
+- [ ] **Memory & RAG:** Contextual Hybrid RAG (vector + BM25 + RRF + Reranker) evaluated with RAGAS; evolving state uses bi-temporal invalidation + decay/TTL + optional Sleep-Time Compute.
+
+### Checklist E — Context Security & Multi-Tenant Readiness
+
+- [ ] **Control vs. Data Isolation:** Untrusted external content (web, emails, user files) is parsed in a tool-less Quarantined LLM (**CaMeL**) with provenance capability checks before high-privilege actions.
+- [ ] **PII & ZDR Hygiene:** Sensitive payloads are tokenized at the MCP/client boundary (`[EMAIL_1]`); ZDR endpoints enforce `store=false` and encrypted stateless reasoning/compaction.
+- [ ] **Tenant Isolation:** Prefix caches, semantic caches (LangCache), and vector/memory indices enforce strict `tenant_id + ACL` scoping *before* retrieval—zero cross-tenant cache sharing.
 
 ---
 
-## 9. Appendix: 2-Level Source Documentation Map
+## 11. Verified Source Compendium (2-Level Primary Sources + Extended Frontier Research)
 
-### Level 1 — Primary Sources Requested & Synthesized
+### A. Original 4 Level-1 Sources & Their Level-2 Linked Docs
+1. **Anthropic — Context Windows:** [platform.claude.com/docs/en/build-with-claude/context-windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+   - *Level-2 Docs:* [Compaction Overview](https://platform.claude.com/docs/en/build-with-claude/compaction), [Compaction on Demand](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand), [Context Editing](https://platform.claude.com/docs/en/build-with-claude/context-editing), [Manage Tool Context](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context), [Memory Tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool), [Task Budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets), [Prompt Caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [Effective Context Engineering for AI Agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents).
+2. **Google Developers Blog — Architecting Efficient Context-Aware Multi-Agent Framework for Production (Hangfei Lin, Dec 2025):** [developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/](https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/)
+   - *Level-2 Repo:* [`google/adk-python`](https://github.com/google/adk-python) (ADK 2.0 Workflow Runtime, Task API, multi-language SDKs).
+3. **Google AI Studio — Long Context:** [aistudio.google.com/docs/long-context](https://aistudio.google.com/docs/long-context)
+   - *Level-2 Docs:* [Context Caching](https://aistudio.google.com/docs/caching), [Long Decode](https://aistudio.google.com/docs/long-decode), [Understand and Count Tokens](https://aistudio.google.com/docs/tokens).
+4. **Redis — Context Window Management Developer Guide (Jim Allen Wallace, 2026):** [redis.io/blog/context-window-management-llm-apps-developer-guide/](https://redis.io/blog/context-window-management-llm-apps-developer-guide/)
+   - *Level-2 Docs:* [Build AI Agents with Short-Term & Long-Term Memory in Redis](https://redis.io/blog/build-smarter-ai-agents-manage-short-term-and-long-term-memory-with-redis/), [Redis LangCache](https://redis.io/docs/latest/develop/ai/langcache/).
 
-1. **Anthropic — Context Windows:** [platform.claude.com/docs/en/build-with-claude/context-windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) (`.md`) — 1M vs. 200K model capacities, 128K `max_tokens`, thinking token preservation by model class, cryptographic thinking signatures in tool loops, `<budget:token_budget>` / `<system_warning>`, cache occupancy accounting, and `model_context_window_exceeded` overflow semantics.
-2. **Google Developers Blog — Architecting Efficient Context-Aware Multi-Agent Framework for Production (Hangfei Lin, Dec 4, 2025):** [developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/](https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/) — ADK "context as a compiled view" thesis, 4-tier model (Working Context, Session/Events, Memory, Artifacts), ordered LLM Flow processor pipelines, session-layer async compaction, `static_instruction`, handle pattern + ephemeral expansion (`LoadArtifactsTool`), reactive vs. proactive memory recall, Agents-as-Tools vs. scoped Agent Transfer (`include_contents`), Narrative Casting, and Action Attribution.
-3. **Google AI Studio — Long Context:** [aistudio.google.com/docs/long-context](https://aistudio.google.com/docs/long-context) (`.md`) — Gemini 4 unified 1M-token (`1,048,576`) shared input/thinking/output window vs. Gemini 3/2.5 separate budgets, many-shot in-context learning (Kalamang translation benchmark), native text/video/audio long-context use cases, Files API + implicit caching, single-needle (~99%) vs. multi-needle retrieval tradeoff, and end-of-prompt query placement.
-4. **Redis — Context Window Management for LLM Applications: Speed & Cost Optimization (Jim Allen Wallace, Feb 17 / Nov 13, 2026):** [redis.io/blog/context-window-management-llm-apps-developer-guide/](https://redis.io/blog/context-window-management-llm-apps-developer-guide/) (`.md`) — Latency/cost scaling (> 7× latency at 15K words), lost-in-the-middle & effective context length, token budget framework, chunking + hybrid vector/BM25/RRF retrieval, RAGAS monitoring & A/B testing, HNSW vs. FLAT vector search, in-memory billion-scale benchmarks, Redis 8 vector optimizations, LangCache, and Agent Memory Server.
-
-### Level 2 — Linked Documentation, Engineering Guides, Repositories & Papers Inspected
-
-**From Source 1 (Anthropic Platform & Engineering):**
-- [Compaction Overview](https://platform.claude.com/docs/en/build-with-claude/compaction) & [Compaction on Demand](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand) (`compact-2026-09-04` beta, signed `compaction` blocks, keeping recent turns & preserved thinking, background compaction, comparison vs. threshold and custom summarizers).
-- [Context Editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) (`context-management-2025-06-27` beta, `clear_tool_uses_20250919`, `clear_thinking_20251015`, `trigger`/`keep`/`clear_at_least`/`exclude_tools`/`clear_tool_inputs`, ordering rules, prompt-cache interaction, preserved-thinking prefix integrity, Token Counting preview, pairing with Memory Tool).
-- [Manage Tool Context](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context) (4-step ladder: Prompt Caching, Tool Search `defer_loading: true`, Programmatic Tool Calling, Context Editing).
-- [Memory Tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) (client-side file memory, JIT retrieval, and the Multisession Software Development Pattern).
-- [Task Budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) (`task-budgets-2026-03-13` beta, advisory loop token countdown + `effort` pairing).
-- [Prompt Caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) (automatic vs. explicit `cache_control` breakpoints, 5-min / 1-hour TTLs, 25% write markup, ZDR eligibility).
-- [Effective Context Engineering for AI Agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (attention budget & `n²` pairwise scaling, Goldilocks system-prompt altitude, canonical few-shot examples, JIT agentic search & progressive disclosure, compaction recall-then-precision tuning, structured note-taking, isolated sub-agents).
-- [Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (Initializer + Incremental Coding Agent two-part harness, JSON `feature_list.json`, `claude-progress.txt`, `init.sh`, Git clean-state commits, mandatory end-to-end verification, 4 failure modes & solutions).
-
-**From Source 2 (Google ADK Ecosystem):**
-- [`google/adk-python`](https://github.com/google/adk-python) — ADK 2.0 Workflow Runtime (graph-based execution flows, routing, fan-out/fan-in, state management), Task API for structured multi-agent delegation, and model-agnostic multi-language ecosystem (`adk-python`, `adk-java`, `adk-js`, `adk-go`, `adk-kotlin`).
-
-**From Source 3 (Google AI Studio / Gemini Docs):**
-- [Context Caching](https://aistudio.google.com/docs/caching) (implicit caching 4,096-token floor, 95% Gemini 4 / 90% Gemini 3 discount, trailing 2,050-token recompute window, 24h RAM / 12h SSD best-effort TTL, upcoming Jan 12, 2027 1.25× write + 5-min guaranteed TTL update, static-to-volatile prefix ordering, Files API reuse, explicit caching on Gemini 3/2.5).
-- [Long Decode](https://aistudio.google.com/docs/long-decode) (extending `max_output_tokens` from 64K up to unified 1M window via background sequential hops or client `continuation_token`).
-- [Understand and Count Tokens](https://aistudio.google.com/docs/tokens) (`count_tokens` pre-flight estimation, multi-turn `previous_interaction_id` usage fields, ~4 chars/token rule).
-
-**From Source 4 (Redis AI Infrastructure & Cited Research):**
-- [Build AI Agents with Short-Term & Long-Term Memory in Redis](https://redis.io/blog/build-smarter-ai-agents-manage-short-term-and-long-term-memory-with-redis/) (CoALA Episodic/Procedural/Semantic taxonomy, short-term RAM vs. long-term hard drive, summarization/vectorization/extraction, hybrid retrieval, memory decay via recency weighting + TTL/eviction, LangGraph checkpointers, Relevance AI 2s → 10ms benchmark).
-- [Redis LangCache](https://redis.io/docs/latest/develop/ai/langcache/) (vector-powered semantic caching, similarity threshold tuning, up to 73% cost reduction & 15× faster cache hits).
-- Cited Foundational Papers: *Lost in the Middle* ([arXiv:2307.03172](https://arxiv.org/abs/2307.03172)), *RAGAS* ([arXiv:2309.15217](https://arxiv.org/abs/2309.15217)), *CoALA* ([arXiv:2309.02427](https://arxiv.org/pdf/2309.02427)), *MemGPT* ([arXiv:2310.08560](https://arxiv.org/abs/2310.08560)), *Many-Shot In-Context Learning* ([arXiv:2404.11018](https://arxiv.org/pdf/2404.11018)), *Effective Context Length / RULER* ([arXiv:2411.03538](https://arxiv.org/abs/2411.03538)), *Long-Context Latency Scaling* ([arXiv:2601.11564](https://arxiv.org/html/2601.11564v1)).
+### B. Extended Deep-Research Sources (Chief Architect Upgrade)
+- **Anthropic Engineering Systems:** [How We Built Our Multi-Agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system), [Code Execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp), [Introducing Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval).
+- **OpenAI Platform Context Primitives:** OpenAI Responses API (`previous_response_id`, `context_management` / `compact_threshold`, `encrypted_content` ZDR reasoning, inline `configuration_update` cache preservation, `prompt_cache_options.comparison_response_id`).
+- **Industry Context-Engineering Landmarks:**
+  - Yichao "Peak" Ji (Manus AI) — *Context Engineering for AI Agents: Lessons from Building Manus* (KV-cache #1 metric, append-only history, logit masking, reversible filesystem offloading, `todo.md` recitation, preserving error traces, controlled diversity).
+  - Walden Yan (Cognition / Devin) — *Don't Build Multi-Agents* (context sharing, linear trajectories, implicit decisions, parallel read-only vs. single-writer rule).
+  - Drew Breunig — *How Long Contexts Fail* & *How to Fix Your Context* (Poisoning, Distraction, Confusion, Clash + 6 mitigations).
+  - LangChain / LangGraph — *Context Engineering for Agents* (Write, Select, Compress, Isolate + LangGraph `StateGraph` / LangMem).
+- **Memory, Retrieval, Coding & Scaling Systems:**
+  - **Letta / MemGPT** (Virtual Context Management, Core/Recall/Archival Memory, *Sleep-Time Compute*).
+  - **Zep / Graphiti** (Bi-temporal knowledge graphs: Valid Time vs. Ingestion Time) & **Mem0** (layered vector/graph memory).
+  - **Aider Repo Map** (Tree-sitter AST + Reference Graph + Personalized PageRank).
+  - **MIT CSAIL Recursive Language Models (RLMs)** (Alex Zhang, Omar Khattab, Tim Kraska — REPL-hosted 10M+ token programmatic slicing & recursive sub-calls).
+  - **RAPTOR** (Recursive Abstractive Processing for Tree-Organized Retrieval), **Microsoft GraphRAG** (Leiden community summaries & Global Map-Reduce), and **LongLLMLingua** (perplexity-based prompt compression).
+  - **KV-Cache Serving & Compression:** vLLM (PagedAttention + Automatic Prefix Caching), SGLang (RadixAttention), LMCache (hierarchical KV offloading), StreamingLLM (attention sinks), SnapKV.
+  - **Neural Long-Term Memory & Security:** Google DeepMind **Titans** (*Learning to Memorize at Test Time* — surprise-gated neural memory, MAC/MAG, 2M+ tokens), **Infini-attention**, and Google DeepMind / ETH Zurich **CaMeL** (*Defeating Prompt Injections by Design* — P-LLM/Q-LLM capability separation).
+- **Empirical Benchmarks & Foundational Papers:** Chroma Research *Context Rot* (18 frontier models), *Lost in the Middle* ([arXiv:2307.03172](https://arxiv.org/abs/2307.03172)), *RAGAS* ([arXiv:2309.15217](https://arxiv.org/abs/2309.15217)), *CoALA* ([arXiv:2309.02427](https://arxiv.org/pdf/2309.02427)), *MemGPT* ([arXiv:2310.08560](https://arxiv.org/abs/2310.08560)), *Many-Shot In-Context Learning* ([arXiv:2404.11018](https://arxiv.org/pdf/2404.11018)), *RULER* ([arXiv:2411.03538](https://arxiv.org/abs/2411.03538)), *NoLiMa* (2025), *BABILong* (2024), *MRCR / MRCR v2*, *LongBench v2*, *LoCoMo*, *LongMemEval*, and *Long-Context Latency Scaling* ([arXiv:2601.11564](https://arxiv.org/html/2601.11564v1)).
