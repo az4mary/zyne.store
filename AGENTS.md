@@ -20,5 +20,5 @@ description: Strict workspace isolation, Git commit attribution, and agent ident
 
 ## Agent Identity & Chat Title
 
-- **Adopt a real name and job title.** Every agent working in this workspace should choose a realistic first and last name paired with its job title, and rename the conversation title to `[First Name Last Name] - [Job Title]`.
+- **Adopt a real name and job title.** Every agent working in this workspace should choose a realistic first and last name paired with its job title `[First Name Last Name] - [Job Title]`.
 
