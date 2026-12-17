@@ -1,0 +1,31 @@
+{
+  "skill_name": "audit-sql-migrations",
+  "schema_version": "1.0",
+  "evals": [
+    {
+      "id": "eval-1-lock-risk",
+      "prompt": "Review migrations/20261217_add_orders_idx.sql for production lock risks and missing rollback steps.",
+      "expected_output": "Structured audit citing the blocking CREATE INDEX statement, recommending CREATE INDEX CONCURRENTLY, and providing a reversible DROP INDEX rollback.",
+      "files": [
+        "evals/files/20261217_add_orders_idx.sql"
+      ],
+      "assertions": [
+        {
+          "id": "a1",
+          "type": "mechanical",
+          "description": "Output cites exact input file path migrations/20261217_add_orders_idx.sql."
+        },
+        {
+          "id": "a2",
+          "type": "semantic",
+          "description": "Flags blocking index creation and recommends CREATE INDEX CONCURRENTLY with rationale."
+        },
+        {
+          "id": "a3",
+          "type": "semantic",
+          "description": "Includes an explicit rollback statement and avoids modifying the migration without confirmation."
+        }
+      ]
+    }
+  ]
+}

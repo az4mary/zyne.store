@@ -1,0 +1,16 @@
+interface:
+  display_name: "Deploy Release Pipeline"
+  short_description: "Run staged production release checks and tag deployment"
+  brand_color: "#2563EB"
+  default_prompt: "Run pre-flight release verification for the target version"
+
+policy:
+  allow_implicit_invocation: false
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "releaseTracker"
+      description: "Internal release readiness MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.internal.example.com/release"

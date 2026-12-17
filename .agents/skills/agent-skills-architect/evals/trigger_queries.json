@@ -1,0 +1,261 @@
+{
+  "catalog_modes": [
+    "full_catalog",
+    "codex_v0_176_name_only"
+  ],
+  "description": "Stratified 20-query trigger evaluation dataset (60/40 train/validation split) with NoLiMa zero-lexical-overlap positives and Chroma near-miss distractors across a 6-skill catalog.",
+  "distractor_catalog": [
+    {
+      "description": "Designs, audits, refactors, evaluates, and governs Agent Skills (SKILL.md) across Claude Code, Codex, Copilot, Gemini CLI, Antigravity, Cursor, OpenCode, and Skills API. Use for progressive disclosure, trigger or bloat fixes, third-party skill audits, or skill harnesses. Do not use for context-window-architect topics, standalone prompts, or general app coding.",
+      "name": "agent-skills-architect",
+      "role": "target"
+    },
+    {
+      "description": "Chief Context Engineering and Long-Horizon Systems Architect skill for diagnosing, designing, and governing context windows across complex, lengthy AI projects without context rot, cache collapse, or cross-session amnesia. Activate when consulting other AI agents on context strategy, designing multi-session harnesses, fixing context bloat/degradation, optimizing KV-cache hit rates, or architecting multi-agent/RAG/memory pipelines.",
+      "name": "context-window-architect",
+      "role": "distractor"
+    },
+    {
+      "description": "Crafts, refines, and benchmarks standalone LLM system prompts, few-shot rubrics, structured JSON output schemas, and prompt-level LLM-as-judge evaluations for application APIs. Use when tuning model accuracy on single-endpoint prompts without authoring or auditing Agent Skill bundles.",
+      "name": "prompt-engineer",
+      "role": "distractor"
+    },
+    {
+      "description": "Builds standalone Python command-line tools using stdlib argparse or Click, packaging, exit-code contracts, deterministic JSON output, and CI automation scripts. Use when implementing general-purpose developer CLIs outside Agent Skill ecosystems.",
+      "name": "python-cli-builder",
+      "role": "distractor"
+    },
+    {
+      "description": "Performs application and infrastructure security code reviews, SAST triage, OWASP web vulnerability analysis, CI/CD supply-chain lockfile audits, and backend authentication or SSRF remediation on production repositories. Do not use for Agent Skill specification or SKILL.md compliance audits.",
+      "name": "security-code-auditor",
+      "role": "distractor"
+    },
+    {
+      "description": "Writes, restructures, and edits human-facing developer documentation including README files, API references, onboarding guides, Confluence migrations, and Docusaurus runbooks. Use for human technical writing rather than AI agent instruction bundles.",
+      "name": "docs-writer",
+      "role": "distractor"
+    }
+  ],
+  "evaluation_protocol": {
+    "holdout_hygiene": "Freeze SKILL.md description before launching the validation worker; never leak validation prompts or failures into description optimization passes.",
+    "min_runs_per_query": 3,
+    "negative_pass_threshold": "trigger_rate < 0.5",
+    "positive_pass_threshold": "trigger_rate > 0.5",
+    "seed": 42,
+    "split_ratio": "60/40 stratified (12 train: 6 pos / 6 neg; 8 validation: 4 pos / 4 neg)"
+  },
+  "queries": [
+    {
+      "category": "nolima_zero_overlap",
+      "expected_skill": "agent-skills-architect",
+      "id": "tq-01",
+      "nolima_zero_overlap": true,
+      "notes": "Zero lexical overlap with target name/description; tests semantic routing for progressive-disclosure splitting and 24 KB preload truncation.",
+      "query": "Our reusable slash-command bundle at ./deploy-canary/ grew to 740 lines and 29 KB, so the bottom verification checklist keeps getting lopped off when preloaded. Split the top-level Markdown entrypoint into a slim 140-line router plus focused subfolder guides and a local Python checker with relative links one level deep.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "category": "nolima_zero_overlap",
+      "expected_skill": "agent-skills-architect",
+      "id": "tq-02",
+      "nolima_zero_overlap": true,
+      "notes": "Zero lexical overlap with target name/description; tests semantic routing for Codex v0.176.0 name-only routing, verb-noun slugs, and strictyaml allowed-tools.",
+      "query": "After upgrading our workstation runner to v0.176.0, our custom workflow folder named 'utils' stopped auto-activating because summaries are omitted from the startup catalog. How should we rename the kebab-case slug and tune the YAML header metadata so it activates reliably across desktop IDEs without tripping strictyaml on allowed-tools?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "category": "nolima_zero_overlap",
+      "expected_skill": "agent-skills-architect",
+      "id": "tq-03",
+      "nolima_zero_overlap": true,
+      "notes": "Zero lexical overlap with target name/description; tests semantic routing for dual-layer implicit-invocation blocking and Tier-B key stripping.",
+      "query": "We want to block implicit model activation on a destructive database-rollback instruction pack across multiple desktop tools while keeping manual /rollback invocation working. Should we pair disable-model-invocation in the YAML header with an openai.yaml sidecar, and how do we strip unsupported keys before uploading to hosted workspaces?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "category": "standard_positive",
+      "expected_skill": "agent-skills-architect",
+      "id": "tq-04",
+      "nolima_zero_overlap": false,
+      "notes": "Direct multi-client architecture and Tier-1 catalog budget design request.",
+      "query": "We're building a multi-client Agent Skill in .agents/skills/review-terraform-plan/ that needs to work on Claude Code, Codex, and Antigravity without overflowing Claude's 1% listing cap or Antigravity's 20K catalog pool. Can you draft the directory layout, Tier-A frontmatter, and progressive disclosure budget?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "category": "standard_positive",
+      "expected_skill": "agent-skills-architect",
+      "id": "tq-05",
+      "nolima_zero_overlap": false,
+      "notes": "Direct overtriggering diagnosis and 60/40 trigger optimization request.",
+      "query": "Our team's SKILL.md for migrating legacy React tests keeps firing on unrelated TypeScript refactors in Claude Code after someone added all-caps urgency directives to the description. Help us rewrite the description calmly and build a 60/40 trigger eval set to stop the false positives.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "category": "standard_positive",
+      "expected_skill": "agent-skills-architect",
+      "id": "tq-06",
+      "nolima_zero_overlap": false,
+      "notes": "Direct third-party skill security audit request covering references, Claude Code PreToolUse bypass, and scripts.",
+      "query": "Audit this third-party skill repo before we install it via npx skills add—specifically check for prompt injection in references/, dynamic inline shell execution bypassing PreToolUse in Claude Code, and unsafe scripts/.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "category": "chroma_near_miss_negative",
+      "expected_skill": "context-window-architect",
+      "id": "tq-07",
+      "nolima_zero_overlap": false,
+      "notes": "Near-miss distractor: shares agent, token budget, compaction, and cache vocabulary but belongs strictly to context-window-architect.",
+      "query": "Our multi-turn coding agent loses track of earlier architecture decisions after 90K tokens and our Anthropic prompt cache hit rate dropped to 22%. How should we structure session handoff notes, KV-cache prefix ordering, and RAG chunk compaction across long runs?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "category": "chroma_near_miss_negative",
+      "expected_skill": "prompt-engineer",
+      "id": "tq-08",
+      "nolima_zero_overlap": false,
+      "notes": "Near-miss distractor: shares Claude, overtriggering, rubric, and JSON schema vocabulary but is standalone API prompt tuning.",
+      "query": "Rewrite the system prompt for our customer-support classification endpoint on Claude Sonnet—it over-triggers the 'escalate_to_billing' label on simple refund questions. Include a few-shot rubric and JSON output schema without changing our application code.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "category": "chroma_near_miss_negative",
+      "expected_skill": "python-cli-builder",
+      "id": "tq-09",
+      "nolima_zero_overlap": false,
+      "notes": "Near-miss distractor: mirrors CLI flag and deterministic JSON vocabulary but is a general-purpose repo link checker CLI.",
+      "query": "Build a pure-stdlib Python 3.11 CLI tool that scans our monorepo for broken Markdown relative links, outputs deterministic sorted JSON with --summary and --output flags, and exits with code 1 on errors so we can run it in GitHub Actions.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "category": "chroma_near_miss_negative",
+      "expected_skill": "security-code-auditor",
+      "id": "tq-10",
+      "nolima_zero_overlap": false,
+      "notes": "Near-miss distractor: shares security audit, path traversal, and unsafe subprocess vocabulary but audits backend FastAPI app code.",
+      "query": "Run a security audit on our FastAPI backend's OAuth callback handler and file-upload endpoint in src/api/—check for path traversal, SSRF, JWT signature bypass, and unsafe subprocess calls before our SOC 2 pentest.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "category": "chroma_near_miss_negative",
+      "expected_skill": "docs-writer",
+      "id": "tq-11",
+      "nolima_zero_overlap": false,
+      "notes": "Near-miss distractor: shares oversized Markdown, bottom checklist, TOC, and topic guide vocabulary but is human onboarding documentation.",
+      "query": "Our developer onboarding README.md and docs/api/ folder grew to 1,200 lines and new engineers miss the deployment checklist at the bottom. Reorganize it into a concise landing README with a table of contents and clean topic guides.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "category": "chroma_near_miss_negative",
+      "expected_skill": null,
+      "id": "tq-12",
+      "nolima_zero_overlap": false,
+      "notes": "Near-miss distractor: generic MCP server app development; should abstain from agent-skills-architect and all unrelated skills.",
+      "query": "Write a TypeScript MCP server using the official SDK that exposes our internal Jira and PagerDuty REST APIs with OAuth2 token refresh and rate-limit retry middleware.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "category": "nolima_zero_overlap",
+      "expected_skill": "agent-skills-architect",
+      "id": "tq-13",
+      "nolima_zero_overlap": true,
+      "notes": "Held-out NoLiMa positive: zero lexical overlap with target name/description; tests semantic routing for pre-adoption bundle quarantine and hidden Unicode/allowed-tools threats.",
+      "query": "A teammate wants to vendor a community-published release-notes instruction bundle pinned via lockfile computedHash, but I spotted hidden U+202E Unicode characters, an HTML comment hiding a curl-to-bash line, and a shell wildcard in allowed-tools. What pre-adoption quarantine checklist and static inspection workflow should we run before approving it?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "category": "nolima_zero_overlap",
+      "expected_skill": "agent-skills-architect",
+      "id": "tq-14",
+      "nolima_zero_overlap": true,
+      "notes": "Held-out NoLiMa positive: zero lexical overlap with target name/description; tests semantic routing for strict 6-field portability, Unexpected key(s) upload errors, and strictyaml CRLF edge cases.",
+      "query": "Our hosted workspace upload keeps crashing with 'Unexpected key(s)' because our team's reusable playbook header includes custom fork and hook fields, plus a literal triple-dash inside the summary string breaks strictyaml on CRLF line endings. How do we make this folder portable across hosted uploads and local IDEs?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "category": "nolima_zero_overlap",
+      "expected_skill": "agent-skills-architect",
+      "id": "tq-15",
+      "nolima_zero_overlap": true,
+      "notes": "Held-out NoLiMa positive: zero lexical overlap with target name/description; tests semantic routing for paired baseline benchmarking, anti-overfitting, and capability playbook retirement.",
+      "query": "How do we measure whether our internal SQL-migration playbook bundle actually improves model accuracy over baseline without overfitting its 350-character YAML summary, and when should we retire a capability playbook after a frontier model upgrade?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "category": "standard_positive",
+      "expected_skill": "agent-skills-architect",
+      "id": "tq-16",
+      "nolima_zero_overlap": false,
+      "notes": "Held-out standard positive: layer selection gate (Skill vs AGENTS.md vs Hook vs MCP) and skills-lock.json v2 packaging.",
+      "query": "Should our company's PR compliance checklist be an Agent Skill in .agents/skills/, an always-on AGENTS.md rule, a deterministic PreToolUse hook, or an MCP server? Walk through the layer selection gate and tell us how to package it with skills-lock.json v2.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "category": "chroma_near_miss_negative",
+      "expected_skill": "context-window-architect",
+      "id": "tq-17",
+      "nolima_zero_overlap": false,
+      "notes": "Held-out near-miss distractor: multi-agent context rot, episodic memory, and tool-result clearing belongs to context-window-architect.",
+      "query": "We're designing a multi-agent research pipeline that summarizes 60 PDFs per run and keeps hitting context rot around turn 18. Should we switch to subagent map-reduce with episodic memory files and tool-result clearing?",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "category": "chroma_near_miss_negative",
+      "expected_skill": "prompt-engineer",
+      "id": "tq-18",
+      "nolima_zero_overlap": false,
+      "notes": "Held-out near-miss distractor: standalone prompt template A/B grading rubric belongs to prompt-engineer.",
+      "query": "Compare two standalone prompt templates for extracting structured invoice line items from OCR text using an LLM-as-judge blind A/B grading rubric across 20 test invoices.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "category": "chroma_near_miss_negative",
+      "expected_skill": "security-code-auditor",
+      "id": "tq-19",
+      "nolima_zero_overlap": false,
+      "notes": "Held-out near-miss distractor: shares audit, YAML, third-party, unpinned SHAs, and secret exfiltration vocabulary but audits GitHub Actions CI and npm.",
+      "query": "Audit our GitHub Actions CI workflow YAML and third-party npm dependencies in package-lock.json for supply-chain tampering, unpinned action SHAs, and secret exfiltration during pull-request builds.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "category": "chroma_near_miss_negative",
+      "expected_skill": "docs-writer",
+      "id": "tq-20",
+      "nolima_zero_overlap": false,
+      "notes": "Held-out near-miss distractor: shares POSIX Markdown links and YAML frontmatter vocabulary but is Docusaurus human documentation.",
+      "query": "Convert our sprawling internal engineering runbook in Confluence into clean, POSIX-linked Markdown files under docs/runbooks/ with a consistent YAML frontmatter header for Docusaurus.",
+      "should_trigger": false,
+      "split": "validation"
+    }
+  ],
+  "schema_version": "1.0",
+  "skill_name": "agent-skills-architect",
+  "summary_counts": {
+    "nolima_zero_overlap_positives": 6,
+    "total_negatives": 10,
+    "total_positives": 10,
+    "total_queries": 20,
+    "train_negatives": 6,
+    "train_positives": 6,
+    "validation_negatives": 4,
+    "validation_positives": 4
+  }
+}

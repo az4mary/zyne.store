@@ -1,0 +1,64 @@
+{
+  "skill_name": "audit-sql-migrations",
+  "schema_version": "1.0",
+  "split_policy": {
+    "seed": 42,
+    "train_ratio": 0.6,
+    "validation_ratio": 0.4,
+    "trials_per_query": 3,
+    "freeze_description_before_validation": true
+  },
+  "distractor_catalog": [
+    {
+      "name": "audit-sql-migrations",
+      "description": "Audits SQL database migration files for table-locking operations, destructive column drops, and missing rollback steps."
+    },
+    {
+      "name": "tune-orm-queries",
+      "description": "Optimizes slow application ORM queries, N+1 loops, and query plans in application code."
+    },
+    {
+      "name": "python-cli-builder",
+      "description": "Builds non-interactive Python command-line tools with argparse, structured JSON output, and unit tests."
+    }
+  ],
+  "train": [
+    {
+      "id": "tr-pos-1",
+      "query": "Can you check migrations/0042_alter_users.sql before we run it on prod? I'm worried adding a NOT NULL default column will stall checkout writes.",
+      "should_trigger": true,
+      "nolima_zero_overlap": false,
+      "rationale": "Direct migration lock-risk review."
+    },
+    {
+      "id": "tr-pos-2",
+      "query": "We're about to rename the status column on our 40M-row invoices table tonight with zero downtime — sanity-check this rollout script for locking hazards.",
+      "should_trigger": true,
+      "nolima_zero_overlap": true,
+      "rationale": "NoLiMa positive with indirect phrasing and zero literal 'migration' keyword overlap."
+    },
+    {
+      "id": "tr-neg-1",
+      "query": "Our SQLAlchemy endpoint takes 2.4s because it emits 80 SELECT queries per page load; help me add eager loading.",
+      "should_trigger": false,
+      "distractor_target": "tune-orm-queries",
+      "rationale": "Near-miss negative sharing SQL vocabulary but targeting ORM query tuning."
+    }
+  ],
+  "validation": [
+    {
+      "id": "val-pos-1",
+      "query": "Before CI deploys tonight, look over our DDL patch that drops legacy_code on accounts and adds a unique constraint on email.",
+      "should_trigger": true,
+      "nolima_zero_overlap": true,
+      "rationale": "Held-out NoLiMa positive testing indirect DDL review."
+    },
+    {
+      "id": "val-neg-1",
+      "query": "Write a Python CLI script that parses CSV invoices and outputs a JSON summary with --output support.",
+      "should_trigger": false,
+      "distractor_target": "python-cli-builder",
+      "rationale": "Held-out near-miss negative for CLI engineering."
+    }
+  ]
+}
