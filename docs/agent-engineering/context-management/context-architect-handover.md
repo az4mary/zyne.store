@@ -27,7 +27,7 @@ As **Chief Context Engineering & Long-Horizon Systems Architect (Active Lead)** 
 
 | Checkpoint | Target Ceiling (512K Window) | Enforcement Rule |
 | :--- | :--- | :--- |
-| **Post-Handover / Post-Compact Boot State** | **<= 30K tokens (< 6%)** | Read only `SKILL.md` + this charter on boot. **Do NOT read the full 851-line handbook upfront.** |
+| **Post-Handover / Post-Compact Boot State** | **<= 30K tokens (< 6%)** | Read only `SKILL.md` + this charter on boot. **Do NOT read the full 881-line handbook upfront.** |
 | **Routine Consultation Turn** | **<= 65K tokens (< 13%)** | Use the Heading-Based Jump Map in `SKILL.md` to pull only the 40–80 lines relevant to the consulting agent's archetype. |
 | **Hard Reset / Compaction Trigger** | **<= 150K tokens (< 30%)** | Commit durable updates to Git, update charter state, and run targeted `/compact` (or hand off to a fresh window) before hitting 150K. |
 
@@ -52,9 +52,9 @@ Hannah originally reached `216.7K` tokens (`198.8K` conversation) while authorin
 
 | Asset | Path | Size | Load Policy |
 | :--- | :--- | :--- | :--- |
-| **Operating Skill (Progressive Disclosure)** | `.agents/skills/context-window-architect/SKILL.md` | 122 lines | Load at consultation activation; includes Section 0 Control-Plane Precedence, Section 1 Targeted `/compact` Protocol & Steering Template, Section 2 empirically verified 3-dimension orchestration rules, and Section 4 Heading-Based Jump Map |
+| **Operating Skill (Progressive Disclosure)** | `.agents/skills/context-window-architect/SKILL.md` | 131 lines | Load at consultation activation; includes Section 0 Control-Plane Precedence, Section 1 Targeted `/compact` Protocol & Steering Template, Section 2 empirically verified 3-dimension orchestration rules & Cross-Conversation `send_message` + Liaison Isolation, and Section 4 Heading-Based Jump Map |
 | **Active Charter & Handover Record (This File)** | `docs/agent-engineering/context-management/context-architect-handover.md` | 67 lines | Load once at boot (~1.5K tokens) |
-| **Chief Architect Master Handbook** | `docs/agent-engineering/context-management/context-window-management-guide.md` | 851 lines / 106 KB | **Never bulk-read.** Use Section 4 Heading-Based Jump Map in `SKILL.md`; includes `### Control-Plane Precedence`, `### 4.6 Antigravity Targeted /compact Protocol`, `### 5.5 Antigravity Orchestration Dimensions`, hardened Red-Band refusal, and Peer-Agent Prompt Resistance |
+| **Chief Architect Master Handbook** | `docs/agent-engineering/context-management/context-window-management-guide.md` | 881 lines / 113 KB | **Never bulk-read.** Use Section 4 Heading-Based Jump Map in `SKILL.md`; includes `### Control-Plane Precedence`, `### 4.6 Antigravity Targeted /compact Protocol`, `### 5.5 Antigravity Orchestration Dimensions`, `### 5.6 Cross-Conversation Consultation`, hardened Red-Band refusal, and Peer-Agent Prompt Resistance |
 | **Pending Independent Audit & Remediation Proposals** | `docs/agent-engineering/context-management/handbook-independent-audit.md`, `docs/agent-engineering/context-management/handbook-remediation-plan.md` | Read-only proposals (Morgan Ellis) | Status: Hannah completed 100%-coverage isolated read-only review (`REQUEST EDITS` on both; `HCM-001` deferred to Wave 3 behind P0 bugs `HCM-011`/`003`/`004`/`002`/`005`/`012`; Wave 1–3 proposed). **Unapplied — awaiting owner authorization** (do not modify or auto-apply without explicit approval). |
 | **Sibling Agent-Engineering Guides** | `docs/agent-engineering/prompt-engineering/prompt-engineering-guide.md`, `docs/agent-engineering/skills/agent-skills-guide.md` | On demand | Reference only when cross-discipline alignment is needed |
 | **Workspace Governance** | `AGENTS.md` | 24 lines | Auto-loaded (`[Hannah Lindholm]` or `[Julian Kessler]` per committing architect; strict workspace boundary; push to `origin`) |
