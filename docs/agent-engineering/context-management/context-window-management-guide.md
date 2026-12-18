@@ -32,6 +32,7 @@
    - [4.3 Surgical Context Editing (Tool & Thinking Clearing)](#43-surgical-context-editing-tool--thinking-clearing)
    - [4.4 Compaction, Context Folding & Recursive Language Models (MIT RLM)](#44-compaction-context-folding--recursive-language-models-mit-rlm)
    - [4.5 Advisory Task Budgets, Effort Calibration & Gemini Long Decode](#45-advisory-task-budgets-effort-calibration--gemini-long-decode)
+   - [4.6 Antigravity Targeted `/compact` Protocol & Reusable Steering Template (Empirically Verified)](#46-antigravity-targeted-compact-protocol--reusable-steering-template-empirically-verified)
 5. [Multi-Agent Context Architecture: When to Isolate vs. When to Stay Linear](#5-multi-agent-context-architecture-when-to-isolate-vs-when-to-stay-linear)
    - [5.1 The Anthropic vs. Cognition Law (Parallel Reads vs. Linear Writes)](#51-the-anthropic-vs-cognition-law-parallel-reads-vs-linear-writes)
    - [5.2 Delegation Patterns & Filesystem Artifact Bypass](#52-delegation-patterns--filesystem-artifact-bypass)
@@ -363,6 +364,46 @@ When raw history itself grows past your working ceiling—or when a single task'
 
 - **Claude Task Budgets (`task-budgets-2026-03-13`):** Set `output_config: { effort: "high", task_budget: { type: "tokens", total: 64000 } }`. Claude receives a live countdown across thinking, tools, and output, letting it **self-regulate and finish gracefully** (summarizing state instead of crashing mid-refactor). Use `effort` for per-step reasoning depth and `task_budget` for total loop spend.
 - **Gemini 4 Long Decode:** Default `max_output_tokens` is 64K (65,536). Raise past 64K (up to `1,048,576 - input`) via `background: true` (server-managed sequential hops) or client `continuation_token` loops **only** for genuinely deep single-pass reasoning/synthesis—never to subsidize an unfocused edit loop.
+
+### 4.6 Antigravity Targeted `/compact` Protocol & Reusable Steering Template (Empirically Verified)
+
+> **Empirical Workspace Benchmark (`2026-12-18`, Antigravity UI Screenshots):** Measured directly in Antigravity before (`08:31`) and immediately after (`08:34`) running a targeted `DROP:` / `KEEP:` `/compact` command on a live `512K`-window session:
+
+| Metric (`512K` Window) | Before `/compact` (`08:31`) | After `/compact` (`08:34`) | Verified Delta |
+| :--- | :--- | :--- | :--- |
+| **Total Context Used** | `340.7K / 512K` (`67%`) | `24.8K / 512K` (`5%` Green Band) | **`-315.9K` (`-92.7%`)** |
+| **Conversation Payload** | `320.8K` | `8.3K` | **`-312.5K` (`-97.4%`)** |
+| **Instructions & Tools** | `19.9K` | `16.5K` | **`-3.4K`** (dynamically loaded skill/tool schemas cleared on compaction) |
+| **Free Window Space** | `171.3K` | `487.2K` | **`+315.9K` recovered** |
+| **Visible Gemini Quota** | Weekly `51% left`, 5h `70% left` | Weekly `51% left`, 5h `70% left` | **`0%` visible quota delta** |
+
+#### Antigravity `/compact` Mechanics & Critical UI Gotchas
+- **User-Only Slash Command:** `/compact` can **only** be executed by the user in chat—agents cannot invoke it directly, and subagents cannot compact a parent conversation.
+- **Plain-Text Paste Rule (Critical UI Gotcha):** Always present the tailored `/compact` command as plain copy-pasteable text or explicitly warn the user to paste it as **plain text directly into the chat input** (never as a fenced code-block paste). In Antigravity, pasting a fenced code block attaches `@[code_block]` as an attachment instead of firing the `/compact` slash command.
+
+#### Pre-Compaction Workflow (Delegate Prep to a Clean-Window Subagent)
+Never compact a thread that holds uncommitted work or unpersisted decisions. Run this 4-step sequence before compaction:
+1. **Persist durable state on disk:** Delegate a clean-window `self` subagent to update durable docs, handover files, `progress.md`, and state artifacts.
+2. **Purge obsolete scratch files:** Delete temporary scratch or artifact files that are no longer needed.
+3. **Commit and push to `origin`:** Have the subagent stage, commit, and push all verified work so Git is the durable source of truth before chat history is compressed.
+4. **Emit the tailored plain-text `/compact` command:** The coordinator prints a thread-specific `DROP:` / `KEEP:` steering command as plain text for the user to paste and run.
+
+#### Reusable `/compact` Steering Template (`DROP:` / `KEEP:` Pattern)
+In practice, replace `<...>` with the concrete noise classes and durable pointers of the active thread (as demonstrated in the `2026-12-18` compaction). Copy only the inner text and paste it as **plain text** directly into the chat input:
+
+```text
+/compact Focus strictly on retaining final durable pointers and discarding all intermediate bloat:
+DROP: <raw scrapes/fetches, failed CLI/test retries, redundant search summaries, full write_file/edit payloads, raw subagent listings, partial or superseded file reads>.
+KEEP: (1) Canonical file paths, line counts, and verified Git commit SHAs on origin/main; (2) Active subagent/successor conversation IDs and key runtime config; (3) Verified empirical metrics and architectural decisions; (4) Open blockers, unapplied proposals, and exact next actions.
+```
+
+#### Decision Rule: Isolation vs. Targeted `/compact` vs. Full Handover
+
+| Mechanism | When to Use | Prerequisites & Non-Negotiable Rule |
+| :--- | :--- | :--- |
+| **1. Isolation First (Prevent Bloat)** | Default on every task: keep the main coordinator thread **`<= 65K`** by offloading heavy reads, searches, audits, and isolated edits to `research`, `self`, `/teamwork`, or `/swarm` (see [Sec 5.5](#55-antigravity-orchestration-dimensions-subagents-vs-teamwork-vs-swarm-empirically-verified)). | Never treat `/compact` as an excuse to dump raw payloads or bulk reads into the coordinator window. |
+| **2. Targeted `/compact`** | Working thread enters **Yellow/Orange (`65K–150K`)**—or to recover an unexpectedly bloated **`> 150K`** thread where preserving thread continuity and active subagent bindings is valuable. | **Mandatory prerequisite:** Delegate cleanup + Git commit/push to a clean-window `self` subagent *first*, then deliver the tailored `DROP:` / `KEEP:` command as plain text. |
+| **3. Full New-Conversation Handover** | Permanent role transitions/retirements, corrupted or conflicting reasoning loops (Context Poisoning / Clash), or whenever a clean zero-history audit is required. | Commit clean state + update handover/progress files, boot the successor in `< 30K` (`< 6%`), and retire the old thread. |
 
 ---
 
@@ -759,7 +800,7 @@ When another AI agent requests a context-architecture review for its project, pa
 
 - [ ] **~50% working ceiling:** Switch strictly to JIT `grep`/line-range reads, filtered stdout, and `todo.md` end-of-prompt recitation.
 - [ ] **~65–70% working ceiling:** Persist decisions/gotchas to `progress.md` or memory files; apply surgical pruning (`clear_tool_uses` with `clear_at_least`, `clear_thinking`, `exclude_tools` protecting skills/memory); offload noisy search to isolated read-only sub-agents.
-- [ ] **~75–80% working ceiling:** Complete current atomic step, then run on-demand compaction OR execute **Checklist B Session End** and reset cleanly.
+- [ ] **~75–80% working ceiling:** Complete current atomic step, then run on-demand compaction (in Antigravity, commit durable state via a clean-window subagent first and run targeted `/compact` per [Sec 4.6](#46-antigravity-targeted-compact-protocol--reusable-steering-template-empirically-verified)) OR execute **Checklist B Session End** and reset cleanly.
 - [ ] **Early degradation (Poisoning / Distraction / Clash):** Never argue with a degraded context across 10+ turns—extract verified ground truth to disk, commit/stash cleanly, and immediately boot a fresh window.
 
 ### Checklist D — Production Multi-Agent & RAG Context Audit

@@ -42,6 +42,24 @@ Practice strict context hygiene in every session—never let your own window blo
 5. **1-turn toolchain check:** Verify available CLIs/runtimes in one lightweight check before running complex scripts; filter command stdout (`head`/`tail`/quiet flags) to avoid truncated log spam.
 6. **Follow the Anthropic vs. Cognition Law:** Parallelize **read-only** exploration/review; serialize **coupled writes** through a single writer (or frozen-interface Git worktrees with disjoint file ownership).
 
+### Targeted `/compact` Protocol & Steering Template (Empirically Verified)
+
+> **Empirical Benchmark (`2026-12-18`, Antigravity UI):** Targeted `/compact` reduced a live session from **`340.7K / 512K` (`67%`)** (`19.9K` instructions/tools, `320.8K` conversation, `171.3K` free) to **`24.8K / 512K` (`5%` Green Band)** (`16.5K` instructions/tools, `8.3K` conversation, `487.2K` free) — **`-315.9K` total (`-92.7%`)**, **`-312.5K` conversation (`-97.4%`)**, **`-3.4K` instructions/tools** (cleared dynamically loaded schemas), **`+315.9K` free recovered**, and **`0%` visible quota delta** (`51%` weekly / `70%` 5h Gemini limits unchanged).
+
+- **Antigravity Mechanics & Plain-Text Paste Rule (Critical UI Gotcha):** `/compact` is a **user-only slash command**—agents cannot execute it directly and subagents cannot compact a parent thread. Present the command as plain copy-pasteable text (or explicitly instruct the user to paste as **plain text directly into the chat input**): pasting a fenced code block attaches `@[code_block]` instead of firing `/compact`.
+- **Pre-Compaction Workflow (Clean-Window Subagent Prep):** Before the user runs `/compact`, delegate a clean-window `self` subagent to (1) update durable docs/handover/state files on disk, (2) delete temporary scratch/artifact files no longer needed, and (3) commit and push all verified work to `origin` so Git is the durable source of truth before compressing chat history. Then print the tailored plain-text `/compact` steering command.
+- **Decision Rule (Isolation vs. `/compact` vs. Full Handover):**
+  - **Prevent bloat first:** Use subagents (`research`, `self`, `/teamwork`, `/swarm`) so the main thread stays `<= 65K`.
+  - **Targeted `/compact`:** Use when a working thread enters Yellow/Orange (`65K–150K`)—or to recover an unexpectedly bloated `> 150K` thread where preserving thread continuity/subagent bindings is valuable—**only after** committing durable state to Git.
+  - **Full New-Conversation Handover:** Use for permanent role transitions, corrupted/conflicting reasoning loops, or when a clean zero-history audit is required.
+- **Reusable `/compact` Steering Template (`DROP:` / `KEEP:` Pattern)** — replace `<...>` with the thread's concrete noise classes and durable pointers; when delivering in chat, send/paste as **plain text**, not a fenced code block:
+
+```text
+/compact Focus strictly on retaining final durable pointers and discarding all intermediate bloat:
+DROP: <raw scrapes/fetches, failed CLI/test retries, redundant search summaries, full write_file/edit payloads, raw subagent listings, partial or superseded file reads>.
+KEEP: (1) Canonical file paths, line counts, and verified Git commit SHAs on origin/main; (2) Active subagent/successor conversation IDs and key runtime config; (3) Verified empirical metrics and architectural decisions; (4) Open blockers, unapplied proposals, and exact next actions.
+```
+
 ## 2. Three Orchestration Dimensions (When & How to Use)
 
 Antigravity exposes three orchestration dimensions, measured in an **Empirical Workspace Benchmark (`2026-12-18`)** via live `transcript.jsonl` telemetry:
@@ -87,7 +105,7 @@ Canonical reference: `docs/agent-engineering/context-management/context-window-m
 | 4 failure modes, Chroma Context Rot, NoLiMa/RULER/MRCR, Claude vs. Gemini vs. OpenAI mechanics, token budget | `## 1. The Science of Context Degradation & Why Benchmarks Lie` |
 | 4-Tier architecture, CoALA, Letta/MemGPT + Sleep-Time Compute, Zep/Graphiti bi-temporal, Mem0, Redis | `## 2. Four-Tier Context Architecture & Memory Engineering` |
 | Day-0 Initializer (`feature_list.json`, `progress.md`, `init.ps1`), < 5% boot, single-feature loop, clean-state reset | `## 3. Start-to-Finish Project Execution Protocol (Zero-Degradation Multi-Session Harness)` |
-| Manus 6 Production Laws, MCP Code Mode (98.7% cut), Context Editing, Compaction, Context Folding, MIT RLMs, Task Budgets | `## 4. In-Session Hygiene: Production Laws, Pruning, Compaction & RLMs` |
+| Manus 6 Production Laws, MCP Code Mode (98.7% cut), Context Editing, Compaction, Context Folding, MIT RLMs, Task Budgets, Antigravity Targeted `/compact` Protocol & Steering Template | `## 4. In-Session Hygiene: Production Laws, Pruning, Compaction & RLMs` |
 | Anthropic vs. Cognition Law, Agents-as-Tools, Scoped Transfer, Filesystem Bypass, Narrative Casting, Antigravity 3-Dimension Orchestration (Subagents vs. `/teamwork` vs. `/swarm`) | `## 5. Multi-Agent Context Architecture: When to Isolate vs. When to Stay Linear` |
 | Contextual Retrieval, Hybrid RAG, RAPTOR, GraphRAG, LongLLMLingua, Aider Repo Maps, vLLM/SGLang/LMCache/Titans | `## 6. Advanced Retrieval, Repo Compression & Caching Infrastructure` |
 | **6 Project-Archetype Blueprints** (Codebase, Research/Legal, Data/ETL, Writing/Docs, Multimodal, Prod SaaS) | `## 7. Project-Archetype Consultation Blueprints (6 End-to-End Playbooks)` |
