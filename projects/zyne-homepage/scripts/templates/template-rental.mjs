@@ -1441,6 +1441,7 @@ const summary = `
           </h3>
           <p>${agent.brokerage}</p>
           <p>${agent.market}</p>
+          ${agent.phone ? `<p><a href="${agent.phoneHref || `tel:${agent.phone.replace(/[^\d+]/g, "")}`}" style="color:var(--gold2);font-weight:700;">${agent.phone}</a></p>` : ""}
         </div>
       </div>
 

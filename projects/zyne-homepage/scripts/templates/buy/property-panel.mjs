@@ -18,7 +18,7 @@ export function renderPropertyPanel(listing) {
     <div class="tag-row">${listing.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
     <div class="highlight-row">${listing.highlights.map((item) => `<div class="highlight">${icon(item.icon)}<p><span>${item.lines[0]}</span><span>${item.lines[1]}</span></p></div>`).join("")}</div>
     <p class="agent-label">LISTING AGENT</p>
-    <div class="agent-row"><div class="agent-identity"><img src="${listing.agent.photo.src}" alt="${listing.agent.photo.alt}"/><div><h2>${listing.agent.name} <em>${listing.agent.badge}</em></h2><p>${listing.agent.brokerage}<br>${listing.agent.office}</p></div></div><div class="agent-actions"><a href="https://www.har.com/carissa-weber/agent_WEBERC" target="_blank" rel="noopener noreferrer">VIEW PROFILE</a><button type="button" data-reveal-phone>CONTACT AGENT</button></div></div>
+    <div class="agent-row"><div class="agent-identity"><img src="${listing.agent.photo.src}" alt="${listing.agent.photo.alt}"/><div><h2>${listing.agent.name} <em>${listing.agent.badge}</em></h2><p>${listing.agent.brokerage}<br>${listing.agent.office}</p></div></div><div class="agent-actions"><a href="${listing.agent.profileUrl || "https://www.har.com/shantel-landry/agent_SCLandry"}" target="_blank" rel="noopener noreferrer">VIEW PROFILE</a><button type="button" data-reveal-phone>CONTACT AGENT</button></div></div>
   </section>`;
 }
 

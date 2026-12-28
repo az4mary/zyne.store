@@ -282,16 +282,16 @@ export function buildInvestmentPage(prop, photos, visible, primaryImage, navItem
       <div class="agent-card">
         <h2>Listing Agent</h2>
         <div class="agent-profile">
-          <img src="${agent.photo || '/assets/catalog/agents/carissa-weber.webp'}" alt="${agent.name || 'Agent'}">
+          <img src="${agent.photo || '/assets/catalog/agents/shantel-landry.svg'}" alt="${agent.name || 'Shantel Landry'}">
           <div>
-            <h3>${agent.name || 'Carissa Weber'} <span class="agent-badge">${agent.badge || 'PLATINUM'}</span></h3>
+            <h3>${agent.name || 'Shantel Landry'} <span class="agent-badge">${agent.badge || 'PLATINUM'}</span></h3>
             <p>${agent.brokerage || 'Better Homes and Gardens Real Estate'}</p>
-            <p>${agent.market || 'Gary Greene - Sugar Land'}</p>
+            <p>${agent.market || 'Gary Greene - The Woodlands'}</p>
           </div>
         </div>
         <div class="agent-actions">
-          <a href="${agent.profileUrl || '#'}" target="_blank">View Profile</a>
-          <a href="${agent.profileUrl || '#'}" target="_blank">Contact Agent</a>
+          <a href="${agent.profileUrl || 'https://www.har.com/shantel-landry/agent_SCLandry'}" target="_blank" rel="noopener noreferrer">View Profile</a>
+          <a href="${agent.profileUrl || 'https://www.har.com/shantel-landry/agent_SCLandry'}" target="_blank" rel="noopener noreferrer">Contact Agent</a>
         </div>
       </div>
     </aside>

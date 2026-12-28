@@ -8,7 +8,7 @@ import { renderBuyPage } from "./templates/template-buy.mjs";
 
 const listing = structuredClone(sourceListing);
 listing.status = "FOR SALE • SELLER FINANCING";
-listing.agent.office = "Gary Greene – Sugar Land";
+listing.agent.office = "Gary Greene – The Woodlands";
 
 const route = "homedetail/7101-wendemere-st-houston-tx-77088/buy";
 const outputDir = join("dist", route);
@@ -81,8 +81,8 @@ const mobileShell = `
         <button class="mobile-gallery-hero gallery-slot" type="button" data-photo-id="front-yard" aria-label="Open gallery at front yard exterior"><img src="${photoById.get("front-yard")?.src}" alt="${photoById.get("front-yard")?.alt}"><span class="mobile-sale-badge"><strong>FOR SALE</strong><span>Seller financing</span></span><span class="mobile-photo-pill">1 of ${listing.photos.length}</span></button>
         <section class="mobile-copy"><p class="mobile-price">${listing.price}</p><h1>${listing.addressLine1} ${listing.addressLine2}</h1><p class="mobile-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>${listing.location}</p><p class="mobile-facts-line">${icon("bed")}<strong>3 br</strong>${icon("bath")}<strong>1 bath</strong>${icon("ruler")}<strong>1,064 sqft</strong></p></section>
         <section class="mobile-financing-card" aria-label="Investment terms"><ul><li><strong>${listing.metrics[1].value}</strong>down</li><li><strong>${listing.metrics[2].value}</strong>note</li><li><strong>${listing.metrics[3].value}</strong>cash flow</li></ul></section>
-        <section class="mobile-cta-stack"><a href="mailto:lisibeth@zyne.store?subject=Investment%20Packet%20Request%20-%207101%20Wendemere%20St" class="mobile-cta primary">${icon("document")}Request Investment Packet ${icon("arrow")}</a><a href="tel:+13465924718" class="mobile-cta outline">${icon("user")}Contact Listing Agent</a></section>
-        <section class="mobile-below-fold"><h2>Deal highlights</h2><div class="mobile-tags">${mobileBelowFoldTags.map((tag, index) => `<span>${icon(mobileTagIcon[index] || "tag")}${tag}</span>`).join("")}</div><section class="mobile-agent-card"><img src="${listing.agent.photo.src}" alt="${listing.agent.photo.alt}"><div class="mobile-agent-copy"><h2>${listing.agent.name}<em>★ Platinum</em></h2><p>${listing.agent.brokerage}<br>${listing.agent.office}</p></div><div class="mobile-agent-actions"><a href="https://www.har.com/carissa-weber/agent_WEBERC" target="_blank" rel="noopener noreferrer">${icon("heart")}View Profile</a><a href="tel:+13465924718">${icon("share")}Contact Agent</a></div></section></section>
+        <section class="mobile-cta-stack"><a href="mailto:lisibeth@zyne.store?subject=Investment%20Packet%20Request%20-%207101%20Wendemere%20St" class="mobile-cta primary">${icon("document")}Request Investment Packet ${icon("arrow")}</a><a href="${listing.agent.phoneHref || "tel:+18323095129"}" class="mobile-cta outline">${icon("user")}Contact Listing Agent</a></section>
+        <section class="mobile-below-fold"><h2>Deal highlights</h2><div class="mobile-tags">${mobileBelowFoldTags.map((tag, index) => `<span>${icon(mobileTagIcon[index] || "tag")}${tag}</span>`).join("")}</div><section class="mobile-agent-card"><img src="${listing.agent.photo.src}" alt="${listing.agent.photo.alt}"><div class="mobile-agent-copy"><h2>${listing.agent.name}<em>★ Platinum</em></h2><p>${listing.agent.brokerage}<br>${listing.agent.office}</p></div><div class="mobile-agent-actions"><a href="${listing.agent.profileUrl || "https://www.har.com/shantel-landry/agent_SCLandry"}" target="_blank" rel="noopener noreferrer">${icon("heart")}View Profile</a><a href="${listing.agent.phoneHref || "tel:+18323095129"}">${icon("share")}Contact Agent</a></div></section></section>
       </div>
     </section>
     <section class="viewport-page placeholder-page" aria-label="Mobile property details placeholder"><div class="mobile-canvas"><div class="placeholder-content"><span>PAGE 2</span><div class="placeholder-rule"></div><p>Future mobile property detail section</p></div></div></section>
@@ -102,7 +102,7 @@ const open=(id,button)=>{active=Math.max(0,ordered.findIndex(photo=>photo.id===i
 const close=()=>{root.innerHTML="";document.body.classList.remove("lightbox-open");document.body.style.top="";scrollTo(0,savedScrollY);opener?.focus();};
 const move=delta=>{active=(active+delta+ordered.length)%ordered.length;render();};
 document.querySelectorAll(".gallery-slot").forEach(button=>button.addEventListener("click",()=>open(button.dataset.photoId,button)));
-document.querySelectorAll("[data-reveal-phone]").forEach(button=>button.addEventListener("click",()=>{button.textContent="(346) 592-4718";button.setAttribute("aria-label","Phone number (346) 592-4718");}));
+document.querySelectorAll("[data-reveal-phone]").forEach(button=>button.addEventListener("click",()=>{button.textContent="(832) 309-5129";button.setAttribute("aria-label","Phone number (832) 309-5129");}));
 root.addEventListener("click",event=>{if(event.target.classList.contains("lightbox-backdrop")||event.target.closest(".lightbox-close")) close(); if(event.target.closest(".lightbox-prev")) move(-1); if(event.target.closest(".lightbox-next")) move(1); const thumb=event.target.closest("[data-index]"); if(thumb){active=Number(thumb.dataset.index);render();}});
 addEventListener("keydown",event=>{if(!root.innerHTML)return; if(event.key==="Escape")close(); if(event.key==="ArrowLeft")move(-1); if(event.key==="ArrowRight")move(1);});
 `;

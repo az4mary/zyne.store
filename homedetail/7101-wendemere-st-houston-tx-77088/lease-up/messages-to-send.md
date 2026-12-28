@@ -15,7 +15,7 @@ We just completed a live audit of **MLS #13949166** on HAR.com, all 17 competing
 1. **Live 77088 comps undercut us:** Right now in 77088, **`998 Glen Ave`** (a **newly renovated** 3/1 on a 9,050 sqft lot **with fridge + W/D included**) has been sitting **49 days at $1,350/mo**; **`1894 Dolly Wright`** (2021 3/2) sits at **$1,400**; **`3201 McCrarey`** (freshly made-ready 3/1 + fridge/range/DW) cut 12% to **$1,450** and sits at 45 days; and **`832 Elkhart`** (2023 new-construction 3/2.5) just **leased at $1,510**. At $1,495 — or even $1,395 — we cannot beat those comps in 11 days.
 2. **The live HAR description still has copy-pasted FOR SALE text** (*"ready for a new owner or investors personal touch"*) and a stale `Date Available: 06/01/26`, while leaving out huge selling points (**A-rated Carver High School**, **B-rated Drew Academy**, **Central A/C >13 SEER**, **refrigerator & gas range**).
 3. **Only 7 dark photos are live on HAR** (one is literally a water heater closet!), while photos show an empty mailbox post, 2 punched doors in Bed 1, a collapsed front-left fence panel, loose rear siding, and a scratched red bathroom vanity — plus the tenant repair-loan addendum scares off renters and agents.
-4. **Listing-agent mismatch on `zyne.store`:** Live HAR MLS #13949166 lists **Shantel Landry** (`(832) 309-5129`, BHGRE Gary Greene — The Woodlands) as the active Exclusive Listing Agent, while `zyne.store` displays Carissa Weber. We already fixed the broken tour buttons, gallery order, and cooling label on `zyne.store`; let us know if we should switch the site card to Shantel Landry.
+4. **Listing-agent sync completed on `zyne.store`:** Confirmed that Carissa Weber handed the listing over to **Shantel Landry** (`(832) 309-5129`, BHGRE Gary Greene — The Woodlands) within the same brokerage. `zyne.store` is now updated to Shantel Landry alongside the fixed tour buttons, gallery order, and cooling label.
 
 Every extra vacant month costs **~$1,936** (~$13,500–$15,000 lost in 210 days). Dropping $200/mo costs $2,400/yr — only **37 days of vacancy**.
 
@@ -28,7 +28,7 @@ To get a **signed TXR-2001 lease + good funds by Fri Jan 8, 2027**, please reply
 5. **Same-brokerage local co-host:** Ask Shantel Landry to invite **Lucia Clark** (`832-492-6575`, BHGRE Gary Greene — Champions 77070, #1 on HAR 77088 showings!) to co-host **Sat Jan 2 & Sun Jan 3 open houses (11–2)** internally with zero brokerage friction.
 6. **Standard TXR-2001 lease (withdraw tenant repair-loan addendum):** 12–18 mos ending May–Jul 2028; move-in through Feb 1; pets case by case ($300 refundable + $25/mo); **Housing Vouchers (HHA Tier D) welcome** as a parallel **$1,350–$1,450** track!
 7. **Fast make-ready budget (~$1,850–$4,300) for Dec 29–30:** smoke alarms, window latches, broken bedroom window glass, **$25 mailbox + `7101` numbers**, deadbolts/viewers, A/C & gas check, deep clean & leaf raking, **2 Bed-1 doors**, collapsed front-left fence panel, rear siding patch, bathroom vanity paint + mirror, utility drywall cover, soft-floor stabilization, and **20–25 bright Dec 30 photos** to replace the 7 dark HAR photos.
-8. **Confirm two quick facts:** (a) Do the white refrigerator & white gas stove in HAR photo #2 stay and work? (b) Should we update `zyne.store`'s agent card from Carissa Weber to Shantel Landry?
+8. **Confirm appliances:** Do the white refrigerator & white gas stove in HAR photo #2 stay and work? (`zyne.store`'s listing agent card is already updated to Shantel Landry.)
 
 Reply with your approvals and we execute today.
 

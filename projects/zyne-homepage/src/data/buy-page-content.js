@@ -46,11 +46,14 @@ export const listing = {
     { icon: "shield", lines: ["Target DSCR", "1.30"] }
   ],
   agent: {
-    name: "Carissa Weber",
+    name: "Shantel Landry",
     badge: "PLATINUM",
     brokerage: "Better Homes and Gardens Real Estate",
-    office: "Gary Greene – Sugar Land",
-    photo: { id: "agent", alt: "Carissa Weber", src: "/assets/catalog/agents/carissa-weber.webp" }
+    office: "Gary Greene – The Woodlands",
+    phone: "(832) 309-5129",
+    phoneHref: "tel:+18323095129",
+    profileUrl: "https://www.har.com/shantel-landry/agent_SCLandry",
+    photo: { id: "agent", alt: "Shantel Landry", src: "/assets/catalog/agents/shantel-landry.svg" }
   },
   photos,
   galleryOrder: ["exterior", "living-room", "kitchen", "bedroom-red", "bedroom-blue", "bedroom-office", "bathroom", "front-yard", "back-yard"],

@@ -12,14 +12,14 @@ Verified live on: Monday, December 28, 2026 (sourced directly from HAR.com `zipc
 
 ## Wave 0 — Current Listing Brokerage (Call FIRST Today, Mon Dec 28)
 
-**CRITICAL FINDING:** Live HAR MLS #13949166 lists **Shantel Landry** (NOT Carissa Weber, who appears on `zyne.store`) as the active Listing Agent. Also, **two other BHGRE Gary Greene agents** are actively working 77088 right now — meaning they can co-host the Sat Jan 2 / Sun Jan 3 open houses or take local showings **inside the exact same brokerage** with zero contract friction!
+**CONFIRMED HANDOVER (Dec 28, 2026):** Carissa Weber (same brokerage, BHGRE Gary Greene) already handed the listing over to **Shantel Landry**, who is live on HAR MLS #13949166 and now updated on `zyne.store`. Also, **two other BHGRE Gary Greene agents** are actively working 77088 right now — meaning they can co-host the Sat Jan 2 / Sun Jan 3 open houses or take local showings **inside the exact same brokerage** with zero contract friction!
 
 | Agent | Role / Office | Direct Phone | Email / HAR Profile | Why Contact Today |
 |---|---|---|---|---|
-| **Shantel Landry** | **Current Active Listing Agent (MLS #13949166)** · BHGRE Gary Greene — The Woodlands (8665 New Trails Ste 190) | **(832) 309-5129** (Office: `281-367-3531`) | `slandryrealty@gmail.com` · Office: `laura.gee@garygreene.com` · [HAR Profile](https://www.har.com/shantel-landry/agent_SCLandry) (`4.96/5`, 45 surveys) | Must execute the price cut to **$1,295**, delete copy-pasted *"new owner or investors"* sales remarks, add **$500 Tenant-Agent Bonus**, upload new photos, and run HAR Reverse Prospecting today. |
+| **Shantel Landry** | **Current Active Listing Agent (MLS #13949166 & `zyne.store`)** · BHGRE Gary Greene — The Woodlands (8665 New Trails Ste 190) | **(832) 309-5129** (Office: `281-367-3531`) | `slandryrealty@gmail.com` · Office: `laura.gee@garygreene.com` · [HAR Profile](https://www.har.com/shantel-landry/agent_SCLandry) (`4.96/5`, 45 surveys) | Must execute the price cut to **$1,295**, delete copy-pasted *"new owner or investors"* sales remarks, add **$500 Tenant-Agent Bonus**, upload new photos, and run HAR Reverse Prospecting today. |
 | **Lucia Clark** | **Same Brokerage (BHGRE Gary Greene — Champions, NW Houston 77070)** | **(832) 492-6575** | [HAR Profile](https://www.har.com/lucia-clark/agent_luciac) (Platinum) | **#1 on HAR's 77088 "With Showings" list** (`32 showings`, `131 leased`, much closer in NW Houston 77070 than The Woodlands!). Ask Shantel/Gary Greene if Lucia can co-host the Jan 2–3 open houses or handle fast local tours! |
 | **Rosa Martinez** | **Same Brokerage (BHGRE Gary Greene)** | Via Gary Greene / HAR | Active listing: `978 Ringold St B` ($1,300, 77088) | Actively leasing right next door in 77088 at $1,300 — ask Shantel to connect internally for overflow 3-bed leads! |
-| **Carissa Weber** | Shown on `zyne.store` (`BHGRE Gary Greene — Sugar Land`) | **(346) 572-8706** / `(346) 592-4718` | [HAR Profile](https://www.har.com/carissa-weber/agent_WEBERC) | Confirm with owner whether she is co-agent or former agent so `zyne.store` matches MLS #13949166. |
+| **Carissa Weber** | Prior Agent — handed over to Shantel Landry (`BHGRE Gary Greene — Sugar Land`) | **(346) 572-8706** / `(346) 592-4718` | [HAR Profile](https://www.har.com/carissa-weber/agent_WEBERC) | Handover to Shantel Landry confirmed; `zyne.store` updated to Shantel Landry. Keep on file only if needing past-lead history from earlier months. |
 
 ---
 

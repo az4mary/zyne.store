@@ -204,6 +204,10 @@ if (rentalProperty?.details?.promo && !propertyDetail.includes(rentalProperty.de
   errors.push(`/${propertyRoute}/ is missing the configured promo banner`);
 }
 
+if (propertyDetail.includes("Carissa Weber") || propertyDetail.includes("agent_WEBERC")) {
+  errors.push(`/${propertyRoute}/ must list active agent Shantel Landry instead of Carissa Weber`);
+}
+
 assertIncludes(propertyDetail, propertyRoute, [
   "7101 Wendemere St",
   "Houston, TX 77088",
@@ -214,12 +218,13 @@ assertIncludes(propertyDetail, propertyRoute, [
   "Schedule a Viewing",
   "Request to Apply",
   "Listing Agent",
-  "Carissa Weber",
+  "Shantel Landry",
   "PLATINUM",
   "Better Homes and Gardens Real Estate",
-  "Gary Greene - Sugar Land",
-  "https://www.har.com/carissa-weber/agent_WEBERC",
-  "/assets/catalog/agents/carissa-weber.webp",
+  "Gary Greene - The Woodlands",
+  "(832) 309-5129",
+  "https://www.har.com/shantel-landry/agent_SCLandry",
+  "/assets/catalog/agents/shantel-landry.svg",
   "/assets/brand/zyne-gold-pillars.png",
   "See all 9 photos",
   "Central A/C",
@@ -236,6 +241,9 @@ const buyDetail = await assertFile(buyRoute);
 allRouteHtml.push([buyRoute, buyDetail]);
 
 assertSchema(buyDetail, buyRoute, ["SingleFamilyResidence", "Offer"]);
+if (buyDetail.includes("Carissa Weber") || buyDetail.includes("agent_WEBERC")) {
+  errors.push(`/${buyRoute}/ must list active agent Shantel Landry instead of Carissa Weber`);
+}
 assertIncludes(buyDetail, buyRoute, [
   "<body class=\"buy-route\">",
   "id=\"main-content\"",
@@ -246,11 +254,12 @@ assertIncludes(buyDetail, buyRoute, [
   "<footer class=\"footer\">",
   "REQUEST INVESTMENT PACKET",
   "CONTACT LISTING AGENT",
-  "https://www.har.com/carissa-weber/agent_WEBERC",
+  "Shantel Landry",
+  "https://www.har.com/shantel-landry/agent_SCLandry",
   "mailto:lisibeth@zyne.store",
-  "tel:+13465924718",
+  "tel:+18323095129",
   "1 of 9",
-  "/assets/catalog/agents/carissa-weber.webp"
+  "/assets/catalog/agents/shantel-landry.svg"
 ]);
 
 for (const product of catalogProducts) {

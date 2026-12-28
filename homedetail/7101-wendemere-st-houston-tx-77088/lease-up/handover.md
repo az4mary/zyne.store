@@ -4,7 +4,7 @@
 - **Active Agent:** Marcus Ellery — Leasing Strategy Lead
 - **Active Conversation ID:** `c17e9701-1191-4578-af37-f97968b68a77`
 - **Idle Browser Subagent ID:** `182fc480-b23e-4d3b-bb88-d08206fe9ebd` (HAR.com / Rent.com researcher — left idle at 0 token cost; reuse only for closely related HAR.com follow-ups)
-- **Last Sync:** Monday, December 28, 2026 (pre-compaction gate prior to controlled `/compact`)
+- **Last Sync:** Monday, December 28, 2026 (post-compaction: switched `zyne.store` agent to Shantel Landry & fixed `command-center.html` desktop/`file://` button bugs)
 - **Goal Deadline:** Signed Texas residential lease (`TXR-2001` + mandatory 1947 `TXR-2006` Lead-Based Paint + `TXR-2015` Flood Notice) + good funds **on or before Friday, January 8, 2027, 6:00 PM CT** (move-in up to Feb 1, 2027).
 - **Status:** All agent-side research, live HAR audit, 38-agent outreach directory, interactive browser tools, verified QR flyers, and `zyne.store` funnel/mobile fixes are **complete, Playwright-verified, and pushed to `origin/main`**. Real-world lease execution awaits owner/team implementation.
 
@@ -16,7 +16,8 @@
 |---|---|
 | `cfb6af4` | `[Marcus Ellery] Add 7101 Wendemere lease-up kit, 77088 agent directory, and fix rental page funnel` |
 | `98d999c` | `[Marcus Ellery] Add interactive command center, bilingual QR flyers, enriched emails, and fix mobile overflow` |
-| *(this commit)* | `[Marcus Ellery] Pre-compaction handover sync for 7101 Wendemere lease-up` |
+| `43e7aea` | `[Marcus Ellery] Pre-compaction handover sync for 7101 Wendemere lease-up` |
+| *(this commit)* | `[Marcus Ellery] Switch zyne.store agent to Shantel Landry and fix command-center desktop actions` |
 
 - **Clean-Tree Note:** `projects/zyne-homepage/src/render.js` had a pre-existing unrelated modification before this session began (`2 insertions, 2 deletions`); it was intentionally left untouched and unstaged. Zero temporary or scratch files remain in our workspace scope.
 
@@ -26,7 +27,7 @@
 
 ### Lease-Up Command Center (`homedetail/7101-wendemere-st-houston-tx-77088/lease-up/`)
 - `README.md` — 11-day calendar, root-cause diagnosis, checkpoints, full index
-- `command-center.html` — standalone browser app: 1-click SMS/Call/Email launcher for 38 verified 77088 agents, dynamic `$1,295/$1,195/$1,150` bilingual ad copier, 3-offer Vacancy ROI calculator, persistent checklists
+- `command-center.html` — standalone browser app: fixed `file://` clipboard crash (`navigator.clipboard` guard + `execCommand` fallback), guarded `localStorage`, delegated event listeners, interactive Quick-Send modal with 1-click Copy Pitch / Copy Phone / WhatsApp Web / Gmail Compose / SMS / Call / HAR for 38 verified 77088 agents, dynamic `$1,295/$1,195/$1,150` bilingual ad copier, live 3-offer Vacancy ROI calculator, persistent checklists, and collapsible Quick-Start guide
 - `agent-outreach-directory.md` & `agent-outreach-list.csv` — 38 verified 77088 agents/brokerages (Waves 0–3) w/ direct phones, HAR URLs, showing/lease counts, enriched emails (`joni@htownrpm.com`, `wojciech@MANAGErenthouses.com`, `aqeel@aqeelvirk.com`, `Norberto@norbertopez.com`, `slandryrealty@gmail.com`, `vinh.ngo@vivihomes.net`), and TREC exclusivity guardrail
 - `pricing-analysis.md` — 17+ live Dec 28 HAR/Rent.com 77088 comps, ~$1,936/mo vacancy cost math, calibrated `$1,295` → `$1,195` (Mon Jan 4) → `$1,150` (Tue Jan 5) ladder, parallel HHA Tier D voucher track (`$1,792` gross standard → `$1,350–$1,450` target)
 - `listing-copy.md` — HAR public/agent remarks, Zillow, English + Spanish Facebook/Craigslist ads, AffordableHousing, Nextdoor, 25-photo shot list
@@ -36,10 +37,14 @@
 - `flyer-printable.html`, `yard-sign-printable.html`, `har-qr.svg` (ISO 18004 V5-M QR verified `RS_OK=true` → `https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299`)
 
 ### `zyne.store` Site Fixes (`projects/zyne-homepage/`)
-- `src/data/properties.mjs` — single-source `priceAmount` (still `1495`, `promo: null` until HAR updates), Central A/C, A-rated Carver HS / B-rated Drew Academy, MLS #13949166; comment noting Shantel Landry mismatch vs. Carissa Weber
-- `scripts/generate-property-route.mjs` — fixed gallery order (`front.webp` = Hero & `og:image`), excluded `front-yard-mailbox-carport.png`, explicit room + AI/virtual-staging labels
-- `scripts/templates/template-rental.mjs` — CTAs routed to HAR #11143299, Central A/C, leasing table, lightbox captions, working Save/Share/Print, mobile `390px` overflow fix
-- `scripts/validate-generated-routes.mjs` — regression guards for HAR CTAs, `og:image=front.webp`, Central A/C, 9-photo gallery, single-source price/promo
+- `src/data/properties.mjs` & `src/data/buy-page-content.js` — single-source `priceAmount` (still `1495`, `promo: null` until HAR updates), Central A/C, A-rated Carver HS / B-rated Drew Academy, MLS #13949166; listing agent switched from Carissa Weber to **Shantel Landry** (`PLATINUM`, BHGRE Gary Greene – The Woodlands, `(832) 309-5129`, `https://www.har.com/shantel-landry/agent_SCLandry`, `/assets/catalog/agents/shantel-landry.svg`) across rental, buy, and investment routes
+- `public/assets/catalog/agents/shantel-landry.svg` — gold-framed ZYNE `SL` monogram placeholder avatar (ready to swap when Shantel sends her headshot)
+- `scripts/generate-property-route.mjs` & `scripts/generate-buy-route.mjs` — fixed gallery order (`front.webp` = Hero & `og:image`), excluded `front-yard-mailbox-carport.png`, explicit room + AI/virtual-staging labels, updated buy-route agent/phone to Shantel Landry `(832) 309-5129`
+- `scripts/templates/template-rental.mjs`, `scripts/templates/template-investment.mjs`, `scripts/templates/buy/property-panel.mjs` — CTAs routed to HAR #11143299, Shantel Landry phone & HAR profile, Central A/C, leasing table, lightbox captions, working Save/Share/Print, mobile `390px` overflow fix
+- `scripts/validate-generated-routes.mjs` — regression guards for Shantel Landry (blocking Carissa Weber regressions), HAR CTAs, `og:image=front.webp`, Central A/C, 9-photo gallery, single-source price/promo
+- **Live URLs (auto-deployed via `.github/workflows/zyne-homepage-pages.yml`):**
+  - Rental: `https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/`
+  - Buy/Investment: `https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/buy/`
 
 ---
 
@@ -54,8 +59,8 @@
 
 ## 4. Immediate Post-Compaction Next Actions
 
-1. **Await owner approvals** on Owner Decision Memo #1 (`$1,295/mo` launch, `$1,195`/`$1,150` step-downs, `$300` special, `$500` tenant-agent bonus, withdrawing repair-loan addendum, Dec 29–30 make-ready budget, and whether to switch `zyne.store`'s agent card from Carissa Weber to Shantel Landry).
-2. **Once HAR updates to `$1,295`:** Update `priceAmount: 1295`, `promo` banner, and (if approved) `agent` in `projects/zyne-homepage/src/data/properties.mjs`, rebuild/validate, commit & push.
+1. **Await owner approvals** on Owner Decision Memo #1 (`$1,295/mo` launch, `$1,195`/`$1,150` step-downs, `$300` special, `$500` tenant-agent bonus, withdrawing repair-loan addendum, Dec 29–30 make-ready budget, and stove/fridge confirmation).
+2. **Once HAR updates to `$1,295`:** Update `priceAmount: 1295` and `promo` banner in `projects/zyne-homepage/src/data/properties.mjs`, rebuild/validate, commit & push. (Listing agent is already updated to Shantel Landry; swap `shantel-landry.svg` for her real headshot once received.)
 3. **Once Dec 29–30 window/mailbox/door repairs finish:** Update `docs/property-management/maintenance/repair-schedule.md` and `projects/zyne-homepage/src/data/repair-schedule-content.js` (removing 2029 dates) and swap in real Dec 30 daylight photos.
 4. **Track Checkpoints:** Wed Dec 30 (≥12 leads / ≥4 tours), **Checkpoint 1 Sun Jan 3 6 pm** (≥1 app OR ≥8 tours → else `$1,195` Mon Jan 4), **Checkpoint 2 Tue Jan 5 6 pm** (≥1 qualified app → else `$1,150`), **Fri Jan 8 6 pm** (signed lease + good funds).
 5. **Workspace Boundary Note (`AGENTS.md`):** Screenshot `C:\Users\murad\.gemini\antigravity\scratch\Screenshot 2026-12-28 102923.png` lies outside `e:\PROJECTS\GITHUB\az4mary\zyne.store` and was not read. Record exact token/quota numbers here if the user pastes them in chat or places a copy inside the repo.

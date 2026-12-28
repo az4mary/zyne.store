@@ -38,16 +38,17 @@ export const properties = [
       pets: "Case by case (conditional deposit)",
       description: "A classic 1947 three-bedroom bungalow on an oversized 7,250 sqft fenced lot with no HOA. Features central electric A/C (>13 SEER), central natural gas heat, covered front porch, off-street driveway parking, spacious 17×14 living room, 14×14 primary bedroom with en-suite bath, open kitchen/dining layout, and indoor utility room with washer/dryer hookups. Zoned to A-rated Carver High School and B-rated Drew Academy (Aldine ISD), near Winzer Park and I-45."
     },
-    // NOTE (Dec 28, 2026 live HAR audit): MLS #13949166 currently lists Shantel Landry
-    // ((832) 309-5129, slandryrealty@gmail.com, https://www.har.com/shantel-landry/agent_SCLandry,
-    // BHGRE Gary Greene - The Woodlands). Confirm with owner before replacing Carissa Weber here.
+    // Confirmed handover from Carissa Weber (same brokerage, BHGRE Gary Greene) to Shantel Landry
+    // on active MLS #13949166 (verified live on HAR.com Dec 28, 2026).
     agent: {
-      name: "Carissa Weber",
+      name: "Shantel Landry",
       badge: "PLATINUM",
       brokerage: "Better Homes and Gardens Real Estate",
-      market: "Gary Greene - Sugar Land",
-      profileUrl: "https://www.har.com/carissa-weber/agent_WEBERC",
-      photo: "/assets/catalog/agents/carissa-weber.webp"
+      market: "Gary Greene - The Woodlands",
+      phone: "(832) 309-5129",
+      phoneHref: "tel:+18323095129",
+      profileUrl: "https://www.har.com/shantel-landry/agent_SCLandry",
+      photo: "/assets/catalog/agents/shantel-landry.svg"
     }
   },
   {
@@ -61,9 +62,18 @@ export const properties = [
     zip: "77088",
     price: "$150,000",
     description: "Seller-financed Acres Homes investment opportunity with a 6.51% negotiated note, 20% down payment, oversized 7,250 sqft lot, zero HOA, and a value-add path toward $1,700/month target rent.",
-    agentName: "Carissa Weber",
-    brokerage: "Better Homes and Gardens Real Estate<br>Gary Greene - Sugar Land",
-    agentImage: "/assets/catalog/agents/carissa-weber.webp"
+    agentName: "Shantel Landry",
+    brokerage: "Better Homes and Gardens Real Estate<br>Gary Greene - The Woodlands",
+    agentImage: "/assets/catalog/agents/shantel-landry.svg",
+    agent: {
+      name: "Shantel Landry",
+      badge: "PLATINUM",
+      brokerage: "Better Homes and Gardens Real Estate",
+      market: "Gary Greene - The Woodlands",
+      phone: "(832) 309-5129",
+      profileUrl: "https://www.har.com/shantel-landry/agent_SCLandry",
+      photo: "/assets/catalog/agents/shantel-landry.svg"
+    }
   }
 ];
 
