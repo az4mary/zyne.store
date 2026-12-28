@@ -103,6 +103,7 @@ const leaseUpPublishFiles = [
   "command-center.html",
   "agent-outreach-list.json",
   "agent-outreach-list.csv",
+  "activity-state.json",
   "flyer-printable.html",
   "yard-sign-printable.html",
   "har-qr.svg"

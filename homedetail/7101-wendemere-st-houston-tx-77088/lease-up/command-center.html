@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0f19'/><text x='16' y='22' text-anchor='middle' font-size='18' fill='%23fcd34d'>W</text></svg>">
-  <title>7101 Wendemere St — Lease-Up Command Center (Jan 8, 2027)</title>
+  <title>7101 Wendemere St — Live Lease-Up Command Center &amp; Activity Tracker</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -16,7 +16,9 @@
       --gold2: #fcd34d;
       --green: #10b981;
       --blue: #38bdf8;
+      --purple: #a78bfa;
       --red: #f87171;
+      --orange: #fb923c;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -43,20 +45,20 @@
       background: rgba(11, 15, 25, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+      padding: 10px 20px;
     }
     .header-inner {
-      max-width: 1360px;
+      max-width: 1420px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .brand h1 {
       margin: 0;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--gold2);
     }
     .brand small {
@@ -71,15 +73,46 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
+    .sync-bar {
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      padding: 7px 20px;
+      font-size: 12.5px;
+    }
+    .sync-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sync-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .sync-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    .sync-dot.warn { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+    .sync-dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
     .pill {
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--soft);
       color: var(--text);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -94,22 +127,22 @@
       background: #1e293b;
       border: 1px solid var(--gold);
       color: var(--gold2);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 6px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
     }
     .wrap {
-      max-width: 1360px;
+      max-width: 1420px;
       margin: 0 auto;
-      padding: 18px 20px 64px;
+      padding: 16px 20px 64px;
     }
     .howto {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.11), rgba(56, 189, 248, 0.06));
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(56, 189, 248, 0.06));
+      border: 1px solid rgba(245, 158, 11, 0.4);
       border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      padding: 10px 15px;
+      margin-bottom: 14px;
       font-size: 13px;
     }
     .howto summary {
@@ -130,7 +163,7 @@
     }
     .howto-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -140,55 +173,48 @@
       border-radius: 8px;
       padding: 9px 11px;
     }
-    .howto-step strong {
-      display: block;
-      color: var(--gold2);
-      font-size: 12px;
-      margin-bottom: 3px;
-    }
+    .howto-step strong { display: block; color: var(--gold2); font-size: 12px; margin-bottom: 3px; }
     .howto-step span { color: #cbd5e1; font-size: 12px; }
     .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
     }
     .kpi {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 13px 15px;
+      padding: 12px 14px;
     }
     .kpi small {
       display: block;
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
     }
-    .kpi b {
-      display: block;
-      font-size: 22px;
-      margin-top: 3px;
-      color: var(--gold2);
-    }
-    .kpi span { font-size: 12px; color: var(--muted); }
+    .kpi b { display: block; font-size: 21px; margin-top: 2px; color: var(--gold2); }
+    .kpi b.ok { color: var(--green); }
+    .kpi b.bad { color: var(--red); }
+    .kpi b.info { color: var(--blue); }
+    .kpi span { font-size: 11.5px; color: var(--muted); }
     .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
     }
     .tab-btn {
-      padding: 9px 15px;
+      padding: 8px 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted);
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
     }
     .tab-btn:hover { border-color: var(--gold); color: var(--text); }
@@ -197,22 +223,31 @@
       color: #0b0f19;
       border-color: var(--gold2);
     }
+    .tab-count {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      font-size: 11px;
+    }
     .panel { display: none; }
     .panel.active { display: block; }
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
       margin-bottom: 12px;
     }
-    input[type="text"], input[type="number"], input[type="date"], select {
+    input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="datetime-local"], select, textarea {
       background: var(--soft);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 7px 10px;
-      font-size: 13px;
+      font-size: 12.5px;
+      font-family: inherit;
     }
     .table-wrap {
       overflow-x: auto;
@@ -220,13 +255,9 @@
       border: 1px solid var(--border);
       border-radius: 10px;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td {
-      padding: 10px 11px;
+      padding: 9px 10px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: middle;
@@ -234,7 +265,7 @@
     th {
       background: #0f1626;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
@@ -242,7 +273,7 @@
       display: inline-block;
       padding: 2px 7px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       margin-right: 4px;
     }
@@ -251,11 +282,22 @@
     .b-w2 { background: #1e3a8a; color: #bfdbfe; }
     .b-w3 { background: #4c1d95; color: #ddd6fe; }
     .b-es { background: #78350f; color: #fde68a; }
-    .act-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
+    .st-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
     }
+    .st-pending { background: #334155; color: #e2e8f0; }
+    .st-queued { background: #1e3a8a; color: #bfdbfe; }
+    .st-sent { background: #0369a1; color: #e0f2fe; }
+    .st-failed { background: #991b1b; color: #fee2e2; }
+    .st-replied { background: #065f46; color: #a7f3d0; }
+    .st-followup { background: #9a3412; color: #ffedd5; }
+    .st-tour { background: #15803d; color: #dcfce7; }
+    .st-skip { background: #3f3f46; color: #a1a1aa; }
+    .act-group { display: flex; flex-wrap: wrap; gap: 5px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -277,16 +319,9 @@
     .btn.gold:hover { background: var(--gold2); color: #111827; }
     .btn.blue { background: #0369a1; border-color: #38bdf8; color: #f0f9ff; }
     .btn.blue:hover { background: #0284c7; color: #ffffff; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-      gap: 14px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 14px;
-    }
+    .btn.danger { background: #7f1d1d; border-color: #f87171; color: #fef2f2; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -294,7 +329,7 @@
       padding: 15px 16px;
     }
     .card h3 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 15px;
       color: var(--gold2);
       display: flex;
@@ -304,7 +339,7 @@
     }
     textarea.ad-box {
       width: 100%;
-      min-height: 155px;
+      min-height: 150px;
       background: #0b1120;
       color: #e2e8f0;
       border: 1px solid var(--border);
@@ -315,10 +350,60 @@
       line-height: 1.45;
       resize: vertical;
     }
-    .offer-card.winner {
-      border-color: var(--green);
-      box-shadow: 0 0 0 1px var(--green);
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
     }
+    .form-field label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+    .form-field input, .form-field select, .form-field textarea { width: 100%; }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 560px;
+      overflow-y: auto;
+    }
+    .event-card {
+      background: #0f1626;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .event-card.ev-failed { border-left-color: var(--red); }
+    .event-card.ev-replied { border-left-color: var(--green); }
+    .event-card.ev-followup { border-left-color: var(--orange); }
+    .event-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .event-meta { font-size: 11.5px; color: var(--muted); }
+    .queue-item {
+      background: #0f1626;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .offer-card.winner { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
     .winner-tag {
       display: none;
       background: var(--green);
@@ -367,7 +452,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.82);
+      background: rgba(2, 6, 23, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
@@ -377,7 +462,9 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 640px;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
       background: var(--card);
       border: 1px solid var(--gold);
       border-radius: 12px;
@@ -391,32 +478,23 @@
       gap: 12px;
       margin-bottom: 10px;
     }
-    .modal-head h2 {
-      margin: 0;
-      font-size: 18px;
-      color: var(--gold2);
-    }
+    .modal-head h2 { margin: 0; font-size: 18px; color: var(--gold2); }
     .modal-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
     }
     .modal-meta span {
       background: var(--soft);
       border: 1px solid var(--border);
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-radius: 6px;
       color: var(--text);
     }
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
     .modal-status-row {
       display: flex;
       flex-wrap: wrap;
@@ -441,87 +519,111 @@
       display: none;
       z-index: 95;
     }
-    @media (max-width: 640px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <noscript>
     <div class="noscript-warn">
-      JavaScript is disabled in this preview. Open <code>command-center.html</code> directly in Chrome or Edge (double-click it in File Explorer) to enable all interactive buttons.
+      JavaScript is disabled in this preview. Open <code>command-center.html</code> directly in Chrome or Edge to use all live buttons and activity tracking.
     </div>
   </noscript>
 
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>7101 Wendemere St · Lease-Up Command Center</h1>
+        <h1>7101 Wendemere St · Live Lease-Up Command Center &amp; Activity Tracker</h1>
         <small>MLS #13949166 · Active Agent: <strong>Shantel Landry (832) 309-5129</strong> · <a href="https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/" target="_blank" rel="noopener">Live zyne.store</a> · <a href="https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299" target="_blank" rel="noopener">Live HAR</a></small>
       </div>
       <div class="controls">
         <button class="pill active" type="button" data-tier="1295">Step 1: $1,295</button>
         <button class="pill" type="button" data-tier="1195">Step 2: $1,195</button>
         <button class="pill" type="button" data-tier="1150">Step 3: $1,150</button>
-        <a class="pill" href="./agent-outreach-list.json" target="_blank" rel="noopener">AI Agent JSON (26 Emails)</a>
-        <a class="pill" href="./flyer-printable.html" target="_blank" rel="noopener">Print Flyer + QR</a>
-        <a class="pill" href="./yard-sign-printable.html" target="_blank" rel="noopener">Print Yard Sign</a>
+        <a class="pill" href="./agent-outreach-list.json" target="_blank" rel="noopener">AI Feed JSON</a>
+        <a class="pill" href="./flyer-printable.html" target="_blank" rel="noopener">Print Flyer</a>
+        <a class="pill" href="./yard-sign-printable.html" target="_blank" rel="noopener">Yard Sign</a>
         <div class="countdown" id="countdown">Deadline: Fri Jan 8, 2027</div>
       </div>
     </div>
   </header>
 
+  <div class="sync-bar">
+    <div class="sync-inner">
+      <div class="sync-left">
+        <span class="sync-dot" id="sync-dot"></span>
+        <strong id="sync-label">Single Source of Truth: Local + Live activity-state.json</strong>
+        <span id="sync-detail" style="color:var(--muted);">Ready</span>
+      </div>
+      <div class="act-group">
+        <button class="btn" type="button" id="btn-refresh-live">Refresh Live State</button>
+        <button class="btn primary" type="button" id="btn-push-live">Push Changes Live</button>
+        <button class="btn blue" type="button" id="btn-import-ai">Import AI Update JSON</button>
+        <button class="btn" type="button" id="btn-sync-settings">Live Sync Settings</button>
+        <select id="auto-poll-select" title="Auto-refresh interval">
+          <option value="0">Auto-Poll: Off</option>
+          <option value="15000">Auto-Poll: 15s</option>
+          <option value="30000" selected>Auto-Poll: 30s</option>
+          <option value="60000">Auto-Poll: 60s</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
   <main class="wrap">
-    <details class="howto" open>
-      <summary>How to Use This Command Center (Works 100% in Chrome/Edge on Desktop &amp; Mobile)</summary>
+    <details class="howto">
+      <summary>How Live Real-Time Tracking Works (One Source of Truth for You + Your AI Agent)</summary>
       <div class="howto-grid">
         <div class="howto-step">
-          <strong>1. Pick Your Active Rent Tier (Top Bar)</strong>
-          <span>Click <code>Step 1: $1,295</code>, <code>Step 2: $1,195</code>, or <code>Step 3: $1,150</code>. Every agent pitch and every English/Spanish ad updates automatically.</span>
+          <strong>1. Real-Time AI Agent Updates (GitHub API)</strong>
+          <span>Your AI agent writes every <code>Email Sent</code>, <code>Email Failed / Bounced</code>, <code>Replied</code>, or <code>Follow-Up</code> event to <code>activity-state.json</code> in <code>az4mary/zyne.store</code>. This page auto-polls live every 30s (or click <code>Refresh Live State</code>).</span>
         </div>
         <div class="howto-step">
-          <strong>2. Contact Agents (Desktop or Phone)</strong>
-          <span>On Windows PC, click <code>Send / Pitch</code> to preview &amp; copy the message, open <strong>WhatsApp Web</strong>, or open <strong>Gmail</strong> in your browser—or click <code>Copy Pitch</code> / <code>Copy #</code> directly to paste into Google Voice, Phone Link, or your phone.</span>
+          <strong>2. Your Browser Updates Push Live Too</strong>
+          <span>Click <code>Live Sync Settings</code> and paste a fine-grained GitHub Token (<code>Contents: Read &amp; Write</code> on <code>zyne.store</code> only; stored strictly in your own browser) — or a custom webhook URL — so every click here syncs live to the same file.</span>
         </div>
         <div class="howto-step">
-          <strong>3. Publish Ads &amp; Compare Offers</strong>
-          <span>Use <strong>Tab 2</strong> to 1-click copy HAR, Facebook (EN+ES), AffordableHousing, and past-lead scripts. Use <strong>Tab 3</strong> to enter incoming offers and see the highest 12-month net cash flow.</span>
+          <strong>3. Zero-Token Fallback (Import AI JSON)</strong>
+          <span>If your AI agent can't call GitHub API directly, have it output its JSON activity block and click <code>Import AI Update JSON</code> to merge all sent/failed/reply statuses in 1 click.</span>
         </div>
         <div class="howto-step">
-          <strong>4. Track Progress &amp; Export</strong>
-          <span>Check off make-ready/closing items in <strong>Tab 4</strong> and update agent statuses in <strong>Tab 1</strong>. Progress saves automatically in your browser; click <code>Export Progress CSV</code> anytime to share.</span>
+          <strong>4. Follow-Up Queue (No Separate Sheet Needed)</strong>
+          <span>Open <strong>Tab 2: Live Activity &amp; Follow-Ups</strong> to see bounced emails (to switch to SMS/HAR), agent replies, overdue follow-ups, and the full chronological timeline.</span>
         </div>
       </div>
     </details>
 
     <section class="kpi-row">
       <div class="kpi"><small>Active Target Rent</small><b id="kpi-rent">$1,295/mo</b><span id="kpi-pos">#1 lowest 3-bed house in 77088</span></div>
-      <div class="kpi"><small>Jan 8 Move-In Special</small><b id="kpi-special">$300 off 1st mo</b><span>+ $500 Tenant-Agent Bonus</span></div>
+      <div class="kpi"><small>Emails Sent / Contacted</small><b class="info" id="kpi-sent">0 / 26</b><span id="kpi-contacted-sub">0 / 38 total touched</span></div>
+      <div class="kpi"><small>Replies &amp; Tours</small><b class="ok" id="kpi-replied">0</b><span id="kpi-tours">0 tours/apps logged</span></div>
+      <div class="kpi"><small>Failed / Needs Follow-Up</small><b class="bad" id="kpi-attention">0</b><span id="kpi-failed-sub">0 bounced · 0 follow-ups</span></div>
       <div class="kpi"><small>2.5× Income Min</small><b id="kpi-income">$3,238/mo</b><span>Deposit: <span id="kpi-dep">$1,295</span> · App: $50/adult</span></div>
-      <div class="kpi"><small>Agents Contacted</small><b id="kpi-contacted">0 / 38</b><span id="kpi-tours">0 tours/apps logged</span></div>
-      <div class="kpi"><small>Vacancy Carrying Cost</small><b>~$1,936/mo</b><span>~$65/day lost until keys hand over</span></div>
+      <div class="kpi"><small>Vacancy Cost</small><b>~$1,936/mo</b><span>~$65/day until lease signed</span></div>
     </section>
 
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" type="button" data-tab="agents">1. Agent Outreach (38 Verified)</button>
-      <button class="tab-btn" type="button" data-tab="ads">2. Bilingual Ads &amp; Messages (1-Click Copy)</button>
-      <button class="tab-btn" type="button" data-tab="calc">3. Offer &amp; Vacancy ROI Calculator</button>
-      <button class="tab-btn" type="button" data-tab="checks">4. Make-Ready &amp; 1947 Closing Checklists</button>
+      <button class="tab-btn active" type="button" data-tab="agents">1. Agent Roster &amp; Status (38)</button>
+      <button class="tab-btn" type="button" data-tab="activity">2. Live Activity &amp; Follow-Ups <span class="tab-count" id="tab-act-count">0</span></button>
+      <button class="tab-btn" type="button" data-tab="ads">3. Bilingual Ads &amp; Scripts</button>
+      <button class="tab-btn" type="button" data-tab="calc">4. Offer &amp; Vacancy ROI</button>
+      <button class="tab-btn" type="button" data-tab="checks">5. Make-Ready &amp; Closing</button>
     </nav>
 
     <!-- TAB 1: AGENTS -->
     <section class="panel active" id="tab-agents">
       <div class="filter-bar">
         <button class="pill active" type="button" data-wave="ALL">All (38)</button>
-        <button class="pill" type="button" data-wave="Wave 0">Wave 0: Brokerage (3)</button>
-        <button class="pill" type="button" data-wave="Wave 1">Wave 1: Top 20 Showing (20)</button>
-        <button class="pill" type="button" data-wave="Wave 2">Wave 2: Comp / Sec 8 (5)</button>
-        <button class="pill" type="button" data-wave="Wave 3">Wave 3: Leasing PM (10)</button>
-        <button class="pill" type="button" data-wave="SPANISH">Spanish-Speaking</button>
-        <button class="pill" type="button" data-wave="EMAIL">Has Verified Email (26)</button>
-        <input type="text" id="agent-search" placeholder="Search name, brokerage, phone, email..." style="min-width:220px;">
+        <button class="pill" type="button" data-wave="Wave 0">Wave 0 (3)</button>
+        <button class="pill" type="button" data-wave="Wave 1">Wave 1 (20)</button>
+        <button class="pill" type="button" data-wave="Wave 2">Wave 2 (5)</button>
+        <button class="pill" type="button" data-wave="Wave 3">Wave 3 (10)</button>
+        <button class="pill" type="button" data-wave="EMAIL">Verified Email (26)</button>
+        <button class="pill" type="button" data-wave="ATTENTION">Needs Attention</button>
+        <button class="pill" type="button" data-wave="SPANISH">Spanish</button>
+        <input type="text" id="agent-search" placeholder="Search name, email, status, note..." style="min-width:210px;">
         <button class="btn blue" type="button" id="copy-emails" style="margin-left:auto;">Copy Filtered Emails</button>
-        <button class="btn gold" type="button" id="export-csv">Export Progress CSV</button>
+        <button class="btn gold" type="button" id="export-csv">Export CSV</button>
+        <button class="btn" type="button" id="export-state-json">Export State JSON</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -529,10 +631,10 @@
             <tr>
               <th>Wave</th>
               <th>Agent &amp; Brokerage</th>
-              <th>77088 Activity</th>
-              <th>Direct Contact</th>
+              <th>Contact &amp; HAR</th>
+              <th>Live Status &amp; Follow-Up</th>
               <th>One-Click Actions</th>
-              <th>Status</th>
+              <th>Quick Update</th>
             </tr>
           </thead>
           <tbody id="agents-tbody"></tbody>
@@ -540,18 +642,92 @@
       </div>
     </section>
 
-    <!-- TAB 2: ADS -->
+    <!-- TAB 2: LIVE ACTIVITY & FOLLOW-UP QUEUE -->
+    <section class="panel" id="tab-activity">
+      <div class="grid-2">
+        <div>
+          <div class="card" style="margin-bottom:14px;">
+            <h3>Log Outreach / Reply / Bounce / Follow-Up</h3>
+            <form id="activity-form">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="act-agent">Agent</label>
+                  <select id="act-agent" required></select>
+                </div>
+                <div class="form-field">
+                  <label for="act-channel">Channel</label>
+                  <select id="act-channel">
+                    <option value="Email">Email</option>
+                    <option value="SMS">SMS / WhatsApp</option>
+                    <option value="Call">Phone Call</option>
+                    <option value="HAR Form">HAR Contact Form</option>
+                    <option value="Open House">Open House</option>
+                    <option value="Internal">Internal / Note</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="act-status">Outcome / New Status</label>
+                  <select id="act-status"></select>
+                </div>
+                <div class="form-field">
+                  <label for="act-actor">Logged By</label>
+                  <input type="text" id="act-actor" value="Owner / Team" placeholder="AI Agent / Owner / Shantel">
+                </div>
+                <div class="form-field">
+                  <label for="act-followup">Next Follow-Up (Optional)</label>
+                  <input type="datetime-local" id="act-followup">
+                </div>
+                <div class="form-field">
+                  <label for="act-error">Bounce / Error Detail (If Failed)</label>
+                  <input type="text" id="act-error" placeholder="e.g. 550 mailbox unavailable -> use SMS">
+                </div>
+              </div>
+              <div class="form-field" style="margin-bottom:10px;">
+                <label for="act-summary">Summary / Reply Notes</label>
+                <textarea id="act-summary" rows="2" placeholder="e.g. Sent $1,295 + $500 bonus pitch; or Agent replied with 3-bed voucher client wanting Thu 2pm tour..." required></textarea>
+              </div>
+              <div class="act-group">
+                <button class="btn primary" type="submit">Log Activity &amp; Update Status</button>
+                <button class="btn" type="button" id="btn-clear-form">Reset</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Needs Action / Follow-Up Queue <span id="queue-count" style="font-size:12px;color:var(--orange);"></span></h3>
+            <div id="followup-queue"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>
+            <span>Live Activity Timeline</span>
+            <select id="timeline-filter" style="font-size:12px;padding:4px 8px;">
+              <option value="ALL">All Events</option>
+              <option value="Email Sent">Email Sent</option>
+              <option value="Email Failed / Bounced">Failed / Bounced</option>
+              <option value="Replied">Replies</option>
+              <option value="Follow-Up Needed">Follow-Ups</option>
+              <option value="Tour Booked">Tours / Apps</option>
+            </select>
+          </h3>
+          <div class="timeline" id="activity-timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ADS -->
     <section class="panel" id="tab-ads">
       <div class="grid-2" id="ads-grid"></div>
     </section>
 
-    <!-- TAB 3: OFFER CALCULATOR -->
+    <!-- TAB 4: OFFER CALCULATOR -->
     <section class="panel" id="tab-calc">
-      <p style="color:var(--muted);margin-top:0;">Compare up to 3 competing tenant offers on true <strong>12-Month Net Cash Flow</strong> (factoring exact vacant days from Dec 28, 2026 at $640.75/mo fixed tax+ins+util carrying cost, move-in special, and tenant-agent bonus). Always pick the highest net cash flow!</p>
+      <p style="color:var(--muted);margin-top:0;">Compare up to 3 competing tenant offers on true <strong>12-Month Net Cash Flow</strong> (factoring exact vacant days from Dec 28, 2026 at $640.75/mo fixed tax+ins+util carrying cost, move-in special, and tenant-agent bonus).</p>
       <div class="grid-3" id="calc-grid"></div>
     </section>
 
-    <!-- TAB 4: CHECKLISTS -->
+    <!-- TAB 5: CHECKLISTS -->
     <section class="panel" id="tab-checks">
       <div class="grid-2">
         <div class="card">
@@ -574,35 +750,113 @@
           <h2 id="modal-title">Agent Pitch</h2>
           <small id="modal-sub" style="color:var(--muted);"></small>
         </div>
-        <button class="btn" type="button" id="modal-close">Close ✕</button>
+        <button class="btn" type="button" data-close-modal="pitch-modal">Close ✕</button>
       </div>
       <div class="modal-meta" id="modal-meta"></div>
-      <textarea class="ad-box" id="modal-pitch" style="min-height:145px;"></textarea>
+      <textarea class="ad-box" id="modal-pitch" style="min-height:140px;"></textarea>
       <div class="modal-actions" id="modal-actions"></div>
       <div class="modal-status-row" id="modal-status-row"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast">Copied!</div>
+  <!-- IMPORT AI UPDATE JSON MODAL -->
+  <div class="modal-backdrop" id="import-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="import-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="import-title">Import AI Agent Activity Update JSON</h2>
+          <small style="color:var(--muted);">Paste the JSON report from your AI agent to merge sent/failed/replied statuses &amp; timeline events into the Command Center.</small>
+        </div>
+        <button class="btn" type="button" data-close-modal="import-modal">Close ✕</button>
+      </div>
+      <textarea class="ad-box" id="import-json-box" style="min-height:200px;" placeholder='{"agents":{"w1-1":{"status":"Email Sent","note":"Sent $1,295 pitch"}},"activities":[{"id":"act-1","timestamp":"2026-12-28T22:00:00Z","actor":"AI Email Agent","agent_id":"w1-1","agent_name":"Norberto Lopez","channel":"Email","status":"Email Sent","summary":"Sent $500 bonus email"}]}'></textarea>
+      <div class="modal-actions">
+        <button class="btn primary" type="button" id="btn-apply-import">Merge Into Command Center</button>
+        <button class="btn gold" type="button" id="btn-apply-import-push">Merge &amp; Push Live</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE SYNC SETTINGS MODAL -->
+  <div class="modal-backdrop" id="sync-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sync-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="sync-title">Live Real-Time Sync Settings</h2>
+          <small style="color:var(--muted);">Settings &amp; tokens stay strictly in your own browser <code>localStorage</code> and are NEVER saved to GitHub.</small>
+        </div>
+        <button class="btn" type="button" data-close-modal="sync-modal">Close ✕</button>
+      </div>
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div class="form-field">
+          <label for="cfg-repo">GitHub Repo (Owner/Name)</label>
+          <input type="text" id="cfg-repo" value="az4mary/zyne.store">
+        </div>
+        <div class="form-field">
+          <label for="cfg-branch">Branch</label>
+          <input type="text" id="cfg-branch" value="main">
+        </div>
+        <div class="form-field">
+          <label for="cfg-path">State File Path in Repo</label>
+          <input type="text" id="cfg-path" value="homedetail/7101-wendemere-st-houston-tx-77088/lease-up/activity-state.json">
+        </div>
+        <div class="form-field">
+          <label for="cfg-token">GitHub Fine-Grained Token (Optional — Required only to Push Live from Browser &amp; 5,000 req/hr real-time polling)</label>
+          <input type="password" id="cfg-token" placeholder="github_pat_... (Contents: Read &amp; Write on zyne.store only)">
+        </div>
+        <div class="form-field">
+          <label for="cfg-webhook">OR Optional Custom Sync Webhook URL (GET returns JSON state, POST saves JSON state)</label>
+          <input type="text" id="cfg-webhook" placeholder="https://... (leave blank to use GitHub Repo Sync)">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn primary" type="button" id="btn-save-sync">Save &amp; Test Connection</button>
+        <button class="btn danger" type="button" id="btn-clear-token">Clear Saved Token</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved!</div>
 
   <script>
     (function () {
       const HAR_URL = "https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299";
-      const STORAGE_STATUS = "wendemere:agentStatus:v1";
-      const STORAGE_CHECKS = "wendemere:checks:v1";
-      const STATUS_OPTS = ["Pending", "Texted", "Called", "Emailed", "Replied", "Tour Booked", "Applied"];
+      const ZYNE_URL = "https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/";
+      const STORAGE_STATE = "wendemere:liveState:v2";
+      const STORAGE_SYNC = "wendemere:syncConfig:v1";
+      const LEGACY_STATUS = "wendemere:agentStatus:v1";
+      const LEGACY_CHECKS = "wendemere:checks:v1";
+
+      const STATUS_OPTS = [
+        "Pending",
+        "Queued",
+        "Email Sent",
+        "Email Failed / Bounced",
+        "SMS Sent",
+        "Called",
+        "Replied",
+        "Follow-Up Needed",
+        "Tour Booked",
+        "Application Received",
+        "Handed Over / Skip"
+      ];
 
       let activeRent = 1295;
       const specialAmt = 300;
       const bonusAmt = 500;
       let activeWave = "ALL";
       let modalAgentId = null;
+      let lastRemoteSha = null;
+      let dirtyLocal = false;
+      let pollTimer = null;
+      let ghCooldownUntil = 0;
 
-      function safeReadJson(key) {
+      function safeReadJson(key, fallback) {
         try {
-          return JSON.parse(window.localStorage.getItem(key) || "{}");
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
         } catch {
-          return {};
+          return fallback;
         }
       }
 
@@ -610,17 +864,23 @@
         try {
           window.localStorage.setItem(key, JSON.stringify(value));
         } catch {
-          // Gracefully continue in memory if storage is blocked by browser privacy settings
+          // Continue in memory if storage is blocked
         }
       }
 
-      const statusMap = safeReadJson(STORAGE_STATUS);
-      const checksMap = safeReadJson(STORAGE_CHECKS);
+      const defaultSyncConfig = {
+        repo: "az4mary/zyne.store",
+        branch: "main",
+        filePath: "homedetail/7101-wendemere-st-houston-tx-77088/lease-up/activity-state.json",
+        token: "",
+        webhookUrl: ""
+      };
+      const syncConfig = Object.assign({}, defaultSyncConfig, safeReadJson(STORAGE_SYNC, {}));
 
       const agents = [
         {id:"w0-1",wave:"Wave 0",name:"Shantel Landry",brokerage:"BHGRE Gary Greene - The Woodlands",phone:"(832) 309-5129",email:"slandryrealty@gmail.com",har:"https://www.har.com/shantel-landry/agent_SCLandry",showings:"Active Listing Agent",leased:"4.96/5 (45)",tags:"Platinum · Active on HAR & zyne.store",notes:"Confirmed active listing agent on MLS #13949166 & zyne.store (Office: 281-367-3531 / laura.gee@garygreene.com)"},
         {id:"w0-2",wave:"Wave 0",name:"Lucia Clark",brokerage:"BHGRE Gary Greene - Champions (77070)",phone:"(832) 492-6575",email:"lucia.clark@garygreene.com",har:"https://www.har.com/lucia-clark/agent_luciac",showings:"32 (#1 77088)",leased:"131",tags:"Same Brokerage · Platinum",notes:"Ask Shantel to co-host Jan 2-3 open houses internally"},
-        {id:"w0-3",wave:"Wave 0",name:"Carissa Weber",brokerage:"BHGRE Gary Greene - Sugar Land",phone:"(346) 572-8706",email:"",har:"https://www.har.com/carissa-weber/agent_WEBERC",showings:"Prior Agent (Handed Over)",leased:"—",tags:"Same Brokerage · Platinum",notes:"Handed over listing to Shantel Landry (same brokerage); zyne.store now updated to Shantel"},
+        {id:"w0-3",wave:"Wave 0",name:"Carissa Weber",brokerage:"BHGRE Gary Greene - Sugar Land",phone:"(346) 572-8706",email:"",har:"https://www.har.com/carissa-weber/agent_WEBERC",showings:"Prior Agent (Handed Over)",leased:"—",tags:"Same Brokerage · Platinum",notes:"Handed over listing to Shantel Landry (same brokerage); zyne.store updated to Shantel"},
         {id:"w1-1",wave:"Wave 1",name:"Norberto Lopez",brokerage:"Keller Williams Signature",phone:"(281) 804-9906",email:"Norberto@norbertopez.com",har:"https://www.har.com/norberto-lopez/agent_lopeznor",showings:"189",leased:"162",tags:"Spanish · Platinum",notes:"Highest 77088 showing volume + bilingual Spanish"},
         {id:"w1-2",wave:"Wave 1",name:"Jose Nieto",brokerage:"Nan & Company Properties (Heights)",phone:"(281) 258-5019",email:"jose@nanproperties.com",har:"https://www.har.com/jose-nieto/agent_jnieto",showings:"121",leased:"216",tags:"Spanish & English · Platinum",notes:"Active 77088 comp (834 Ellington St) + bilingual"},
         {id:"w1-3",wave:"Wave 1",name:"Jimmy Franklin",brokerage:"eXp Realty LLC",phone:"(281) 949-6362",email:"jimmy@thefranklinteam.com",har:"https://www.har.com/jimmy-franklin/agent_franklin",showings:"183",leased:"1,123",tags:"Platinum",notes:"Massive 77088 showings & leases"},
@@ -698,13 +958,252 @@
         {title:"Offer C (HHA Voucher, Inspection Pass)", rent:1400, moveIn:"2027-02-15", special:0, bonus:500}
       ];
 
+      function initLocalState() {
+        const saved = safeReadJson(STORAGE_STATE, null);
+        if (saved && saved.agents && Array.isArray(saved.activities)) return saved;
+        // Migrate legacy v1 localStorage if present
+        const legacySt = safeReadJson(LEGACY_STATUS, {});
+        const legacyCk = safeReadJson(LEGACY_CHECKS, {});
+        const mappedAgents = {
+          "w0-3": {
+            status: "Handed Over / Skip",
+            last_channel: "Internal",
+            last_contact_at: "2026-12-28T16:40:00Z",
+            next_followup_at: "",
+            error_detail: "",
+            note: "Already handed listing over to Shantel Landry (same brokerage).",
+            updated_at: "2026-12-28T16:40:00Z",
+            updated_by: "Marcus Ellery"
+          }
+        };
+        const legacyMap = { Texted: "SMS Sent", Emailed: "Email Sent", Applied: "Application Received" };
+        Object.entries(legacySt).forEach(([id, val]) => {
+          if (val && val !== "Pending") {
+            mappedAgents[id] = {
+              status: legacyMap[val] || val,
+              last_channel: val === "Emailed" ? "Email" : (val === "Texted" ? "SMS" : "Call"),
+              last_contact_at: new Date().toISOString(),
+              next_followup_at: "",
+              error_detail: "",
+              note: "Migrated from local browser session",
+              updated_at: new Date().toISOString(),
+              updated_by: "Owner / Local"
+            };
+          }
+        });
+        return {
+          schema_version: 1,
+          property_id: "7101-wendemere-st-houston-tx-77088",
+          mls_number: "13949166",
+          updated_at: new Date().toISOString(),
+          updated_by: "Local Browser",
+          active_rent_tier: 1295,
+          har_price_live_at_target: false,
+          agents: mappedAgents,
+          checks: legacyCk || {},
+          activities: []
+        };
+      }
+
+      let liveState = initLocalState();
+
+      function saveLocalState(markDirty) {
+        liveState.updated_at = new Date().toISOString();
+        safeWriteJson(STORAGE_STATE, liveState);
+        if (markDirty) {
+          dirtyLocal = true;
+          setSyncIndicator("warn", "Unsynced Local Changes", "Click 'Push Changes Live' (or configure Sync Settings)");
+        }
+      }
+
+      function mergeState(incoming, sourceLabel) {
+        if (!incoming || typeof incoming !== "object") return 0;
+        let changes = 0;
+        if (incoming.agents && typeof incoming.agents === "object") {
+          for (const [id, rec] of Object.entries(incoming.agents)) {
+            if (!rec || typeof rec !== "object") continue;
+            const cur = liveState.agents[id];
+            const incTime = Date.parse(rec.updated_at || incoming.updated_at || "") || Date.now();
+            const curTime = cur ? (Date.parse(cur.updated_at || "") || 0) : -1;
+            if (!cur || incTime >= curTime) {
+              liveState.agents[id] = Object.assign({}, cur || {}, rec, {
+                updated_at: rec.updated_at || new Date(incTime).toISOString()
+              });
+              changes++;
+            }
+          }
+        }
+        if (incoming.checks && typeof incoming.checks === "object") {
+          for (const [k, v] of Object.entries(incoming.checks)) {
+            if (Boolean(liveState.checks[k]) !== Boolean(v)) {
+              liveState.checks[k] = Boolean(v);
+              changes++;
+            }
+          }
+        }
+        if (Array.isArray(incoming.activities)) {
+          const seen = new Set(liveState.activities.map(a => a.id));
+          for (const ev of incoming.activities) {
+            if (!ev) continue;
+            const evId = ev.id || `act-${ev.timestamp || Date.now()}-${ev.agent_id || "sys"}-${ev.status || "note"}`;
+            if (!seen.has(evId)) {
+              liveState.activities.push(Object.assign({ id: evId }, ev));
+              seen.add(evId);
+              changes++;
+            }
+          }
+          liveState.activities.sort((a, b) => (Date.parse(b.timestamp || "") || 0) - (Date.parse(a.timestamp || "") || 0));
+        }
+        if (changes > 0) {
+          safeWriteJson(STORAGE_STATE, liveState);
+        }
+        if (sourceLabel) {
+          const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          setSyncIndicator("ok", `Live Sync Active (${sourceLabel})`, `Last checked ${nowStr} · ${liveState.activities.length} logged events`);
+        }
+        return changes;
+      }
+
+      function setSyncIndicator(level, label, detail) {
+        const dot = document.getElementById("sync-dot");
+        dot.className = "sync-dot" + (level === "warn" ? " warn" : level === "err" ? " err" : "");
+        document.getElementById("sync-label").textContent = label;
+        document.getElementById("sync-detail").textContent = detail;
+      }
+
+      async function fetchRemoteState(silent) {
+        try {
+          if (syncConfig.webhookUrl) {
+            const resp = await fetch(syncConfig.webhookUrl + (syncConfig.webhookUrl.includes("?") ? "&" : "?") + "_ts=" + Date.now(), { cache: "no-store" });
+            if (!resp.ok) throw new Error("Webhook HTTP " + resp.status);
+            const data = await resp.json();
+            mergeState(data, "Custom Webhook");
+            renderAll();
+            if (!silent) showToast("Refreshed from live webhook!");
+            return;
+          }
+
+          // Try live GitHub Contents API first (instant, 0-second CDN lag on public repos or with token)
+          const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+          const apiUrl = `https://api.github.com/repos/${syncConfig.repo}/contents/${syncConfig.filePath}?ref=${encodeURIComponent(syncConfig.branch)}&_ts=${Date.now()}`;
+          const headers = { Accept: "application/vnd.github+json" };
+          if (syncConfig.token) headers.Authorization = `Bearer ${syncConfig.token}`;
+
+          let fetched = null;
+          let sourceName = "GitHub Live API";
+          const canCallGh = Boolean(syncConfig.token) || Date.now() > ghCooldownUntil;
+          if (canCallGh) {
+            try {
+              const ghResp = await fetch(apiUrl, { headers, cache: "no-store" });
+              if (ghResp.ok) {
+                const meta = await ghResp.json();
+                lastRemoteSha = meta.sha || null;
+                const decoded = decodeURIComponent(escape(atob((meta.content || "").replace(/\n/g, ""))));
+                fetched = JSON.parse(decoded);
+              } else if (ghResp.status === 403 || ghResp.status === 429) {
+                ghCooldownUntil = Date.now() + 5 * 60 * 1000;
+              }
+            } catch {
+              // Fall through to sibling ./activity-state.json
+            }
+          }
+
+          if (!fetched && isHttp) {
+            const localResp = await fetch(`./activity-state.json?_ts=${Date.now()}`, { cache: "no-store" });
+            if (localResp.ok) {
+              fetched = await localResp.json();
+              sourceName = "zyne.store Snapshot";
+            }
+          }
+
+          if (fetched) {
+            mergeState(fetched, sourceName);
+            renderAll();
+            if (!silent) showToast(`Synced live state (${sourceName})`);
+          } else if (!silent) {
+            setSyncIndicator("warn", "Local Mode (Offline / file://)", "Open on zyne.store or configure Live Sync Settings");
+            showToast("Running in local browser mode.");
+          }
+        } catch (err) {
+          setSyncIndicator("err", "Sync Warning", err.message);
+          if (!silent) showToast("Sync error: " + err.message);
+        }
+      }
+
+      async function pushRemoteState() {
+        try {
+          if (syncConfig.webhookUrl) {
+            const resp = await fetch(syncConfig.webhookUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(liveState)
+            });
+            if (!resp.ok) throw new Error("Webhook POST HTTP " + resp.status);
+            dirtyLocal = false;
+            setSyncIndicator("ok", "Pushed to Live Webhook", `Saved at ${new Date().toLocaleTimeString()}`);
+            showToast("Pushed live via webhook!");
+            return;
+          }
+
+          if (!syncConfig.token) {
+            openModal("sync-modal");
+            showToast("Add a GitHub Token (or Webhook URL) in Live Sync Settings to push live!");
+            return;
+          }
+
+          const apiUrl = `https://api.github.com/repos/${syncConfig.repo}/contents/${syncConfig.filePath}`;
+          const headers = {
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${syncConfig.token}`,
+            "Content-Type": "application/json"
+          };
+
+          // Always fetch latest SHA & merge before pushing so AI agent writes are never overwritten
+          const getResp = await fetch(`${apiUrl}?ref=${encodeURIComponent(syncConfig.branch)}&_ts=${Date.now()}`, { headers, cache: "no-store" });
+          if (getResp.ok) {
+            const meta = await getResp.json();
+            lastRemoteSha = meta.sha;
+            try {
+              const remoteObj = JSON.parse(decodeURIComponent(escape(atob((meta.content || "").replace(/\n/g, "")))));
+              mergeState(remoteObj, null);
+            } catch {}
+          }
+
+          liveState.updated_at = new Date().toISOString();
+          liveState.updated_by = "Command Center UI";
+          const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(liveState, null, 2) + "\n")));
+          const body = {
+            message: `[Command Center] Update lease-up activity state (${liveState.activities.length} events) [skip ci]`,
+            content: contentB64,
+            branch: syncConfig.branch
+          };
+          if (lastRemoteSha) body.sha = lastRemoteSha;
+
+          const putResp = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(body) });
+          if (!putResp.ok) {
+            const errTxt = await putResp.text();
+            throw new Error(`GitHub HTTP ${putResp.status}: ${errTxt.slice(0, 120)}`);
+          }
+          const putData = await putResp.json();
+          lastRemoteSha = putData.content?.sha || lastRemoteSha;
+          dirtyLocal = false;
+          safeWriteJson(STORAGE_STATE, liveState);
+          setSyncIndicator("ok", "Live Synced to GitHub", `Pushed at ${new Date().toLocaleTimeString()} (visible immediately)`);
+          showToast("Changes pushed live to activity-state.json!");
+          renderAll();
+        } catch (err) {
+          setSyncIndicator("err", "Push Failed", err.message);
+          showToast("Push failed: " + err.message);
+        }
+      }
+
       let toastTimer = null;
       function showToast(msg) {
         const t = document.getElementById("toast");
         t.textContent = msg;
         t.style.display = "block";
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { t.style.display = "none"; }, 2500);
+        toastTimer = setTimeout(() => { t.style.display = "none"; }, 2600);
       }
 
       function fallbackCopy(text) {
@@ -732,15 +1231,11 @@
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
           navigator.clipboard.writeText(text).then(
             () => showToast(msg),
-            () => {
-              const ok = fallbackCopy(text);
-              showToast(ok ? msg : "Press Ctrl+C to copy from box");
-            }
+            () => showToast(fallbackCopy(text) ? msg : "Press Ctrl+C to copy from box")
           );
           return;
         }
-        const ok = fallbackCopy(text);
-        showToast(ok ? msg : "Press Ctrl+C to copy from box");
+        showToast(fallbackCopy(text) ? msg : "Press Ctrl+C to copy from box");
       }
 
       function escapeHtml(str) {
@@ -753,6 +1248,63 @@
 
       function digitsOnly(p) { return (p || "").replace(/\D/g, ""); }
 
+      function statusClass(st) {
+        if (st === "Email Failed / Bounced") return "st-failed";
+        if (st === "Replied") return "st-replied";
+        if (st === "Follow-Up Needed") return "st-followup";
+        if (st === "Tour Booked" || st === "Application Received") return "st-tour";
+        if (st === "Email Sent" || st === "SMS Sent" || st === "Called") return "st-sent";
+        if (st === "Queued") return "st-queued";
+        if (st === "Handed Over / Skip") return "st-skip";
+        return "st-pending";
+      }
+
+      function getAgentRecord(id) {
+        return liveState.agents[id] || {
+          status: id === "w0-3" ? "Handed Over / Skip" : "Pending",
+          last_channel: "",
+          last_contact_at: "",
+          next_followup_at: "",
+          error_detail: "",
+          note: "",
+          updated_at: "",
+          updated_by: ""
+        };
+      }
+
+      function recordActivity({ agentId, channel, status, actor, summary, errorDetail, nextFollowup }) {
+        const ag = agents.find(x => x.id === agentId);
+        const nowIso = new Date().toISOString();
+        const prev = getAgentRecord(agentId);
+        liveState.agents[agentId] = {
+          status: status || prev.status,
+          last_channel: channel || prev.last_channel,
+          last_contact_at: nowIso,
+          next_followup_at: nextFollowup !== undefined ? nextFollowup : prev.next_followup_at,
+          error_detail: errorDetail !== undefined ? errorDetail : (status === "Email Failed / Bounced" ? prev.error_detail : ""),
+          note: summary || prev.note,
+          updated_at: nowIso,
+          updated_by: actor || "Owner / Team"
+        };
+        liveState.activities.unshift({
+          id: "act-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          timestamp: nowIso,
+          actor: actor || "Owner / Team",
+          agent_id: agentId,
+          agent_name: ag ? ag.name : agentId,
+          channel: channel || "Internal",
+          status: status || prev.status,
+          summary: summary || `Status updated to ${status}`,
+          error_detail: errorDetail || "",
+          next_followup_at: nextFollowup || ""
+        });
+        saveLocalState(true);
+        renderAll();
+        if (syncConfig.token || syncConfig.webhookUrl) {
+          pushRemoteState();
+        }
+      }
+
       function buildSubject() {
         return `$${bonusAmt} BONUS + Lowest 3-Bed House in 77088 ($${activeRent.toLocaleString("en-US")}/mo) - MLS #13949166`;
       }
@@ -761,41 +1313,59 @@
         const first = agent.name.split(" ")[0];
         const rentStr = "$" + activeRent.toLocaleString("en-US");
         if (agent.wave === "Wave 0") {
-          return `Hi ${first}, following up on 7101 Wendemere St (MLS #13949166). Owner wants it leased by Fri Jan 8 at ${rentStr}/mo + $${specialAmt} off 1st month + $${bonusAmt} tenant-agent bonus. Can we get the HAR price/remarks & Sat/Sun Jan 2-3 open houses live today?`;
+          return `Hi ${first}, following up on 7101 Wendemere St (MLS #13949166). Owner wants it leased by Fri Jan 8 at ${rentStr}/mo + $${specialAmt} off 1st month + $${bonusAmt} tenant-agent bonus. Can we get the HAR price/remarks & Sat/Sun Jan 2-3 open houses live today? HAR: ${HAR_URL} | Site: ${ZYNE_URL}`;
         }
         if (agent.wave === "Wave 3") {
-          return `Hi ${first}, I'm reaching out for the owner of a 3-bed/1-bath detached house at 7101 Wendemere St (77088). Do you have pre-screened 3-bed cash or HHA voucher clients looking around ${rentStr}-$1,450/mo right now, and do you offer a leasing-only placement option if we review our current listing? HAR: ${HAR_URL}`;
+          return `Hi ${first}, I'm reaching out for the owner of 7101 Wendemere St (MLS #13949166, active with Shantel Landry at BHGRE Gary Greene). Do you have pre-screened 3-bed cash or HHA voucher clients looking around ${rentStr}/mo right now? We're offering $${specialAmt} off 1st mo + a $${bonusAmt} tenant-agent bonus (on top of co-op) for a lease signed by Jan 8. HAR: ${HAR_URL}`;
         }
         return `Hi ${first}, saw you're super active in 77088! Heads-up for any 3-bed renter: 7101 Wendemere St (MLS #13949166) — detached 3/1 house on 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA — just cut to ${rentStr}/mo (#1 lowest 3-bed house in 77088) + $${specialAmt} off 1st mo AND a $${bonusAmt} TENANT-AGENT BONUS (on top of co-op) for a lease signed by Fri Jan 8! Old repair-loan wording is gone; 24-hr approvals; pets & vouchers welcome. Open house Sat 1/2 & Sun 1/3, 11-2. ${HAR_URL}`;
       }
 
-      function setStatus(id, val) {
-        statusMap[id] = val;
-        safeWriteJson(STORAGE_STATUS, statusMap);
-        const sel = document.querySelector(`select[data-status-id="${id}"]`);
-        if (sel && sel.value !== val) sel.value = val;
-        updateKpis();
-        if (modalAgentId === id) renderModalStatusButtons(id);
+      function formatShortTime(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        return d.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
       }
 
       function updateKpis() {
-        const contacted = Object.values(statusMap).filter(v => v && v !== "Pending").length;
-        const tours = Object.values(statusMap).filter(v => v === "Tour Booked" || v === "Applied").length;
+        let emailSent = 0, totalTouched = 0, replied = 0, tours = 0, failed = 0, followups = 0;
+        agents.forEach(a => {
+          const rec = getAgentRecord(a.id);
+          const st = rec.status;
+          if (st !== "Pending" && st !== "Handed Over / Skip") totalTouched++;
+          if (st === "Email Sent" || st === "Replied" || st === "Tour Booked" || st === "Application Received") {
+            if (a.email) emailSent++;
+          }
+          if (st === "Replied") replied++;
+          if (st === "Tour Booked" || st === "Application Received") tours++;
+          if (st === "Email Failed / Bounced") failed++;
+          if (st === "Follow-Up Needed" || rec.next_followup_at) followups++;
+        });
+
+        const verifiedEmailTotal = agents.filter(a => a.email && a.id !== "w0-3").length;
         document.getElementById("kpi-rent").textContent = "$" + activeRent.toLocaleString("en-US") + "/mo";
         document.getElementById("kpi-dep").textContent = "$" + activeRent.toLocaleString("en-US");
         document.getElementById("kpi-income").textContent = "$" + Math.ceil(activeRent * 2.5).toLocaleString("en-US") + "/mo";
-        document.getElementById("kpi-contacted").textContent = `${contacted} / ${agents.length}`;
-        document.getElementById("kpi-tours").textContent = `${tours} tours/apps logged`;
         document.getElementById("kpi-pos").textContent = activeRent <= 1195 ? "Beats even 2-bed rentals in 77088!" : "#1 lowest 3-bed house in 77088";
+        document.getElementById("kpi-sent").textContent = `${emailSent} / ${verifiedEmailTotal}`;
+        document.getElementById("kpi-contacted-sub").textContent = `${totalTouched} / ${agents.length - 1} active agents touched`;
+        document.getElementById("kpi-replied").textContent = String(replied + tours);
+        document.getElementById("kpi-tours").textContent = `${replied} replies · ${tours} tours/apps`;
+        document.getElementById("kpi-attention").textContent = String(failed + followups);
+        document.getElementById("kpi-failed-sub").textContent = `${failed} bounced · ${followups} follow-ups`;
+        document.getElementById("tab-act-count").textContent = String(liveState.activities.length);
       }
 
       function getFilteredAgents() {
         const q = (document.getElementById("agent-search").value || "").toLowerCase();
         return agents.filter(a => {
+          const rec = getAgentRecord(a.id);
           if (activeWave === "SPANISH" && !a.tags.toLowerCase().includes("spanish")) return false;
-          else if (activeWave === "EMAIL" && !a.email) return false;
-          else if (activeWave !== "ALL" && activeWave !== "SPANISH" && activeWave !== "EMAIL" && a.wave !== activeWave) return false;
-          if (q && !(a.name + " " + a.brokerage + " " + a.phone + " " + a.email + " " + a.tags + " " + a.notes).toLowerCase().includes(q)) return false;
+          else if (activeWave === "EMAIL" && (!a.email || a.id === "w0-3")) return false;
+          else if (activeWave === "ATTENTION" && !["Email Failed / Bounced", "Replied", "Follow-Up Needed"].includes(rec.status) && !rec.next_followup_at) return false;
+          else if (!["ALL", "SPANISH", "EMAIL", "ATTENTION"].includes(activeWave) && a.wave !== activeWave) return false;
+          if (q && !(a.name + " " + a.brokerage + " " + a.phone + " " + a.email + " " + a.tags + " " + a.notes + " " + rec.status + " " + rec.note + " " + rec.error_detail).toLowerCase().includes(q)) return false;
           return true;
         });
       }
@@ -803,11 +1373,10 @@
       function renderAgents() {
         const tbody = document.getElementById("agents-tbody");
         const filtered = getFilteredAgents();
-
         tbody.innerHTML = filtered.map(a => {
           const wCls = a.wave === "Wave 0" ? "b-w0" : a.wave === "Wave 1" ? "b-w1" : a.wave === "Wave 2" ? "b-w2" : "b-w3";
           const isEs = a.tags.toLowerCase().includes("spanish");
-          const st = statusMap[a.id] || "Pending";
+          const rec = getAgentRecord(a.id);
           const pitch = buildPitch(a);
           const dig = digitsOnly(a.phone);
           const waHref = dig ? `https://wa.me/1${dig}?text=${encodeURIComponent(pitch)}` : "";
@@ -815,22 +1384,35 @@
           return `
             <tr>
               <td><span class="badge ${wCls}">${escapeHtml(a.wave)}</span>${isEs ? '<br><span class="badge b-es" style="margin-top:4px;">ES</span>' : ""}</td>
-              <td><strong>${escapeHtml(a.name)}</strong><br><small style="color:var(--muted)">${escapeHtml(a.brokerage)}</small><br><small style="color:var(--blue)">${escapeHtml(a.notes)}</small></td>
-              <td><strong>${escapeHtml(a.showings)}</strong><br><small style="color:var(--muted)">Leased: ${escapeHtml(a.leased)}</small><br><small style="color:var(--gold2)">${escapeHtml(a.tags)}</small></td>
-              <td>${a.phone ? `<strong>${escapeHtml(a.phone)}</strong>` : '<span style="color:var(--muted)">Via HAR</span>'}${a.email ? `<br><small>${escapeHtml(a.email)}</small>` : ""}</td>
+              <td>
+                <strong>${escapeHtml(a.name)}</strong><br>
+                <small style="color:var(--muted)">${escapeHtml(a.brokerage)}</small><br>
+                <small style="color:var(--gold2)">${escapeHtml(a.showings)} · Leased: ${escapeHtml(a.leased)}</small>
+              </td>
+              <td>
+                ${a.phone ? `<strong>${escapeHtml(a.phone)}</strong>` : '<span style="color:var(--muted)">Via HAR</span>'}
+                ${a.email ? `<br><small style="color:var(--blue)">${escapeHtml(a.email)}</small>` : '<br><small style="color:var(--muted)">No public email (SMS/HAR)</small>'}
+              </td>
+              <td>
+                <span class="st-pill ${statusClass(rec.status)}">${escapeHtml(rec.status)}</span>
+                ${rec.last_contact_at ? `<br><small style="color:var(--muted)">${escapeHtml(rec.last_channel || "Log")} · ${escapeHtml(formatShortTime(rec.last_contact_at))}</small>` : ""}
+                ${rec.error_detail ? `<br><small style="color:var(--red)">Error: ${escapeHtml(rec.error_detail)}</small>` : ""}
+                ${rec.next_followup_at ? `<br><small style="color:var(--orange)">Follow-up: ${escapeHtml(formatShortTime(rec.next_followup_at))}</small>` : ""}
+                ${rec.note ? `<br><small style="color:#cbd5e1">${escapeHtml(rec.note.slice(0, 90))}</small>` : ""}
+              </td>
               <td>
                 <div class="act-group">
                   <button class="btn primary" type="button" data-action="open-modal" data-agent-id="${a.id}">Send / Pitch</button>
-                  <button class="btn gold" type="button" data-action="copy-pitch" data-agent-id="${a.id}">Copy Pitch</button>
-                  ${a.phone ? `<button class="btn" type="button" data-action="copy-phone" data-agent-id="${a.id}">Copy #</button>` : ""}
-                  ${waHref ? `<a class="btn" href="${waHref}" target="_blank" rel="noopener" data-mark-status="Texted" data-agent-id="${a.id}">WhatsApp</a>` : ""}
-                  ${gmailHref ? `<a class="btn blue" href="${gmailHref}" target="_blank" rel="noopener" data-mark-status="Emailed" data-agent-id="${a.id}">Gmail</a>` : ""}
+                  <button class="btn gold" type="button" data-action="copy-pitch" data-agent-id="${a.id}">Copy</button>
+                  ${waHref ? `<a class="btn" href="${waHref}" target="_blank" rel="noopener" data-mark-status="SMS Sent" data-mark-channel="SMS" data-agent-id="${a.id}">WhatsApp</a>` : ""}
+                  ${gmailHref ? `<a class="btn blue" href="${gmailHref}" target="_blank" rel="noopener" data-mark-status="Email Sent" data-mark-channel="Email" data-agent-id="${a.id}">Gmail</a>` : ""}
                   ${a.har ? `<a class="btn" href="${a.har}" target="_blank" rel="noopener">HAR</a>` : ""}
+                  <button class="btn" type="button" data-action="quick-log" data-agent-id="${a.id}">+ Log</button>
                 </div>
               </td>
               <td>
                 <select data-status-id="${a.id}">
-                  ${STATUS_OPTS.map(opt => `<option value="${opt}" ${st === opt ? "selected" : ""}>${opt}</option>`).join("")}
+                  ${STATUS_OPTS.map(opt => `<option value="${opt}" ${rec.status === opt ? "selected" : ""}>${opt}</option>`).join("")}
                 </select>
               </td>
             </tr>
@@ -839,12 +1421,96 @@
         updateKpis();
       }
 
+      function renderActivityTab() {
+        const agentSel = document.getElementById("act-agent");
+        const prevVal = agentSel.value;
+        agentSel.innerHTML = agents.map(a => `<option value="${a.id}">${escapeHtml(a.wave)} · ${escapeHtml(a.name)}${a.email ? ` (${escapeHtml(a.email)})` : " (SMS/HAR)"}</option>`).join("");
+        if (prevVal) agentSel.value = prevVal;
+
+        const stSel = document.getElementById("act-status");
+        if (!stSel.options.length) {
+          stSel.innerHTML = STATUS_OPTS.map(opt => `<option value="${opt}" ${opt === "Email Sent" ? "selected" : ""}>${opt}</option>`).join("");
+        }
+
+        // Needs Attention / Follow-Up Queue
+        const attention = agents.map(a => ({ a, rec: getAgentRecord(a.id) }))
+          .filter(({ rec }) => ["Email Failed / Bounced", "Replied", "Follow-Up Needed"].includes(rec.status) || Boolean(rec.next_followup_at));
+        document.getElementById("queue-count").textContent = `${attention.length} items`;
+        const qDiv = document.getElementById("followup-queue");
+        if (!attention.length) {
+          qDiv.innerHTML = `<p style="color:var(--muted);margin:0;font-size:13px;">No bounces, unread replies, or follow-ups queued right now. When your AI agent logs a bounced email or a reply, it appears right here automatically.</p>`;
+        } else {
+          qDiv.innerHTML = attention.map(({ a, rec }) => `
+            <div class="queue-item">
+              <div>
+                <span class="st-pill ${statusClass(rec.status)}">${escapeHtml(rec.status)}</span>
+                <strong style="margin-left:6px;">${escapeHtml(a.name)}</strong>
+                <small style="color:var(--muted);"> · ${escapeHtml(a.phone || "HAR Form")}</small>
+                ${rec.error_detail ? `<div style="color:var(--red);font-size:12px;margin-top:3px;">Bounce/Error: ${escapeHtml(rec.error_detail)}</div>` : ""}
+                ${rec.note ? `<div style="color:#cbd5e1;font-size:12px;margin-top:2px;">${escapeHtml(rec.note)}</div>` : ""}
+                ${rec.next_followup_at ? `<div style="color:var(--orange);font-size:11.5px;margin-top:2px;">Follow-up due: ${escapeHtml(formatShortTime(rec.next_followup_at))}</div>` : ""}
+              </div>
+              <div class="act-group">
+                <button class="btn primary" type="button" data-action="open-modal" data-agent-id="${a.id}">Pitch / SMS</button>
+                <button class="btn" type="button" data-action="quick-log" data-agent-id="${a.id}">Update</button>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        // Chronological Timeline
+        const tf = document.getElementById("timeline-filter").value;
+        const events = liveState.activities.filter(ev => {
+          if (tf === "ALL") return true;
+          if (tf === "Tour Booked") return ev.status === "Tour Booked" || ev.status === "Application Received";
+          return ev.status === tf;
+        });
+        const tl = document.getElementById("activity-timeline");
+        if (!events.length) {
+          tl.innerHTML = `<p style="color:var(--muted);margin:0;font-size:13px;">No matching activity events yet. Log an email/reply on the left or refresh after your AI agent runs.</p>`;
+        } else {
+          tl.innerHTML = events.map(ev => {
+            const cls = ev.status === "Email Failed / Bounced" ? "ev-failed" : ev.status === "Replied" || ev.status === "Tour Booked" ? "ev-replied" : ev.status === "Follow-Up Needed" ? "ev-followup" : "";
+            return `
+              <div class="event-card ${cls}">
+                <div class="event-head">
+                  <div>
+                    <span class="st-pill ${statusClass(ev.status)}">${escapeHtml(ev.status)}</span>
+                    <strong style="margin-left:6px;">${escapeHtml(ev.agent_name || ev.agent_id)}</strong>
+                    <span class="badge" style="background:#1e293b;color:#cbd5e1;margin-left:5px;">${escapeHtml(ev.channel || "Email")}</span>
+                  </div>
+                  <span class="event-meta">${escapeHtml(formatShortTime(ev.timestamp))} · by ${escapeHtml(ev.actor || "System")}</span>
+                </div>
+                <div style="color:#e2e8f0;">${escapeHtml(ev.summary || ev.subject || "")}</div>
+                ${ev.error_detail ? `<div style="color:var(--red);font-size:12px;margin-top:3px;">Error: ${escapeHtml(ev.error_detail)}</div>` : ""}
+                ${ev.next_followup_at ? `<div style="color:var(--orange);font-size:11.5px;margin-top:3px;">Next follow-up: ${escapeHtml(formatShortTime(ev.next_followup_at))}</div>` : ""}
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
       function renderModalStatusButtons(id) {
-        const current = statusMap[id] || "Pending";
+        const current = getAgentRecord(id).status;
         const row = document.getElementById("modal-status-row");
-        row.innerHTML = `<span>Mark Status:</span>` + STATUS_OPTS.map(opt =>
+        row.innerHTML = `<span>Quick Status:</span>` + STATUS_OPTS.map(opt =>
           `<button class="pill ${current === opt ? "active" : ""}" type="button" data-action="modal-status" data-agent-id="${id}" data-status="${opt}">${opt}</button>`
         ).join("");
+      }
+
+      function openModal(modalId) {
+        const el = document.getElementById(modalId);
+        if (!el) return;
+        el.classList.add("open");
+        el.setAttribute("aria-hidden", "false");
+      }
+
+      function closeModal(modalId) {
+        const el = document.getElementById(modalId);
+        if (!el) return;
+        el.classList.remove("open");
+        el.setAttribute("aria-hidden", "true");
+        if (modalId === "pitch-modal") modalAgentId = null;
       }
 
       function openPitchModal(id) {
@@ -858,61 +1524,26 @@
         document.getElementById("modal-sub").textContent = `${a.wave} · ${a.brokerage}`;
         document.getElementById("modal-meta").innerHTML = [
           a.phone ? `<span>Phone: ${escapeHtml(a.phone)}</span>` : `<span>Contact via HAR Profile</span>`,
-          a.email ? `<span>Email: ${escapeHtml(a.email)}</span>` : "",
-          `<span>${escapeHtml(a.tags)}</span>`
-        ].filter(Boolean).join("");
+          a.email ? `<span>Email: ${escapeHtml(a.email)}</span>` : `<span>No public email</span>`,
+          `<span>Status: ${escapeHtml(getAgentRecord(id).status)}</span>`
+        ].join("");
         const pitchBox = document.getElementById("modal-pitch");
         pitchBox.value = pitch;
 
-        const actions = [];
-        actions.push(`<button class="btn gold" type="button" data-action="modal-copy-pitch">Copy Pitch Text</button>`);
-        if (a.phone) actions.push(`<button class="btn" type="button" data-action="copy-phone" data-agent-id="${a.id}">Copy Phone (${escapeHtml(a.phone)})</button>`);
+        const actions = [`<button class="btn gold" type="button" data-action="modal-copy-pitch">Copy Pitch</button>`];
+        if (a.phone) actions.push(`<button class="btn" type="button" data-action="copy-phone" data-agent-id="${a.id}">Copy Phone</button>`);
         if (a.email) actions.push(`<button class="btn" type="button" data-action="copy-email" data-agent-id="${a.id}">Copy Email</button>`);
+        if (dig) actions.push(`<a class="btn primary" id="modal-wa" href="https://wa.me/1${dig}?text=${encodeURIComponent(pitch)}" target="_blank" rel="noopener" data-mark-status="SMS Sent" data-mark-channel="SMS" data-agent-id="${a.id}">WhatsApp</a>`);
+        actions.push(`<a class="btn blue" id="modal-gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(a.email || "")}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(pitch)}" target="_blank" rel="noopener" data-mark-status="Email Sent" data-mark-channel="Email" data-agent-id="${a.id}">Open Gmail</a>`);
         if (dig) {
-          actions.push(`<a class="btn primary" id="modal-wa" href="https://wa.me/1${dig}?text=${encodeURIComponent(pitch)}" target="_blank" rel="noopener" data-mark-status="Texted" data-agent-id="${a.id}">Open WhatsApp</a>`);
+          actions.push(`<a class="btn" id="modal-sms" href="sms:+1${dig}?&body=${encodeURIComponent(pitch)}" data-mark-status="SMS Sent" data-mark-channel="SMS" data-agent-id="${a.id}">SMS App</a>`);
+          actions.push(`<a class="btn" href="tel:+1${dig}" data-mark-status="Called" data-mark-channel="Call" data-agent-id="${a.id}">Call App</a>`);
         }
-        actions.push(`<a class="btn blue" id="modal-gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(a.email || "")}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(pitch)}" target="_blank" rel="noopener" data-mark-status="Emailed" data-agent-id="${a.id}">Open Gmail</a>`);
-        if (dig) {
-          actions.push(`<a class="btn" id="modal-sms" href="sms:+1${dig}?&body=${encodeURIComponent(pitch)}" data-mark-status="Texted" data-agent-id="${a.id}">SMS App (Phone)</a>`);
-          actions.push(`<a class="btn" href="tel:+1${dig}" data-mark-status="Called" data-agent-id="${a.id}">Call App</a>`);
-        }
-        if (a.email) {
-          actions.push(`<a class="btn" id="modal-mailto" href="mailto:${a.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(pitch)}" data-mark-status="Emailed" data-agent-id="${a.id}">Mail App</a>`);
-        }
-        if (a.har) {
-          actions.push(`<a class="btn" href="${a.har}" target="_blank" rel="noopener">Open HAR Profile</a>`);
-        }
+        if (a.har) actions.push(`<a class="btn" href="${a.har}" target="_blank" rel="noopener">HAR Profile</a>`);
         document.getElementById("modal-actions").innerHTML = actions.join("");
         renderModalStatusButtons(id);
-
-        const backdrop = document.getElementById("pitch-modal");
-        backdrop.classList.add("open");
-        backdrop.setAttribute("aria-hidden", "false");
+        openModal("pitch-modal");
         pitchBox.focus();
-      }
-
-      function closePitchModal() {
-        const backdrop = document.getElementById("pitch-modal");
-        backdrop.classList.remove("open");
-        backdrop.setAttribute("aria-hidden", "true");
-        modalAgentId = null;
-      }
-
-      function syncModalLinksFromTextarea() {
-        if (!modalAgentId) return;
-        const a = agents.find(x => x.id === modalAgentId);
-        if (!a) return;
-        const txt = document.getElementById("modal-pitch").value;
-        const dig = digitsOnly(a.phone);
-        const subj = buildSubject();
-        const wa = document.getElementById("modal-wa");
-        if (wa && dig) wa.href = `https://wa.me/1${dig}?text=${encodeURIComponent(txt)}`;
-        const gmail = document.getElementById("modal-gmail");
-        if (gmail) gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(a.email || "")}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`;
-        const sms = document.getElementById("modal-sms");
-        if (sms && dig) sms.href = `sms:+1${dig}?&body=${encodeURIComponent(txt)}`;
-        const mailto = document.getElementById("modal-mailto");
-        if (mailto && a.email) mailto.href = `mailto:${a.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`;
       }
 
       function buildAdCards() {
@@ -954,8 +1585,7 @@
           const netYr1 = grossYr1 - o.special - o.bonus - carryLoss;
           return { ...o, vacantDays, grossYr1, carryLoss, netYr1 };
         });
-        const maxNet = Math.max(...results.map(x => x.netYr1));
-        return { results, maxNet };
+        return { results, maxNet: Math.max(...results.map(x => x.netYr1)) };
       }
 
       function renderCalc() {
@@ -981,10 +1611,7 @@
         results.forEach((o, i) => {
           const card = document.querySelector(`[data-offer-card="${i}"]`);
           if (card) card.classList.toggle("winner", o.netYr1 === maxNet);
-          const setM = (k, txt) => {
-            const el = document.querySelector(`[data-metric="${k}-${i}"]`);
-            if (el) el.textContent = txt;
-          };
+          const setM = (k, txt) => { const el = document.querySelector(`[data-metric="${k}-${i}"]`); if (el) el.textContent = txt; };
           setM("vacant", `${o.vacantDays} days`);
           setM("gross", `$${o.grossYr1.toLocaleString("en-US")}`);
           setM("carry", `-$${o.carryLoss.toLocaleString("en-US")}`);
@@ -998,7 +1625,7 @@
           let done = 0;
           document.getElementById(targetId).innerHTML = items.map((txt, idx) => {
             const k = prefix + idx;
-            const ck = !!checksMap[k];
+            const ck = !!liveState.checks[k];
             if (ck) done++;
             return `<label class="check-item ${ck ? "done" : ""}"><input type="checkbox" ${ck ? "checked" : ""} data-check-key="${k}"><span>${escapeHtml(txt)}</span></label>`;
           }).join("");
@@ -1008,7 +1635,24 @@
         renderList(clItems, "cl-", "cl-list", "cl-prog");
       }
 
-      // Event Delegation: all clicks
+      function switchTab(tabName) {
+        document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+        document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabName));
+      }
+
+      function renderAll() {
+        renderAgents();
+        renderActivityTab();
+        renderChecks();
+      }
+
+      function setupPolling() {
+        clearInterval(pollTimer);
+        const ms = Number(document.getElementById("auto-poll-select").value || 0);
+        if (ms > 0) pollTimer = setInterval(() => fetchRemoteState(true), ms);
+      }
+
+      // Click Delegation
       document.addEventListener("click", (event) => {
         const tierBtn = event.target.closest("[data-tier]");
         if (tierBtn) {
@@ -1016,16 +1660,12 @@
           document.querySelectorAll("[data-tier]").forEach(b => b.classList.toggle("active", b === tierBtn));
           renderAgents();
           renderAds();
-          showToast("All pitches & ads switched to $" + activeRent.toLocaleString("en-US") + "/mo");
+          showToast("Switched pitches & ads to $" + activeRent.toLocaleString("en-US") + "/mo");
           return;
         }
 
         const tabBtn = event.target.closest("[data-tab]");
-        if (tabBtn) {
-          document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === tabBtn));
-          document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabBtn.dataset.tab));
-          return;
-        }
+        if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
 
         const waveBtn = event.target.closest("[data-wave]");
         if (waveBtn) {
@@ -1035,9 +1675,23 @@
           return;
         }
 
+        const closeBtn = event.target.closest("[data-close-modal]");
+        if (closeBtn) { closeModal(closeBtn.dataset.closeModal); return; }
+
+        if (event.target.classList.contains("modal-backdrop")) {
+          closeModal(event.target.id);
+          return;
+        }
+
         const markLink = event.target.closest("[data-mark-status]");
         if (markLink) {
-          setStatus(markLink.dataset.agentId, markLink.dataset.markStatus);
+          recordActivity({
+            agentId: markLink.dataset.agentId,
+            channel: markLink.dataset.markChannel || "Email",
+            status: markLink.dataset.markStatus,
+            actor: "Owner / Team",
+            summary: `Launched ${markLink.dataset.markChannel || "outreach"} from Command Center`
+          });
           return;
         }
 
@@ -1048,6 +1702,10 @@
           const agent = id ? agents.find(x => x.id === id) : null;
           if (action === "open-modal" && id) {
             openPitchModal(id);
+          } else if (action === "quick-log" && id) {
+            switchTab("activity");
+            document.getElementById("act-agent").value = id;
+            document.getElementById("act-summary").focus();
           } else if (action === "copy-pitch" && agent) {
             copyText(buildPitch(agent), `Copied pitch for ${agent.name}!`);
           } else if (action === "copy-phone" && agent) {
@@ -1055,40 +1713,50 @@
           } else if (action === "copy-email" && agent) {
             copyText(agent.email, `Copied email: ${agent.email}`);
           } else if (action === "modal-copy-pitch") {
-            const box = document.getElementById("modal-pitch");
-            copyText(box.value, "Copied pitch text to clipboard!");
+            copyText(document.getElementById("modal-pitch").value, "Copied pitch text!");
           } else if (action === "modal-status" && id) {
-            setStatus(id, actionEl.dataset.status);
+            recordActivity({
+              agentId: id,
+              channel: "Internal",
+              status: actionEl.dataset.status,
+              actor: "Owner / Team",
+              summary: `Status updated to ${actionEl.dataset.status}`
+            });
+            renderModalStatusButtons(id);
             showToast(`Status set to ${actionEl.dataset.status}`);
           } else if (action === "copy-ad") {
             const ta = document.getElementById("ad-" + actionEl.dataset.adIdx);
             if (ta) copyText(ta.value, `Copied ${actionEl.dataset.adTitle}!`);
           } else if (action === "select-ad") {
             const ta = document.getElementById("ad-" + actionEl.dataset.adIdx);
-            if (ta) { ta.focus(); ta.select(); showToast("Selected! Press Ctrl+C to copy"); }
+            if (ta) { ta.focus(); ta.select(); showToast("Selected! Press Ctrl+C"); }
           }
-          return;
-        }
-
-        if (event.target.id === "modal-close" || event.target.id === "pitch-modal") {
-          closePitchModal();
         }
       });
 
-      // Event Delegation: selects, checkboxes, calculator inputs
+      // Change & Input Delegation
       document.addEventListener("change", (event) => {
         const statusSel = event.target.closest("[data-status-id]");
         if (statusSel) {
-          setStatus(statusSel.dataset.statusId, statusSel.value);
+          recordActivity({
+            agentId: statusSel.dataset.statusId,
+            channel: "Internal",
+            status: statusSel.value,
+            actor: "Owner / Team",
+            summary: `Status changed to ${statusSel.value}`
+          });
+          showToast(`Updated to ${statusSel.value}`);
           return;
         }
         const checkEl = event.target.closest("[data-check-key]");
         if (checkEl) {
-          checksMap[checkEl.dataset.checkKey] = checkEl.checked;
-          safeWriteJson(STORAGE_CHECKS, checksMap);
+          liveState.checks[checkEl.dataset.checkKey] = checkEl.checked;
+          saveLocalState(true);
           renderChecks();
           return;
         }
+        if (event.target.id === "timeline-filter") { renderActivityTab(); return; }
+        if (event.target.id === "auto-poll-select") { setupPolling(); return; }
         const calcInput = event.target.closest("[data-offer-idx]");
         if (calcInput) {
           const idx = Number(calcInput.dataset.offerIdx);
@@ -1099,12 +1767,20 @@
       });
 
       document.addEventListener("input", (event) => {
-        if (event.target.id === "agent-search") {
-          renderAgents();
-          return;
-        }
-        if (event.target.id === "modal-pitch") {
-          syncModalLinksFromTextarea();
+        if (event.target.id === "agent-search") { renderAgents(); return; }
+        if (event.target.id === "modal-pitch" && modalAgentId) {
+          const a = agents.find(x => x.id === modalAgentId);
+          if (a) {
+            const txt = event.target.value;
+            const dig = digitsOnly(a.phone);
+            const subj = buildSubject();
+            const wa = document.getElementById("modal-wa");
+            if (wa && dig) wa.href = `https://wa.me/1${dig}?text=${encodeURIComponent(txt)}`;
+            const gmail = document.getElementById("modal-gmail");
+            if (gmail) gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(a.email || "")}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`;
+            const sms = document.getElementById("modal-sms");
+            if (sms && dig) sms.href = `sms:+1${dig}?&body=${encodeURIComponent(txt)}`;
+          }
           return;
         }
         const calcInput = event.target.closest("[data-offer-idx]");
@@ -1117,31 +1793,116 @@
       });
 
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && modalAgentId) closePitchModal();
+        if (event.key === "Escape") {
+          ["pitch-modal", "import-modal", "sync-modal"].forEach(closeModal);
+        }
+      });
+
+      // Activity Log Form Submit
+      document.getElementById("activity-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const agentId = document.getElementById("act-agent").value;
+        const channel = document.getElementById("act-channel").value;
+        const status = document.getElementById("act-status").value;
+        const actor = document.getElementById("act-actor").value.trim() || "Owner / Team";
+        const nextFollowup = document.getElementById("act-followup").value;
+        const errorDetail = document.getElementById("act-error").value.trim();
+        const summary = document.getElementById("act-summary").value.trim();
+        recordActivity({ agentId, channel, status, actor, summary, errorDetail, nextFollowup });
+        document.getElementById("act-summary").value = "";
+        document.getElementById("act-error").value = "";
+        document.getElementById("act-followup").value = "";
+        showToast("Activity logged & agent status updated!");
+      });
+
+      document.getElementById("btn-clear-form").addEventListener("click", () => {
+        document.getElementById("activity-form").reset();
+      });
+
+      // Sync Bar & Modals
+      document.getElementById("btn-refresh-live").addEventListener("click", () => fetchRemoteState(false));
+      document.getElementById("btn-push-live").addEventListener("click", () => pushRemoteState());
+      document.getElementById("btn-import-ai").addEventListener("click", () => openModal("import-modal"));
+      document.getElementById("btn-sync-settings").addEventListener("click", () => {
+        document.getElementById("cfg-repo").value = syncConfig.repo;
+        document.getElementById("cfg-branch").value = syncConfig.branch;
+        document.getElementById("cfg-path").value = syncConfig.filePath;
+        document.getElementById("cfg-token").value = syncConfig.token;
+        document.getElementById("cfg-webhook").value = syncConfig.webhookUrl;
+        openModal("sync-modal");
+      });
+
+      function applyImportJson(andPush) {
+        try {
+          const raw = document.getElementById("import-json-box").value.trim();
+          const parsed = JSON.parse(raw);
+          const count = mergeState(parsed, null);
+          saveLocalState(true);
+          renderAll();
+          closeModal("import-modal");
+          document.getElementById("import-json-box").value = "";
+          showToast(`Merged ${count} AI updates into Command Center!`);
+          if (andPush) pushRemoteState();
+        } catch (err) {
+          showToast("Invalid JSON: " + err.message);
+        }
+      }
+
+      document.getElementById("btn-apply-import").addEventListener("click", () => applyImportJson(false));
+      document.getElementById("btn-apply-import-push").addEventListener("click", () => applyImportJson(true));
+
+      document.getElementById("btn-save-sync").addEventListener("click", () => {
+        syncConfig.repo = document.getElementById("cfg-repo").value.trim() || defaultSyncConfig.repo;
+        syncConfig.branch = document.getElementById("cfg-branch").value.trim() || "main";
+        syncConfig.filePath = document.getElementById("cfg-path").value.trim() || defaultSyncConfig.filePath;
+        syncConfig.token = document.getElementById("cfg-token").value.trim();
+        syncConfig.webhookUrl = document.getElementById("cfg-webhook").value.trim();
+        safeWriteJson(STORAGE_SYNC, syncConfig);
+        closeModal("sync-modal");
+        fetchRemoteState(false);
+      });
+
+      document.getElementById("btn-clear-token").addEventListener("click", () => {
+        syncConfig.token = "";
+        syncConfig.webhookUrl = "";
+        safeWriteJson(STORAGE_SYNC, syncConfig);
+        document.getElementById("cfg-token").value = "";
+        document.getElementById("cfg-webhook").value = "";
+        showToast("Cleared saved token from browser.");
       });
 
       document.getElementById("copy-emails").addEventListener("click", () => {
-        const emails = getFilteredAgents().map(a => a.email).filter(Boolean);
-        if (!emails.length) {
-          showToast("No verified emails in current filter.");
-          return;
-        }
+        const emails = getFilteredAgents().filter(a => a.id !== "w0-3").map(a => a.email).filter(Boolean);
+        if (!emails.length) { showToast("No verified emails in current filter."); return; }
         copyText(emails.join(", "), `Copied ${emails.length} verified emails!`);
       });
 
-      document.getElementById("export-csv").addEventListener("click", () => {
-        const header = "wave,agent_name,brokerage,phone,email,har_url,status\n";
-        const rows = agents.map(a => [a.wave, a.name, a.brokerage, a.phone, a.email, a.har, statusMap[a.id] || "Pending"].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
-        const blob = new Blob([header + rows], { type: "text/csv" });
+      function downloadFile(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = "7101-wendemere-agent-outreach-progress.csv";
+        link.download = filename;
         document.body.appendChild(link);
         link.click();
         link.remove();
         URL.revokeObjectURL(url);
-        showToast("Exported progress CSV!");
+      }
+
+      document.getElementById("export-csv").addEventListener("click", () => {
+        const header = "wave,agent_name,brokerage,phone,email,har_url,status,last_contact_at,next_followup_at,error_detail,note\n";
+        const rows = agents.map(a => {
+          const rec = getAgentRecord(a.id);
+          return [a.wave, a.name, a.brokerage, a.phone, a.email, a.har, rec.status, rec.last_contact_at, rec.next_followup_at, rec.error_detail, rec.note]
+            .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",");
+        }).join("\n");
+        downloadFile(header + rows, "7101-wendemere-live-activity-progress.csv", "text/csv");
+        showToast("Exported live progress CSV!");
+      });
+
+      document.getElementById("export-state-json").addEventListener("click", () => {
+        downloadFile(JSON.stringify(liveState, null, 2) + "\n", "activity-state.json", "application/json");
+        showToast("Exported activity-state.json!");
       });
 
       function updateCountdown() {
@@ -1152,12 +1913,13 @@
         document.getElementById("countdown").textContent = diff > 0 ? `Jan 8 Deadline: ${days}d ${hrs}h left` : "Deadline Reached (Jan 8, 2027)";
       }
 
-      renderAgents();
+      renderAll();
       renderAds();
       renderCalc();
-      renderChecks();
       updateCountdown();
       setInterval(updateCountdown, 60000);
+      fetchRemoteState(true);
+      setupPolling();
     })();
   </script>
 </body>

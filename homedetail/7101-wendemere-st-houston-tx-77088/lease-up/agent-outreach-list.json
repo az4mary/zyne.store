@@ -25,6 +25,30 @@
       "Sun Jan 3, 2027 11:00 AM - 2:00 PM CT"
     ]
   },
+  "live_activity_tracker": {
+    "single_source_of_truth_file": "homedetail/7101-wendemere-st-houston-tx-77088/lease-up/activity-state.json",
+    "public_snapshot_url": "https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/lease-up/activity-state.json",
+    "github_api_contents_url": "https://api.github.com/repos/az4mary/zyne.store/contents/homedetail/7101-wendemere-st-houston-tx-77088/lease-up/activity-state.json",
+    "branch": "main",
+    "allowed_statuses": [
+      "Pending",
+      "Queued",
+      "Email Sent",
+      "Email Failed / Bounced",
+      "SMS Sent",
+      "Called",
+      "Replied",
+      "Follow-Up Needed",
+      "Tour Booked",
+      "Application Received",
+      "Handed Over / Skip"
+    ],
+    "realtime_update_protocol": [
+      "Preferred (Real-Time Auto-Sync): GET current activity-state.json + sha from github_api_contents_url, merge updated agent statuses into `agents[id]` and prepend new event objects into `activities[]`, then PUT base64 JSON back with commit message ending in `[skip ci]` so the live Command Center reflects changes within seconds without triggering full site rebuilds.",
+      "Fallback (Zero-Token Mode): If you do not have a GitHub write token, output a single valid JSON block with keys `agents` and `activities` matching activity-state.json so the owner can paste it into the Command Center's 'Import AI Update JSON' modal in one click.",
+      "NEVER write private tenant applicant PII (SSN, DOB, bank info, private personal phone/email) or any API token into activity-state.json."
+    ]
+  },
   "ai_agent_instructions": [
     "PRE-SEND GATE: Before sending the $1,295/mo + $500 bonus blast to Waves 1-3, confirm with the user that the owner approved the price cut and Shantel Landry updated HAR MLS #13949166 from $1,495/mo to $1,295/mo.",
     "ONLY email contacts where email_ready === true and do_not_email === false (26 verified direct public emails).",

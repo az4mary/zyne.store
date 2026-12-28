@@ -269,7 +269,10 @@ try {
     'content="noindex, nofollow"',
     "Shantel Landry",
     "agent-outreach-list.json",
-    "Copy Filtered Emails"
+    "Copy Filtered Emails",
+    "Live Activity &amp; Follow-Ups",
+    "Import AI Update JSON",
+    "Email Failed / Bounced"
   ]);
   const agentJsonRaw = await readFile(join(leaseUpDir, "agent-outreach-list.json"), "utf8");
   const agentJson = JSON.parse(agentJsonRaw);
@@ -282,6 +285,11 @@ try {
   }
   if (agentJsonRaw.includes("$1,195") || agentJsonRaw.includes("$1,150")) {
     errors.push(`/${propertyRoute}/lease-up/agent-outreach-list.json must not expose future step-down rent tiers`);
+  }
+  const activityStateRaw = await readFile(join(leaseUpDir, "activity-state.json"), "utf8");
+  const activityState = JSON.parse(activityStateRaw);
+  if (activityState.schema_version !== 1 || !activityState.agents || !Array.isArray(activityState.activities)) {
+    errors.push(`/${propertyRoute}/lease-up/activity-state.json has invalid schema`);
   }
   await access(join(leaseUpDir, "agent-outreach-list.csv"));
   await access(join(leaseUpDir, "flyer-printable.html"));
