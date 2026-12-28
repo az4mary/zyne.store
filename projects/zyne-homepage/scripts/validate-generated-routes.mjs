@@ -6,6 +6,7 @@ import {
   deliveryFamilies,
   intelligenceProductIds
 } from "../src/data/products.js";
+import { properties } from "../src/data/properties.mjs";
 
 const errors = [];
 const forbiddenPhrases = [
@@ -173,10 +174,42 @@ allRouteHtml.push([propertyRoute, propertyDetail]);
 assertOneH1(propertyDetail, propertyRoute);
 assertSchema(propertyDetail, propertyRoute, ["SingleFamilyResidence", "Offer"]);
 
+const rentalProperty = properties.find((prop) => prop.id === "7101-wendemere-st-houston-tx-77088");
+const rentalPriceAmount = Number(rentalProperty?.details?.priceAmount);
+if (!Number.isFinite(rentalPriceAmount) || rentalPriceAmount <= 0) {
+  errors.push(`/${propertyRoute}/ has no valid details.priceAmount in properties.mjs`);
+}
+const rentalPriceLabel = `$${rentalPriceAmount.toLocaleString("en-US")}/month`;
+
+const propertyMain = propertyDetail.match(/<main[\s\S]*?<\/main>/i)?.[0] || "";
+if (!propertyMain) {
+  errors.push(`/${propertyRoute}/ is missing a <main> container`);
+}
+if (propertyMain.includes("/services/executive-briefing/")) {
+  errors.push(`/${propertyRoute}/ leasing CTAs must not point to /services/executive-briefing/`);
+}
+if (propertyDetail.includes("front-yard-mailbox-carport.png")) {
+  errors.push(`/${propertyRoute}/ must not show the maintenance-only mailbox crop in the rental gallery`);
+}
+if (propertyDetail.includes("Electric ceiling fan")) {
+  errors.push(`/${propertyRoute}/ must show Central A/C instead of Electric ceiling fan`);
+}
+if (!propertyDetail.includes(`"price":${rentalPriceAmount}`)) {
+  errors.push(`/${propertyRoute}/ JSON-LD Offer price does not match priceAmount ${rentalPriceAmount}`);
+}
+if (!propertyDetail.includes('property="og:image" content="https://zyne.store/assets/catalog/properties/7101-wendemere-st/gallery/front.webp"')) {
+  errors.push(`/${propertyRoute}/ og:image must use front.webp as the hero exterior photo`);
+}
+if (rentalProperty?.details?.promo && !propertyDetail.includes(rentalProperty.details.promo)) {
+  errors.push(`/${propertyRoute}/ is missing the configured promo banner`);
+}
+
 assertIncludes(propertyDetail, propertyRoute, [
   "7101 Wendemere St",
   "Houston, TX 77088",
-  "$1,495/month",
+  rentalPriceLabel,
+  rentalProperty?.listingUrl || "https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299",
+  "View full listing on HAR",
   "For Rent · Active",
   "Schedule a Viewing",
   "Request to Apply",
@@ -188,7 +221,10 @@ assertIncludes(propertyDetail, propertyRoute, [
   "https://www.har.com/carissa-weber/agent_WEBERC",
   "/assets/catalog/agents/carissa-weber.webp",
   "/assets/brand/zyne-gold-pillars.png",
-  "See all 10 photos",
+  "See all 9 photos",
+  "Central A/C",
+  "virtually staged",
+  "13949166",
   "max-width: 1440px",
   "grid-template-columns: minmax(0, 1.48fr) minmax(460px, .98fr)",
   "width: 88px",

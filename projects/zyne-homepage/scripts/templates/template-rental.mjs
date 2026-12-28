@@ -137,6 +137,10 @@ export function buildRentalPage(prop, photos, visible, primaryImage, navItems) {
   const property = prop.details;
   const agent = prop.agent;
   const canonical = prop.canonical;
+  const listingUrl = prop.listingUrl || agent.profileUrl;
+  const priceAmount = Number(property.priceAmount);
+  const priceLabel = `$${priceAmount.toLocaleString("en-US")}/month`;
+  const promo = property.promo || "";
 
 const nav = navItems.map(([label, href]) => `<a href="${href}">${label}</a>`).join("");
 
@@ -236,7 +240,7 @@ const schema = {
       },
       offers: {
         "@type": "Offer",
-        price: 1495,
+        price: priceAmount,
         priceCurrency: "USD",
         url: canonical
       }
@@ -569,6 +573,30 @@ h1 {
   font-size: clamp(2.35rem, 3.55vw, 3.25rem);
   font-weight: 850;
   margin: 0 0 1rem;
+}
+
+.promo {
+  margin: -.35rem 0 1rem;
+  padding: .6rem .8rem;
+  border: 1px solid var(--gold);
+  background: rgba(201,154,46,.09);
+  color: var(--gold2);
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.listing-link {
+  display: block;
+  margin-top: .75rem;
+  text-align: center;
+  color: var(--gold2);
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .metrics {
@@ -1082,8 +1110,10 @@ h1 {
   background: rgba(0,0,0,.92);
   z-index: 50;
   display: none;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: .85rem;
   padding: 2rem;
 }
 
@@ -1093,9 +1123,51 @@ h1 {
 
 .lightbox img {
   max-width: min(96vw, 1300px);
-  max-height: 86vh;
+  max-height: 80vh;
   object-fit: contain;
   border: 1px solid var(--line);
+}
+
+.lightbox-caption {
+  margin: 0;
+  color: var(--gold2);
+  font-size: .85rem;
+  letter-spacing: .04em;
+  text-align: center;
+}
+
+.overview-note {
+  margin-top: 1.1rem;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted-dark);
+}
+
+.actions button.is-saved {
+  color: var(--gold2);
+  border-color: var(--gold);
+}
+
+@media print {
+  .site-header, .site-footer, .topbar .actions, .lightbox, .cta .button, .agent-actions {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  p, span, small, b, h1, h2, h3 {
+    color: #111 !important;
+  }
+  .page {
+    width: 100%;
+    max-width: none;
+  }
+  .section, .summary, .stats {
+    border-color: #ccc !important;
+    background: #fff !important;
+    break-inside: avoid;
+  }
 }
 
 .lightbox button {
@@ -1282,9 +1354,9 @@ const topbar = `
     </div>
 
     <div class="actions">
-      <button type="button">${Icons.heart} Save</button>
-      <button type="button">${Icons.share} Share</button>
-      <button type="button">${Icons.printer} Print</button>
+      <button type="button" id="action-save" aria-pressed="false">${Icons.heart} <span>Save</span></button>
+      <button type="button" id="action-share">${Icons.share} <span>Share</span></button>
+      <button type="button" id="action-print">${Icons.printer} <span>Print</span></button>
     </div>
   </div>
 `;
@@ -1319,7 +1391,8 @@ const summary = `
 
     <p class="location">${property.city}, ${property.state} ${property.zip}</p>
 
-    <b class="price">${property.price}</b>
+    <b class="price">${priceLabel}</b>
+    ${promo ? `<p class="promo">${promo}</p>` : ""}
 
     <p>${property.description}</p>
 
@@ -1330,12 +1403,16 @@ const summary = `
       ${metric(lotIcon, "Lot size", property.lot)}
     </div>
 
-    <a class="button primary" href="#schedule">
+    <a class="button primary" href="${listingUrl}" target="_blank" rel="noopener noreferrer">
       Schedule a Viewing ${doubleChevronIcon}
     </a>
 
-    <a class="button secondary" href="#apply">
+    <a class="button secondary" href="${listingUrl}" target="_blank" rel="noopener noreferrer">
       Request to Apply
+    </a>
+
+    <a class="listing-link" href="${listingUrl}" target="_blank" rel="noopener noreferrer">
+      View full listing on HAR
     </a>
 
     <div class="tags">
@@ -1377,10 +1454,10 @@ const summary = `
 
 const stats = `
   <section class="stats">
-    ${stat(Icons.home, "Singlefamily", "Property Type")}
+    ${stat(Icons.home, "Single-Family", "Property Type")}
     ${stat(yardSignIcon, "Available now", "Availability")}
-    ${stat(Icons.fan, "Electric ceiling fan", "Cooling")}
-    ${stat(Icons.flame, "Natural gas", "Heating")}
+    ${stat(Icons.fan, property.cooling || "Central A/C & fans", "Cooling")}
+    ${stat(Icons.flame, property.heating || "Central natural gas", "Heating")}
   </section>
 `;
 
@@ -1410,13 +1487,24 @@ const overview = `
     </div>
 
     <div class="overview">
-      <p>${property.description}</p>
+      <div>
+        <p>${property.description}</p>
+        <p class="overview-note">
+          Disclosure: Select interior photos are virtually staged to show furniture layout; the home leases unfurnished. Tours, applications, and current lease terms are handled through the listing agent on HAR (MLS #${property.mlsNumber || "13949166"}).
+        </p>
+      </div>
 
       <div class="overview-table">
         ${row("Address", `${property.address}, ${property.city}, ${property.state} ${property.zip}`)}
-        ${row("Property type", "Singlefamily Home")}
+        ${row("MLS #", property.mlsNumber || "13949166")}
+        ${row("Property type", "Single-Family Home")}
+        ${row("Year built", property.yearBuilt || "1947")}
         ${row("Status", "Available Now")}
-        ${row("Monthly rent", property.price)}
+        ${row("Monthly rent", priceLabel)}
+        ${row("Lease term", property.leaseTerm || "12–18 months")}
+        ${row("Application fee", property.applicationFee || "$50 per adult (18+)")}
+        ${row("Pets", property.pets || "Case by case")}
+        ${row("Parking", property.parking || "Off-street driveway")}
         ${row("Beds", property.beds)}
         ${row("Baths", property.baths)}
         ${row("Interior", property.interior)}
@@ -1434,12 +1522,12 @@ const homeFeatures = `
     </div>
 
     <div class="highlight-grid">
-      ${cleanItem(Icons.fan, "Electric ceiling fan", "Comfortable airflow in living spaces")}
-      ${cleanItem(Icons.flame, "Natural gas", "Efficient and reliable heating")}
-      ${cleanItem(flooringIcon, "Hardwood & carpet", "Durable flooring with soft-touch comfort")}
-      ${cleanItem(fridgeIcon, "Open kitchen", "Functional layout with ample cabinet space")}
-      ${cleanItem(doubleDoorsIcon, "Walk-in closets", "Spacious storage in bedrooms")}
-      ${cleanItem(Icons.washingMachine, "Washer / dryer hookups", "Convenient in-home laundry connections")}
+      ${cleanItem(Icons.fan, "Central A/C & ceiling fans", "Central electric air conditioning (>13 SEER) with programmable thermostat and ceiling fans")}
+      ${cleanItem(Icons.flame, "Central natural gas heat", "Reliable central gas heating for winter comfort")}
+      ${cleanItem(flooringIcon, "Hardwood, vinyl & carpet", "Mixed flooring across living room, kitchen, and bedrooms")}
+      ${cleanItem(fridgeIcon, "Open kitchen & dining", "Functional open layout with cabinet storage")}
+      ${cleanItem(doubleDoorsIcon, "Walk-in closets", "Spacious closet storage in bedrooms")}
+      ${cleanItem(Icons.washingMachine, "Washer / dryer hookups", "Dedicated in-home utility room with laundry connections")}
     </div>
   </section>
 `;
@@ -1465,16 +1553,16 @@ const cta = `
       <h2>Ready to call this home?</h2>
       <p>
         Schedule a private viewing or request to apply today.
-        Our team will assist you every step of the way.
+        Tours and applications are handled by the listing agent on HAR.
       </p>
     </div>
 
     <div>
-      <a id="schedule" class="button primary" href="/services/executive-briefing/">
+      <a id="schedule" class="button primary" href="${listingUrl}" target="_blank" rel="noopener noreferrer">
         Schedule a Viewing ${Icons.arrowRight}
       </a>
 
-      <a id="apply" class="button secondary" href="/services/executive-briefing/">
+      <a id="apply" class="button secondary" href="${listingUrl}" target="_blank" rel="noopener noreferrer">
         Request to Apply
       </a>
     </div>
@@ -1486,6 +1574,7 @@ const lightbox = `
     <button class="lightbox-close" type="button">Close</button>
     <button class="lightbox-prev" type="button">Prev</button>
     <img src="" alt="">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
     <button class="lightbox-next" type="button">Next</button>
   </div>
 `;
@@ -1495,9 +1584,58 @@ const clientScript = `
   const photos = ${JSON.stringify(photos)};
   const lightbox = document.getElementById("lightbox");
   const lightboxImage = lightbox?.querySelector("img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
   const closeButton = lightbox?.querySelector(".lightbox-close");
   const prevButton = lightbox?.querySelector(".lightbox-prev");
   const nextButton = lightbox?.querySelector(".lightbox-next");
+  const saveButton = document.getElementById("action-save");
+  const shareButton = document.getElementById("action-share");
+  const printButton = document.getElementById("action-print");
+
+  const saveKey = "zyne:saved:${prop.id}";
+  const updateSaveUI = (saved) => {
+    if (!saveButton) return;
+    saveButton.classList.toggle("is-saved", saved);
+    saveButton.setAttribute("aria-pressed", String(saved));
+    const label = saveButton.querySelector("span");
+    if (label) label.textContent = saved ? "Saved" : "Save";
+  };
+
+  try {
+    updateSaveUI(window.localStorage.getItem(saveKey) === "1");
+  } catch {}
+
+  saveButton?.addEventListener("click", () => {
+    const next = saveButton.getAttribute("aria-pressed") !== "true";
+    try {
+      window.localStorage.setItem(saveKey, next ? "1" : "0");
+    } catch {}
+    updateSaveUI(next);
+  });
+
+  shareButton?.addEventListener("click", async () => {
+    const label = shareButton.querySelector("span");
+    const shareData = {
+      title: "${property.address}, ${property.city}, ${property.state} ${property.zip}",
+      text: "3-bed house for rent at ${property.address} (${priceLabel})",
+      url: window.location.href
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(window.location.href);
+        if (label) {
+          label.textContent = "Copied!";
+          setTimeout(() => { label.textContent = "Share"; }, 2000);
+        }
+      }
+    } catch {}
+  });
+
+  printButton?.addEventListener("click", () => window.print());
 
   let currentPhoto = 0;
 
@@ -1507,9 +1645,13 @@ const clientScript = `
     currentPhoto = Number(index) || 0;
 
     const photo = photos.find((item) => item.index === currentPhoto) || photos[0];
+    const pos = photos.findIndex((item) => item.index === photo.index);
 
     lightboxImage.src = photo.src;
     lightboxImage.alt = photo.label + " at ${property.address}";
+    if (lightboxCaption) {
+      lightboxCaption.textContent = (pos + 1) + " / " + photos.length + " · " + photo.label;
+    }
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
   }
@@ -1561,14 +1703,14 @@ return `<!doctype html>
   <meta name="theme-color" content="#050505">
 
   <title>7101 Wendemere St Houston TX 77088 Rental | ZYNE Property Detail</title>
-  <meta name="description" content="Three-bedroom Houston rental with covered porch, large lot, open layout, and clear property details.">
+  <meta name="description" content="3-bedroom, 1-bath Houston rental bungalow on a 7,250 sqft lot with no HOA, central A/C, gas heat, covered porch, and washer/dryer hookups.">
   <meta name="robots" content="index,follow,max-image-preview:large">
 
   <link rel="canonical" href="${canonical}">
   ${renderGlobalFavicons()}
 
   <meta property="og:title" content="7101 Wendemere St Houston TX 77088 Rental | ZYNE Property Detail">
-  <meta property="og:description" content="Three-bedroom Houston rental with covered porch, large lot, open layout, and clear property details.">
+  <meta property="og:description" content="3-bedroom, 1-bath Houston rental bungalow on a 7,250 sqft lot with no HOA, central A/C, gas heat, covered porch, and washer/dryer hookups.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${canonical}">
   <meta property="og:site_name" content="ZYNE">

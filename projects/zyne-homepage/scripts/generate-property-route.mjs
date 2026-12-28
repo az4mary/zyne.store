@@ -4,13 +4,47 @@ import { properties, navItems } from "../src/data/properties.mjs";
 import { buildRentalPage } from "./templates/template-rental.mjs";
 import { buildInvestmentPage } from "./templates/template-investment.mjs";
 
-const labels = [
-  "Bathroom", "Bedroom", "Living room", "Dining area", "Front exterior",
-  "Kitchen", "Living room", "Kitchen", "Bedroom", "Laundry", "Exterior",
-  "Bedroom", "Bathroom", "Kitchen", "Closet", "Yard", "Entry", "Detail"
+const excludedGalleryFiles = new Set([
+  // Cropped maintenance reference image used only on /repair-schedule/
+  "front-yard-mailbox-carport.png"
+]);
+
+const photoLabelsByFile = {
+  "front.webp": "Front exterior with covered porch",
+  "living-room.webp": "Living room (virtually staged)",
+  "kitchen.webp": "Kitchen (AI-staged concept — see HAR for actual cabinetry)",
+  "bedroom-3.webp": "Bedroom 3 / flex room (virtually staged)",
+  "back-yard.webp": "Backyard on 7,250 sqft lot",
+  "front-yard.webp": "Front exterior and wide lot",
+  "bedroom-2.webp": "Bedroom 2 (virtually staged)",
+  "bedroom-1.webp": "Bedroom 1 (virtually staged)",
+  "bathroom.webp": "Full bathroom"
+};
+
+const preferredGalleryOrder = [
+  "front.webp",
+  "living-room.webp",
+  "kitchen.webp",
+  "bedroom-3.webp",
+  "back-yard.webp",
+  "front-yard.webp",
+  "bedroom-2.webp",
+  "bedroom-1.webp",
+  "bathroom.webp"
 ];
 
 const sorter = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+
+const sortGalleryFiles = (files) => {
+  const rank = (name) => {
+    const idx = preferredGalleryOrder.indexOf(name.toLowerCase());
+    return idx === -1 ? Number.MAX_SAFE_INTEGER : idx;
+  };
+  return [...files].sort((a, b) => {
+    const diff = rank(a) - rank(b);
+    return diff !== 0 ? diff : sorter.compare(a, b);
+  });
+};
 
 for (const prop of properties) {
   const route = `homedetail/${prop.id}`;
@@ -22,28 +56,25 @@ for (const prop of properties) {
 
   let imageFiles = [];
   try {
-    imageFiles = (await readdir(sourceImageDir, { withFileTypes: true }))
+    const rawFiles = (await readdir(sourceImageDir, { withFileTypes: true }))
       .filter((entry) => entry.isFile() && /\.(?:jpe?g|png|webp|avif)$/i.test(entry.name))
       .map((entry) => entry.name)
-      .sort(sorter.compare);
-
+      .filter((name) => !excludedGalleryFiles.has(name.toLowerCase()));
+    imageFiles = sortGalleryFiles(rawFiles);
   } catch (error) {
     console.warn(`Images not loaded for ${prop.id}: ${error.message}`);
   }
 
   const photos = imageFiles.map((file, index) => ({
     index,
-    label: labels[index] || `Photo ${index + 1}`,
+    file,
+    label: photoLabelsByFile[file.toLowerCase()] || `Photo ${index + 1}`,
     src: `${imageBase}/${encodeURIComponent(file)}`,
     thumbnailSrc: `${thumbnailBase}/${encodeURIComponent(file)}`,
     mobileThumbnailSrc: `${mobileThumbnailBase}/${encodeURIComponent(file)}`
   }));
 
-  const order = [4, 2, 3, 5, 1, 6, 0, 7, 8].filter((index) => photos[index]);
-  const visible = [
-    ...order.map((index) => photos[index]),
-    ...photos.filter((photo) => !order.includes(photo.index))
-  ].slice(0, 6);
+  const visible = photos.slice(0, 6);
 
   const primaryImage = visible[0]
     ? `https://zyne.store${visible[0].src}`

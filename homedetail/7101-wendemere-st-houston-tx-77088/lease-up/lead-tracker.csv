@@ -1,0 +1,2 @@
+date,source,name,phone,email,adults_18_plus,target_move_in,tour_datetime,tour_status,application_status,decision,decision_date,offered_rent,notes
+2026-12-28,EXAMPLE-DELETE-ME,Jane Example,000-000-0000,jane@example.invalid,2,2027-01-15,2027-01-02 11:30,completed,submitted,approved,2027-01-03,1395,example row only
