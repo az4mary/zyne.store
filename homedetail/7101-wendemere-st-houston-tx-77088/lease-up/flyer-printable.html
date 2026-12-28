@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>7101 Wendemere St — Bilingual Open House & Rental Flyer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #eceae4;
+      color: #111827;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .toolbar {
+      max-width: 8.5in;
+      margin: 0 auto 12px;
+      padding: 10px 14px;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .toolbar button {
+      background: #d97706;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toolbar button.step {
+      background: #374151;
+    }
+    .toolbar button.step.active {
+      background: #059669;
+    }
+    .sheet {
+      width: 8.5in;
+      min-height: 10.6in;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 0.42in 0.48in;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .banner {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 16px 20px;
+      border-bottom: 5px solid #d97706;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin: 0 0 4px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 27px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .subaddr {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .price-box {
+      text-align: right;
+      background: #d97706;
+      color: #111827;
+      padding: 10px 16px;
+      border-radius: 6px;
+      min-width: 195px;
+    }
+    .price-main {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .price-sub {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .promo-strip {
+      background: #fef3c7;
+      border: 2px solid #d97706;
+      color: #78350f;
+      padding: 9px 14px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .hero-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+      align-items: stretch;
+    }
+    .hero-img {
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .spec {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      padding: 9px 10px;
+      border-radius: 4px;
+    }
+    .spec b {
+      display: block;
+      font-size: 17px;
+      color: #0f172a;
+    }
+    .spec small {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #475569;
+      font-weight: 700;
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .panel {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0f172a;
+      border-bottom: 2px solid #d97706;
+      padding-bottom: 4px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    li { margin-bottom: 3px; }
+    .terms-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+    }
+    .terms-bar b {
+      display: block;
+      color: #0f172a;
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+    .footer-card {
+      margin-top: 12px;
+      border: 2px solid #0f172a;
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1fr 122px;
+      gap: 14px;
+      align-items: center;
+    }
+    .open-house {
+      background: #0f172a;
+      color: #fbbf24;
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .agent-info {
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .agent-info strong { font-size: 14px; color: #0f172a; }
+    .qr-wrap {
+      text-align: center;
+    }
+    .qr-wrap img {
+      width: 112px;
+      height: 112px;
+      display: block;
+      margin: 0 auto;
+      border: 1px solid #cbd5e1;
+    }
+    .qr-wrap small {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 3px;
+    }
+    .legal {
+      margin-top: 8px;
+      font-size: 9.5px;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.35;
+    }
+    @media print {
+      @page { size: letter portrait; margin: 0.25in; }
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .sheet { box-shadow: none; width: 100%; min-height: 0; padding: 0.15in; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>Price Tier for Printing:</strong></span>
+    <button class="step active" type="button" data-price="1295">$1,295 (Step 1)</button>
+    <button class="step" type="button" data-price="1195">$1,195 (Step 2)</button>
+    <button class="step" type="button" data-price="1150">$1,150 (Step 3)</button>
+    <button type="button" onclick="window.print()" style="margin-left:auto;">Print / Save PDF</button>
+  </div>
+
+  <main class="sheet">
+    <div>
+      <header class="banner">
+        <div>
+          <p class="eyebrow">FOR RENT / SE RENTA · AVAILABLE NOW · MLS #13949166</p>
+          <h1>7101 Wendemere St</h1>
+          <p class="subaddr">Houston, TX 77088 · Highland Acre Homes · Aldine ISD (A-Rated Carver HS)</p>
+        </div>
+        <div class="price-box">
+          <div class="price-main" id="rent-display">$1,295/mo</div>
+          <div class="price-sub">Whole House · No HOA</div>
+        </div>
+      </header>
+
+      <div class="promo-strip">
+        JANUARY SPECIAL: $300 OFF 1ST FULL MONTH when lease is signed by Jan 8, 2027 · ¡$300 DE DESCUENTO en su primer mes!
+      </div>
+
+      <section class="hero-row">
+        <img class="hero-img" src="../../../projects/zyne-homepage/public/assets/catalog/properties/7101-wendemere-st/gallery/front.webp" alt="Front exterior of 7101 Wendemere St">
+        <div class="specs-grid">
+          <div class="spec"><b>3 Bed / 1 Bath</b><small>14×14 Primary w/ En-Suite</small></div>
+          <div class="spec"><b>1,064 Sq Ft</b><small>17×14 Living · 10×6 Utility</small></div>
+          <div class="spec"><b>7,250 Sq Ft Lot</b><small>Fenced Yard · No HOA</small></div>
+          <div class="spec"><b>Central A/C</b><small>&gt;13 SEER + Gas Heat</small></div>
+          <div class="spec"><b>Fridge &amp; Stove</b><small>W/D Hookups In-Home</small></div>
+          <div class="spec"><b>Vouchers OK</b><small>HHA Tier D · Pets Case/Case</small></div>
+        </div>
+      </section>
+
+      <section class="columns">
+        <div class="panel">
+          <h2>Home Highlights (English)</h2>
+          <ul>
+            <li>Detached single-family bungalow on a huge <strong>7,250 sqft fenced lot</strong> — <strong>NO HOA</strong></li>
+            <li><strong>Central Electric A/C</strong> (&gt;13 SEER + digital thermostat), central gas heat &amp; ceiling fans</li>
+            <li>Covered front porch, off-street driveway parking, walk-in closets &amp; indoor utility room w/ W/D hookups</li>
+            <li>Refrigerator &amp; gas stove/oven included (verify at tour); open kitchen &amp; dining area</li>
+            <li>Zoned to <strong>Carver High School (A-Rated)</strong> &amp; <strong>Drew Academy (B-Rated)</strong>; near Winzer Park &amp; I-45</li>
+            <li>Standard Texas lease (no repair-loan requirement); owner continues scheduled upgrades</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>Características (Español)</h2>
+          <ul>
+            <li>Casa independiente de <strong>3 recámaras y 1 baño</strong> en terreno grande cercado de <strong>7,250 pies²</strong> — <strong>SIN HOA</strong></li>
+            <li><strong>Aire acondicionado central</strong>, calefacción de gas central y ventiladores de techo</li>
+            <li>Porche cubierto, estacionamiento privado, clósets amplios y cuarto de lavandería interior</li>
+            <li>Refrigerador y estufa de gas incluidos (confirmar en visita); cocina y comedor abiertos</li>
+            <li>Escuelas Aldine ISD: <strong>Carver High School (A)</strong> y <strong>Drew Academy (B)</strong>; acceso rápido a I-45</li>
+            <li><strong>¡Se aceptan Vouchers (Sección 8 / HHA)!</strong> Mascotas caso por caso · Aprobación en 24 horas</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="terms-bar">
+        <div><b>Security Deposit</b><span id="deposit-display">$1,295</span> (1 mo rent)</div>
+        <div><b>Lease &amp; Move-In</b>12–18 mos · Any day through Feb 1, 2027</div>
+        <div><b>Application Fee</b>$50 per adult (18+) · 24-hr approvals</div>
+        <div><b>Income / Vouchers</b>2.5× rent (<span id="income-display">$3,238</span>/mo) · Vouchers welcome</div>
+      </section>
+    </div>
+
+    <div>
+      <section class="footer-card">
+        <div class="agent-info">
+          <div class="open-house">OPEN HOUSE / CASA ABIERTA: Sat Jan 2 &amp; Sun Jan 3 · 11:00 AM – 2:00 PM</div><br>
+          <strong>Schedule a Private Tour or Apply Today (Fast 24-Hour Decisions)</strong><br>
+          Listing Agent: <strong>Shantel Landry</strong> · Better Homes and Gardens Real Estate Gary Greene<br>
+          Direct Call / Text: <strong>(832) 309-5129</strong> · Email: <strong>slandryrealty@gmail.com</strong><br>
+          Official HAR Listing: <code>https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299</code>
+        </div>
+        <div class="qr-wrap">
+          <img src="./har-qr.svg" alt="Scan for official HAR listing">
+          <small>SCAN FOR PHOTOS &amp; APPLY</small>
+        </div>
+      </section>
+
+      <p class="legal">
+        Equal Housing Opportunity. Written Tenant Selection Criteria (TX Prop. Code §92.3515) provided with every application. Assistance animals exempt from pet fees. All information deemed reliable but not guaranteed; verify room sizes, schools, and appliances at tour.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".step");
+    const rentEl = document.getElementById("rent-display");
+    const depEl = document.getElementById("deposit-display");
+    const incEl = document.getElementById("income-display");
+    function setPrice(p) {
+      const n = Number(p);
+      rentEl.textContent = "$" + n.toLocaleString("en-US") + "/mo";
+      depEl.textContent = "$" + n.toLocaleString("en-US");
+      incEl.textContent = "$" + Math.ceil(n * 2.5).toLocaleString("en-US");
+      buttons.forEach(b => b.classList.toggle("active", Number(b.dataset.price) === n));
+    }
+    buttons.forEach(b => b.addEventListener("click", () => setPrice(b.dataset.price)));
+  </script>
+</body>
+</html>

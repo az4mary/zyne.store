@@ -79,7 +79,10 @@ Updated with **live HAR.com & Rent.com audit and 35+ verified 77088 agent contac
 
 | File | Purpose |
 |---|---|
-| [agent-outreach-directory.md](agent-outreach-directory.md) | **NEW:** 35+ verified active 77088 agents & leasing firms (Waves 0–3, direct phones, HAR URLs, showings/leases, scripts & TREC exclusivity rules) |
+| [command-center.html](command-center.html) | **Interactive Browser App:** 1-click SMS/Call/Email launcher for all 38 verified 77088 agents, dynamic `$1,295 / $1,195 / $1,150` bilingual ad copier, 3-offer Vacancy ROI calculator & persistent checklists |
+| [flyer-printable.html](flyer-printable.html) | **1-Page Printable Bilingual Flyer (EN + ES):** Open in Chrome/Edge, pick price tier, hit Print — includes verified scannable QR code ([har-qr.svg](har-qr.svg)) |
+| [yard-sign-printable.html](yard-sign-printable.html) | **Printable High-Contrast `FOR RENT / SE RENTA` Sign/Poster** with large verified scannable QR code to HAR #11143299 |
+| [agent-outreach-directory.md](agent-outreach-directory.md) | **38 verified active 77088 agents & leasing firms** (Waves 0–3, direct phones, emails, HAR URLs, showings/leases, scripts & TREC exclusivity rules) |
 | [agent-outreach-list.csv](agent-outreach-list.csv) | **NEW:** Dial/SMS-ready CSV of 38 verified Houston/77088 agents & brokerages |
 | [pricing-analysis.md](pricing-analysis.md) | **UPDATED:** 17+ live Dec 28 HAR/Rent.com 77088 comps, vacancy math, re-calibrated **$1,295 → $1,195 → $1,150** ladder, HHA voucher math |
 | [listing-copy.md](listing-copy.md) | HAR public/agent remarks, Zillow, English + Spanish Facebook & Craigslist ads, AffordableHousing, yard sign, 25-photo shot list |

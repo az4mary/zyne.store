@@ -31,12 +31,12 @@ These 20 licensed agents are **proven to be physically showing homes and closing
 
 | Priority | Agent Name | Brokerage / Office | Direct Phone | HAR Profile | Live HAR Stats (77088) | Languages / Badges |
 |---|---|---|---|---|---|---|
-| **1 ★** | **Norberto Lopez** | Keller Williams Signature (Katy) | **(281) 804-9906** | [HAR](https://www.har.com/norberto-lopez/agent_lopeznor) | **189 Showings** · 162 Leased · 3 For Rent | **Spanish** · Platinum |
+| **1 ★** | **Norberto Lopez** | Keller Williams Signature (Katy) | **(281) 804-9906** (`Norberto@norbertopez.com`) | [HAR](https://www.har.com/norberto-lopez/agent_lopeznor) | **189 Showings** · 162 Leased · 3 For Rent | **Spanish** · Platinum |
 | **2 ★** | **Jose Nieto** | Nan & Company Properties (Heights, 77001) | **(281) 258-5019** | [HAR](https://www.har.com/jose-nieto/agent_jnieto) | **121 Showings** · **216 Leased** · 16 For Rent (active 77088 comp: `834 Ellington St`) | **Spanish & English** · Platinum, TRLP |
 | **3 ★** | **Jimmy Franklin** | eXp Realty LLC (77056) | **(281) 949-6362** | [HAR](https://www.har.com/jimmy-franklin/agent_franklin) | **183 Showings** · **1,123 Leased** · 42 For Rent | Platinum |
 | **4 ★** | **Vinh Ngo** | 5th Stream Realty (77024) | **(346) 344-3333** (`vinh.ngo@vivihomes.net`) | [HAR](https://www.har.com/vinh-ngo/agent_vinhpxngo) | **177 Showings** · 173 Leased · 14 For Rent | Platinum |
 | **5 ★** | **Trace Brown** | KSP (Heights, 77008) | **(713) 449-4633** | [HAR](https://www.har.com/trace-brown/agent_traceb97) | **164 Showings** · 86 Leased · **4.99/5 (58)** | Platinum |
-| **6 ★** | **Aqeel Virk** | Keller Williams Realty Southwest | **(281) 984-4321** | [HAR](https://www.har.com/aqeel-virk/agent_aqeel) | **143 Showings** · 183 Leased · **4.98/5 (242)** | Platinum |
+| **6 ★** | **Aqeel Virk** | Keller Williams Realty Southwest | **(281) 984-4321** / `(713) 702-2070` (`aqeel@aqeelvirk.com`) | [HAR](https://www.har.com/aqeel-virk/agent_aqeel) | **143 Showings** · 183 Leased · **4.98/5 (242)** | Platinum |
 | **7 ★** | **Mayra Castro** | Peak Real Estate (77009) | **(713) 829-1733** | [HAR](https://www.har.com/mayra-castro/agent_castromayra) | **105 Showings** · Nearby 77009 office | Platinum |
 | **8 ★** | **Hongmei Polk** | Coldwell Banker Realty — Greater NW (Cypress) | **(832) 390-8158** | [HAR](https://www.har.com/hongmei-polk/agent_hongmei) | **101 Showings** · 81 Leased · 4 For Rent | Platinum |
 | **9 ★** | **Frank Marquez** | Equity Real Estate (NW Houston, 77040) | **(713) 480-4857** | [HAR](https://www.har.com/frank-marquez/agent_fmarquez) | **44 Showings** · 46 Leased · 1 For Rent in 77088 | **Spanish** · Platinum, CNE, SRS |
@@ -80,8 +80,8 @@ Every agent below is **currently fielding inquiries from 3-bedroom 77088 renters
 | Specialist / Company | Office / Area | Direct Phone | Profile / Website | Track Record & Specialization |
 |---|---|---|---|---|
 | **Dawn Madrid (TRLS)** · Landlords of Texas, LLC | Sugar Land / Greater Houston | **(281) 982-1010** | [HAR](https://www.har.com/dawn-madrid/agent_dmad4u) | **TRLS (Texas Residential Leasing Specialist)**, Platinum, **146 leased**, active 77088 landlord comp (`8807 Lakeside Forest Dr`). |
-| **Wojciech Kic (CPM, CCIM)** · MANAGErenthouses.com | 1409 Yale St, Heights 77008 (~15 min away) | **(713) 528-5311** | [HAR](https://www.har.com/wojciech-kic/agent_kicw) · [Site](https://managerenthouses.com) | **3,962 leased**, 49 showings in 77088, **CPM** designation, huge SFH rental database. |
-| **Joni Wolfswinkel** · Real Property Management Preferred | NW Houston, 77070 | **(281) 894-9111** | [HAR](https://www.har.com/joni-wolfswinkel/agent_joniw) | **#1 lease volume in 77088 (4,384 leased)**, 85 active rentals, just leased `832 Elkhart St A` (77091) on Dec 16, 2026. |
+| **Wojciech Kic (CPM, CCIM)** · MANAGErenthouses.com | 1409 Yale St, Heights 77008 (~15 min away) | **(713) 528-5311** (`wojciech@MANAGErenthouses.com`) | [HAR](https://www.har.com/wojciech-kic/agent_kicw) · [Site](https://managerenthouses.com) | **3,962 leased**, 49 showings in 77088, **CPM** designation, huge SFH rental database. |
+| **Joni Wolfswinkel** · Real Property Management Preferred | 9234 FM 1960 Rd W, NW Houston 77070 | **(281) 894-9111** (`joni@htownrpm.com`) | [HAR](https://www.har.com/joni-wolfswinkel/agent_joniw) | **#1 lease volume in 77088 (4,384 leased)**, 85 active rentals, just leased `832 Elkhart St A` (77091) on Dec 16, 2026. |
 | **Pro Plus, Realtors** | Greater Houston | **(346) 406-5088** | [proplusrealtors.com](https://proplusrealtors.com) | **Housing Alliance HTX (HHA / Section 8) leasing & HQS specialists**; actively leasing 77088 3/1s (`3201 McCrarey Dr`). |
 | **Kettle & Oak Texas** | Greater Houston | **(832) 501-1753** | [kettleandoaktexas.com](https://kettleandoaktexas.com) | Flat-fee **Section 8 & SFH tenant placement/PM** across Houston & Harris County. |
 | **Flat Fee Landlord (Houston)** | 13201 Northwest Fwy / Downtown | **(281) 972-4566** | [flatfeelandlord.com](https://flatfeelandlord.com) | Dedicated **"Tenant Placement Only"** flat-fee package covering NW Houston. |

@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>7101 Wendemere St — Lease-Up Command Center (Jan 8, 2027)</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --soft: #1b253b;
+      --border: #2a3754;
+      --gold: #f59e0b;
+      --gold2: #fcd34d;
+      --green: #10b981;
+      --blue: #38bdf8;
+      --red: #f87171;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 15, 25, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--gold2);
+    }
+    .brand small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--gold);
+      color: #111827;
+      border-color: var(--gold2);
+    }
+    .countdown {
+      background: #1e293b;
+      border: 1px solid var(--gold);
+      color: var(--gold2);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 20px 60px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+    .kpi small {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .kpi b {
+      display: block;
+      font-size: 22px;
+      margin-top: 3px;
+      color: var(--gold2);
+    }
+    .kpi span { font-size: 12px; color: var(--muted); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #0b0f19;
+      border-color: var(--gold2);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    input[type="text"], input[type="number"], input[type="date"], select {
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #0f1626;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .b-w0 { background: #7f1d1d; color: #fecaca; }
+    .b-w1 { background: #064e3b; color: #a7f3d0; }
+    .b-w2 { background: #1e3a8a; color: #bfdbfe; }
+    .b-w3 { background: #4c1d95; color: #ddd6fe; }
+    .b-es { background: #78350f; color: #fde68a; }
+    .act-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold2); }
+    .btn.primary { background: var(--green); border-color: #059669; color: #052e16; }
+    .btn.gold { background: var(--gold); border-color: var(--gold2); color: #111827; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--gold2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    textarea.ad-box {
+      width: 100%;
+      min-height: 155px;
+      background: #0b1120;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .offer-card.winner {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px var(--green);
+    }
+    .winner-tag {
+      display: none;
+      background: var(--green);
+      color: #052e16;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .offer-card.winner .winner-tag { display: inline-block; }
+    .field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 7px 0;
+      font-size: 13px;
+    }
+    .field input { width: 135px; text-align: right; }
+    .metric-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+    }
+    .metric-line.total {
+      border-top: 2px solid var(--gold);
+      margin-top: 6px;
+      padding-top: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold2);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(42,55,84,0.6);
+      font-size: 13px;
+    }
+    .check-item input { margin-top: 3px; transform: scale(1.15); }
+    .check-item.done span { text-decoration: line-through; color: var(--muted); }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--green);
+      color: #052e16;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      display: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>7101 Wendemere St · Lease-Up Command Center</h1>
+        <small>MLS #13949166 · Houston TX 77088 · Active HAR Agent: Shantel Landry (832) 309-5129 · Goal: Signed Lease by Jan 8, 2027</small>
+      </div>
+      <div class="controls">
+        <button class="pill active" type="button" data-tier="1295">Step 1: $1,295</button>
+        <button class="pill" type="button" data-tier="1195">Step 2: $1,195</button>
+        <button class="pill" type="button" data-tier="1150">Step 3: $1,150</button>
+        <a class="pill" href="./flyer-printable.html" target="_blank" style="text-decoration:none;">Print Flyer + QR</a>
+        <a class="pill" href="./yard-sign-printable.html" target="_blank" style="text-decoration:none;">Print Yard Sign</a>
+        <div class="countdown" id="countdown">Deadline: Fri Jan 8, 2027</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpi-row">
+      <div class="kpi"><small>Active Target Rent</small><b id="kpi-rent">$1,295/mo</b><span id="kpi-pos">#1 lowest 3-bed house in 77088</span></div>
+      <div class="kpi"><small>Jan 8 Move-In Special</small><b id="kpi-special">$300 off 1st mo</b><span>+ $500 Tenant-Agent Bonus</span></div>
+      <div class="kpi"><small>2.5× Income Min</small><b id="kpi-income">$3,238/mo</b><span>Deposit: <span id="kpi-dep">$1,295</span> · App: $50/adult</span></div>
+      <div class="kpi"><small>Agents Contacted</small><b id="kpi-contacted">0 / 38</b><span id="kpi-tours">0 tours booked</span></div>
+      <div class="kpi"><small>Vacancy Carrying Cost</small><b>~$1,936/mo</b><span>~$65/day lost until keys hand over</span></div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="agents">1. Agent Outreach (38 Verified)</button>
+      <button class="tab-btn" type="button" data-tab="ads">2. Bilingual Ads &amp; Messages (1-Click Copy)</button>
+      <button class="tab-btn" type="button" data-tab="calc">3. Offer &amp; Vacancy ROI Calculator</button>
+      <button class="tab-btn" type="button" data-tab="checks">4. Make-Ready &amp; 1947 Closing Checklists</button>
+    </nav>
+
+    <!-- TAB 1: AGENTS -->
+    <section class="panel active" id="tab-agents">
+      <div class="filter-bar">
+        <button class="pill active" type="button" data-wave="ALL">All (38)</button>
+        <button class="pill" type="button" data-wave="Wave 0">Wave 0: Brokerage (3)</button>
+        <button class="pill" type="button" data-wave="Wave 1">Wave 1: Top 20 Showing (20)</button>
+        <button class="pill" type="button" data-wave="Wave 2">Wave 2: Comp / Sec 8 (5)</button>
+        <button class="pill" type="button" data-wave="Wave 3">Wave 3: Leasing PM (10)</button>
+        <button class="pill" type="button" data-wave="SPANISH">Spanish-Speaking</button>
+        <input type="text" id="agent-search" placeholder="Search name, brokerage, phone..." style="min-width:220px;">
+        <button class="btn gold" type="button" id="export-csv" style="margin-left:auto;">Export Progress CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Wave</th>
+              <th>Agent &amp; Brokerage</th>
+              <th>77088 Activity</th>
+              <th>Direct Contact</th>
+              <th>One-Click Pitch</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="agents-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: ADS -->
+    <section class="panel" id="tab-ads">
+      <div class="grid-2" id="ads-grid"></div>
+    </section>
+
+    <!-- TAB 3: OFFER CALCULATOR -->
+    <section class="panel" id="tab-calc">
+      <p style="color:var(--muted);margin-top:0;">Compare up to 3 competing tenant offers on true <strong>12-Month Net Cash Flow</strong> (factoring exact vacant days from Dec 28, 2026 at $640.75/mo fixed tax+ins+util carrying cost, move-in special, and tenant-agent bonus). Always pick the highest net cash flow!</p>
+      <div class="grid-3" id="calc-grid"></div>
+    </section>
+
+    <!-- TAB 4: CHECKLISTS -->
+    <section class="panel" id="tab-checks">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Dec 29–30 Make-Ready (Group A &amp; B) <span id="mr-prog" style="font-size:12px;color:var(--green);"></span></h3>
+          <div id="mr-list"></div>
+        </div>
+        <div class="card">
+          <h3>Mandatory 1947 TX / Federal Lease Closing <span id="cl-prog" style="font-size:12px;color:var(--green);"></span></h3>
+          <div id="cl-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const HAR_URL = "https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299";
+    let activeRent = 1295;
+    const specialAmt = 300;
+    const bonusAmt = 500;
+    let activeWave = "ALL";
+
+    const agents = [
+      {id:"w0-1",wave:"Wave 0",name:"Shantel Landry",brokerage:"BHGRE Gary Greene - The Woodlands",phone:"(832) 309-5129",email:"slandryrealty@gmail.com",har:"https://www.har.com/shantel-landry/agent_SCLandry",showings:"Active Listing Agent",leased:"4.96/5 (45)",tags:"Current Active Listing Agent",notes:"Actual active listing agent on MLS #13949166 (Office: 281-367-3531)"},
+      {id:"w0-2",wave:"Wave 0",name:"Lucia Clark",brokerage:"BHGRE Gary Greene - Champions (77070)",phone:"(832) 492-6575",email:"",har:"https://www.har.com/lucia-clark/agent_luciac",showings:"32 (#1 77088)",leased:"131",tags:"Same Brokerage · Platinum",notes:"Ask Shantel to co-host Jan 2-3 open houses internally"},
+      {id:"w0-3",wave:"Wave 0",name:"Carissa Weber",brokerage:"BHGRE Gary Greene - Sugar Land",phone:"(346) 572-8706",email:"",har:"https://www.har.com/carissa-weber/agent_WEBERC",showings:"On zyne.store",leased:"—",tags:"Same Brokerage · Platinum",notes:"Confirm with owner if co-agent or prior agent"},
+      {id:"w1-1",wave:"Wave 1",name:"Norberto Lopez",brokerage:"Keller Williams Signature",phone:"(281) 804-9906",email:"Norberto@norbertopez.com",har:"https://www.har.com/norberto-lopez/agent_lopeznor",showings:"189",leased:"162",tags:"Spanish · Platinum",notes:"Highest 77088 showing volume + bilingual Spanish"},
+      {id:"w1-2",wave:"Wave 1",name:"Jose Nieto",brokerage:"Nan & Company Properties (Heights)",phone:"(281) 258-5019",email:"",har:"https://www.har.com/jose-nieto/agent_jnieto",showings:"121",leased:"216",tags:"Spanish & English · Platinum",notes:"Active 77088 comp (834 Ellington St) + bilingual"},
+      {id:"w1-3",wave:"Wave 1",name:"Jimmy Franklin",brokerage:"eXp Realty LLC",phone:"(281) 949-6362",email:"",har:"https://www.har.com/jimmy-franklin/agent_franklin",showings:"183",leased:"1,123",tags:"Platinum",notes:"Massive 77088 showings & leases"},
+      {id:"w1-4",wave:"Wave 1",name:"Vinh Ngo",brokerage:"5th Stream Realty",phone:"(346) 344-3333",email:"vinh.ngo@vivihomes.net",har:"https://www.har.com/vinh-ngo/agent_vinhpxngo",showings:"177",leased:"173",tags:"Platinum",notes:"177 showings + 173 leases"},
+      {id:"w1-5",wave:"Wave 1",name:"Trace Brown",brokerage:"KSP (Heights 77008)",phone:"(713) 449-4633",email:"",har:"https://www.har.com/trace-brown/agent_traceb97",showings:"164",leased:"86",tags:"Platinum · 4.99/5",notes:"Nearby 77008 office + 164 showings"},
+      {id:"w1-6",wave:"Wave 1",name:"Aqeel Virk",brokerage:"Keller Williams Realty Southwest",phone:"(281) 984-4321",email:"aqeel@aqeelvirk.com",har:"https://www.har.com/aqeel-virk/agent_aqeel",showings:"143",leased:"183",tags:"Platinum · 4.98/5",notes:"Alt phone (713) 702-2070"},
+      {id:"w1-7",wave:"Wave 1",name:"Mayra Castro",brokerage:"Peak Real Estate (77009)",phone:"(713) 829-1733",email:"",har:"https://www.har.com/mayra-castro/agent_castromayra",showings:"105",leased:"7",tags:"Platinum",notes:"Nearby 77009 office + 105 showings"},
+      {id:"w1-8",wave:"Wave 1",name:"Hongmei Polk",brokerage:"Coldwell Banker Realty - Greater NW",phone:"(832) 390-8158",email:"",har:"https://www.har.com/hongmei-polk/agent_hongmei",showings:"101",leased:"81",tags:"Platinum",notes:"101 showings in 77088"},
+      {id:"w1-9",wave:"Wave 1",name:"Frank Marquez",brokerage:"Equity Real Estate (NW 77040)",phone:"(713) 480-4857",email:"",har:"https://www.har.com/frank-marquez/agent_fmarquez",showings:"44",leased:"46",tags:"Spanish · Platinum",notes:"Bilingual Spanish + NW Houston 77040"},
+      {id:"w1-10",wave:"Wave 1",name:"Deborah Bly",brokerage:"eXp Realty LLC",phone:"(281) 782-5313",email:"",har:"https://www.har.com/deborah-bly/agent_bly",showings:"73",leased:"1,073",tags:"Platinum · 4.83/5",notes:"High lease volume + 73 showings"},
+      {id:"w1-11",wave:"Wave 1",name:"Bruce Ham",brokerage:"Real Broker LLC",phone:"(832) 271-7001",email:"",har:"https://www.har.com/bruce-ham/agent_hamb",showings:"67",leased:"428",tags:"Platinum",notes:"428 leases + 67 showings"},
+      {id:"w1-12",wave:"Wave 1",name:"Brook Wilson",brokerage:"BMW Realty of Texas LLC",phone:"(346) 714-8666",email:"",har:"https://www.har.com/brook-wilson/agent_bwilrealtor",showings:"61",leased:"342",tags:"Platinum · 41 Active",notes:"High active rental inventory"},
+      {id:"w1-13",wave:"Wave 1",name:"Chalise Baker",brokerage:"HAR Active 77088 Agent",phone:"(713) 409-9930",email:"",har:"",showings:"58",leased:"76",tags:"Active 77088",notes:"58 showings in 77088"},
+      {id:"w1-14",wave:"Wave 1",name:"Jamie Ramos",brokerage:"HAR Active 77088 Agent",phone:"(832) 428-2160",email:"",har:"",showings:"49",leased:"87",tags:"Active 77088",notes:"49 showings + 87 leases"},
+      {id:"w1-15",wave:"Wave 1",name:"Itzel Osorio",brokerage:"HAR Active 77088 Agent",phone:"(832) 421-7018",email:"",har:"",showings:"45",leased:"—",tags:"Active 77088",notes:"45 showings in 77088"},
+      {id:"w1-16",wave:"Wave 1",name:"Jose Moreno",brokerage:"Nan & Company Properties (Heights)",phone:"(713) 277-4440",email:"",har:"https://www.har.com/jose-moreno/agent_jmmoreno",showings:"39",leased:"82",tags:"Platinum",notes:"Heights team w/ Jose Nieto"},
+      {id:"w1-17",wave:"Wave 1",name:"Kiesha Curtis",brokerage:"Realty Kings Properties",phone:"(832) 244-2342",email:"",har:"https://www.har.com/kiesha-curtis/agent_kiesha",showings:"39",leased:"93",tags:"Platinum · 4.98/5",notes:"High rating + 39 showings"},
+      {id:"w1-18",wave:"Wave 1",name:"Joshua Hill",brokerage:"HAR Active 77088 Agent",phone:"(713) 628-7956",email:"",har:"",showings:"38",leased:"133",tags:"Active 77088",notes:"133 leases + 38 showings"},
+      {id:"w1-19",wave:"Wave 1",name:"Jason Nguyen",brokerage:"HAR Active 77088 Agent",phone:"(713) 703-0217",email:"",har:"",showings:"35",leased:"82",tags:"Active 77088",notes:"82 leases + 35 showings"},
+      {id:"w1-20",wave:"Wave 1",name:"Andre Beraud",brokerage:"Brooks & Davis Real Estate",phone:"(832) 524-4526",email:"",har:"https://www.har.com/andre-beraud/agent_aberaud",showings:"26 Active",leased:"134",tags:"Local Houston",notes:"26 active rentals + 134 leases"},
+      {id:"w2-1",wave:"Wave 2",name:"Serena Zindler / Pro Plus",brokerage:"Pro Plus Realtors",phone:"(346) 406-5088",email:"",har:"https://www.har.com/homedetail/3201-mccrarey-dr-houston-tx-77088/7977825",showings:"Comp: 3201 McCrarey",leased:"HHA Sec 8",tags:"Section 8 Specialist",notes:"Active 77088 3/1 comp ($1,450) + HHA voucher specialist"},
+      {id:"w2-2",wave:"Wave 2",name:"Chet Polniazek",brokerage:"1st Texas Realty Services",phone:"(713) 231-1129",email:"",har:"https://www.har.com/chet-polniazek/agent_polniazc",showings:"95 Active",leased:"33",tags:"Platinum",notes:"Active 77088 3/1 comp (8606 Prairie View @ $1,495)"},
+      {id:"w2-3",wave:"Wave 2",name:"Tami Peters",brokerage:"Peters Properties",phone:"",email:"",har:"https://www.har.com/homedetail/998-glen-ave-houston-tx-77088/9962682",showings:"Comp: 998 Glen",leased:"3/1 @ $1,350",tags:"Direct Comp Overflow",notes:"Ask for runner-up 3/1 applicants when 998 Glen leases"},
+      {id:"w2-4",wave:"Wave 2",name:"Khalimah McClure",brokerage:"Synmark Realty",phone:"",email:"",har:"https://www.har.com/homedetail/2155-twinbrooke-dr-houston-tx-77088/7773569",showings:"Comp: 2155 Twinbrooke",leased:"Section 8 OK",tags:"Section 8 Overflow",notes:"Taking 77088 3-bed voucher calls"},
+      {id:"w2-5",wave:"Wave 2",name:"Roland Rasos",brokerage:"KW Houston Central",phone:"",email:"",har:"https://www.har.com/homedetail/6510-grand-haven-dr-houston-tx-77088/8642478",showings:"Comp: 6510 Grand Haven",leased:"Section 8 OK",tags:"Section 8 Overflow",notes:"Taking 77088 3-bed voucher calls"},
+      {id:"w3-1",wave:"Wave 3",name:"Dawn Madrid",brokerage:"Landlords of Texas LLC",phone:"(281) 982-1010",email:"",har:"https://www.har.com/dawn-madrid/agent_dmad4u",showings:"Comp: 8807 Lakeside",leased:"146",tags:"TRLS · Platinum",notes:"Texas Residential Leasing Specialist"},
+      {id:"w3-2",wave:"Wave 3",name:"Wojciech Kic",brokerage:"MANAGErenthouses.com (77008)",phone:"(713) 528-5311",email:"wojciech@MANAGErenthouses.com",har:"https://www.har.com/wojciech-kic/agent_kicw",showings:"49",leased:"3,962",tags:"CPM · CCIM · Platinum",notes:"Heights office 15 min away; 3,962 leases"},
+      {id:"w3-3",wave:"Wave 3",name:"Joni Wolfswinkel",brokerage:"Real Property Management Preferred (77070)",phone:"(281) 894-9111",email:"joni@htownrpm.com",har:"https://www.har.com/joni-wolfswinkel/agent_joniw",showings:"85 Active",leased:"4,384",tags:"#1 Lease Vol 77088",notes:"Just leased 832 Elkhart St A on Dec 16"},
+      {id:"w3-4",wave:"Wave 3",name:"Kettle & Oak Texas",brokerage:"Kettle & Oak Texas",phone:"(832) 501-1753",email:"",har:"",showings:"Greater Houston",leased:"Flat-Fee Sec 8",tags:"Section 8 / Flat-Fee PM",notes:"Flat-fee Section 8 & SFH tenant placement"},
+      {id:"w3-5",wave:"Wave 3",name:"Flat Fee Landlord",brokerage:"Flat Fee Landlord Houston",phone:"(281) 972-4566",email:"",har:"",showings:"NW Houston",leased:"Placement Only",tags:"Tenant Placement Only",notes:"Standalone flat-fee leasing option"},
+      {id:"w3-6",wave:"Wave 3",name:"Zain Momin",brokerage:"Atlas Real Estate (77008)",phone:"(346) 418-8229",email:"",har:"https://www.har.com/zain-momin/agent_zainmomin",showings:"12",leased:"353",tags:"Platinum · 34 Active",notes:"Heights 77008 investor/rental specialist"},
+      {id:"w3-7",wave:"Wave 3",name:"Nola Lusk",brokerage:"A'Lon Realty Co.",phone:"(713) 551-2030",email:"",har:"https://www.har.com/nola-lusk/agent_nola",showings:"27",leased:"919",tags:"Platinum",notes:"919 leases + 27 showings in 77088"},
+      {id:"w3-8",wave:"Wave 3",name:"Tyrone Hamilton",brokerage:"Hamilton Properties",phone:"(713) 748-3502",email:"",har:"https://www.har.com/tyrone-hamilton/agent_hamiltot",showings:"4",leased:"357",tags:"Platinum",notes:"357 leases in Houston"},
+      {id:"w3-9",wave:"Wave 3",name:"Area Texas Realty",brokerage:"Area Texas Realty & Management",phone:"(713) 268-0799",email:"",har:"",showings:"Houston",leased:"Voucher-Friendly",tags:"Leasing & Voucher PM",notes:"Tenant placement & voucher experience"},
+      {id:"w3-10",wave:"Wave 3",name:"HCHA / HHA Housing Navigator",brokerage:"Official Housing Authority Landlord Line",phone:"(877) 428-8844",email:"",har:"",showings:"Free Landlord Listing",leased:"HHA: 713-260-0500",tags:"Official Voucher Line",notes:"List voucher-ready 3-bed house directly w/ navigators"}
+    ];
+
+    const mrItems = [
+      "Confirm white fridge & white gas stove in kitchen are working & clean",
+      "Install working smoke alarms in all 3 bedrooms + hallway (TX Prop Code §92.255)",
+      "Check/install window latches on EVERY exterior window (TX Prop Code §92.153)",
+      "Replace broken bedroom window glass (pull forward from Feb 2029!)",
+      "Mount new USPS mailbox + 7101 house numbers on front post ($25 — pull from 2029!)",
+      "Verify exterior door keyed deadbolts, keyless bolts, and peepholes (§92.153)",
+      "All utilities (electric, gas, water) ON + test Central A/C, gas heat & water heater",
+      "Verify GFCI outlets (kitchen/bath) & switch/outlet cover plates",
+      "Deep clean entire interior + mow, edge & rake dead leaves front/back yard",
+      "Replace 2 punched hollow-core doors + wall/closet hole in Bedroom 1",
+      "Stand up/remove collapsed front-left fence panel + repair broken porch lattice",
+      "Patch hanging rear exterior siding panel + pressure-wash dark mildew near back steps",
+      "Refresh bathroom: sand/paint scratched red vanity + replace tarnished mirror",
+      "Cover/patch open drywall in 10x6 utility room + stabilize soft subfloor spots",
+      "Matching daylight LED bulbs everywhere + check front porch lights",
+      "Reshoot 20-25 bright honest daylight photos on Wed Dec 30 + upload to HAR"
+    ];
+
+    const clItems = [
+      "TX Prop Code §92.3515 Written Tenant Selection Criteria + signed BOLD acknowledgment w/ app",
+      "TXR-2001 Standard Texas Residential Lease (NO repair-financing/tenant-loan addendum!)",
+      "FEDERAL MANDATORY (1947 build): TXR-2006 Lead-Based Paint Disclosure + EPA Pamphlet",
+      "TEXAS MANDATORY (§92.0135): TXR-2015 Landlord's Floodplain and Flood Notice",
+      "Move-In Special Addendum ($300 off 1st full month if signed & funded by Jan 8, 2027)",
+      "Pet Addendum ($300 refundable deposit + $25/mo; assistance animals strictly fee-exempt)",
+      "TXR-2007 Move-In Inventory & Condition Form + timestamped move-in photos",
+      "24-Hour Emergency Maintenance Phone & Owner/Manager Street Address in lease (§92.201)",
+      "Good Funds verified (deposit + prorated 1st month minus $300) BEFORE key handoff",
+      "Schedule mandatory rekey of all exterior keyed locks within 7 days of move-in (§92.156)",
+      "Checkpoint 1 (Sun Jan 3, 6 pm): >=1 app OR >=8 tours -> else drop to $1,195 Mon Jan 4",
+      "Checkpoint 2 (Tue Jan 5, 6 pm): >=1 qualified app -> else drop to $1,150 Tue evening"
+    ];
+
+    const STORAGE_STATUS = "wendemere:agentStatus:v1";
+    const STORAGE_CHECKS = "wendemere:checks:v1";
+    const statusMap = JSON.parse(localStorage.getItem(STORAGE_STATUS) || "{}");
+    const checksMap = JSON.parse(localStorage.getItem(STORAGE_CHECKS) || "{}");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.style.display = "none", 2200);
+    }
+
+    function copyText(text, label) {
+      navigator.clipboard?.writeText(text).then(() => showToast(label || "Copied!")).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        showToast(label || "Copied!");
+      });
+    }
+
+    function digitsOnly(p) { return (p || "").replace(/\D/g, ""); }
+
+    function buildPitch(agent) {
+      const first = agent.name.split(" ")[0];
+      const rentStr = "$" + activeRent.toLocaleString("en-US");
+      if (agent.wave === "Wave 0") {
+        return `Hi ${first}, following up on 7101 Wendemere St (MLS #13949166). Owner wants it leased by Fri Jan 8 at ${rentStr}/mo + $${specialAmt} off 1st month + $${bonusAmt} tenant-agent bonus. Can we get the HAR price/remarks & Sat/Sun Jan 2-3 open houses live today?`;
+      }
+      if (agent.wave === "Wave 3") {
+        return `Hi ${first}, I'm reaching out for the owner of a 3-bed/1-bath detached house at 7101 Wendemere St (77088). Do you have pre-screened 3-bed cash or HHA voucher clients looking around ${rentStr}-$1,450/mo right now, and do you offer a leasing-only placement option if we review our current listing? HAR: ${HAR_URL}`;
+      }
+      return `Hi ${first}, saw you're super active in 77088! Heads-up for any 3-bed renter: 7101 Wendemere St (MLS #13949166) — detached 3/1 house on 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA — just cut to ${rentStr}/mo (#1 lowest 3-bed house in 77088) + $${specialAmt} off 1st mo AND a $${bonusAmt} TENANT-AGENT BONUS (on top of co-op) for a lease signed by Fri Jan 8! Old repair-loan wording is gone; 24-hr approvals; pets & vouchers welcome. Open house Sat 1/2 & Sun 1/3, 11-2. ${HAR_URL}`;
+    }
+
+    function renderAgents() {
+      const q = (document.getElementById("agent-search").value || "").toLowerCase();
+      const tbody = document.getElementById("agents-tbody");
+      const filtered = agents.filter(a => {
+        if (activeWave === "SPANISH" && !a.tags.toLowerCase().includes("spanish")) return false;
+        else if (activeWave !== "ALL" && activeWave !== "SPANISH" && a.wave !== activeWave) return false;
+        if (q && !(a.name + " " + a.brokerage + " " + a.phone + " " + a.tags + " " + a.notes).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      tbody.innerHTML = filtered.map(a => {
+        const wCls = a.wave === "Wave 0" ? "b-w0" : a.wave === "Wave 1" ? "b-w1" : a.wave === "Wave 2" ? "b-w2" : "b-w3";
+        const isEs = a.tags.toLowerCase().includes("spanish");
+        const st = statusMap[a.id] || "Pending";
+        const pitch = buildPitch(a);
+        const dig = digitsOnly(a.phone);
+        const smsHref = dig ? `sms:+1${dig}?&body=${encodeURIComponent(pitch)}` : "";
+        const telHref = dig ? `tel:+1${dig}` : "";
+        const mailHref = a.email ? `mailto:${a.email}?subject=${encodeURIComponent("$" + bonusAmt + " BONUS + Lowest 3-Bed House in 77088 ($" + activeRent + "/mo) - MLS #13949166")}&body=${encodeURIComponent(pitch)}` : "";
+        return `
+          <tr>
+            <td><span class="badge ${wCls}">${a.wave}</span>${isEs ? '<br><span class="badge b-es" style="margin-top:4px;">ES</span>' : ""}</td>
+            <td><strong>${a.name}</strong><br><small style="color:var(--muted)">${a.brokerage}</small><br><small style="color:var(--blue)">${a.notes}</small></td>
+            <td><strong>${a.showings}</strong><br><small style="color:var(--muted)">Leased: ${a.leased}</small><br><small style="color:var(--gold2)">${a.tags}</small></td>
+            <td>${a.phone ? `<strong>${a.phone}</strong>` : '<span style="color:var(--muted)">Via HAR</span>'}${a.email ? `<br><small>${a.email}</small>` : ""}</td>
+            <td>
+              <div class="act-group">
+                ${smsHref ? `<a class="btn primary" href="${smsHref}" onclick="markStatus('${a.id}','Texted')">Text</a>` : ""}
+                ${telHref ? `<a class="btn" href="${telHref}" onclick="markStatus('${a.id}','Called')">Call</a>` : ""}
+                ${mailHref ? `<a class="btn" href="${mailHref}" onclick="markStatus('${a.id}','Emailed')">Email</a>` : ""}
+                <button class="btn" type="button" onclick="copyAgentPitch('${a.id}')">Copy</button>
+                ${a.har ? `<a class="btn" href="${a.har}" target="_blank" rel="noopener">HAR</a>` : ""}
+              </div>
+            </td>
+            <td>
+              <select onchange="markStatus('${a.id}', this.value)">
+                ${["Pending","Texted","Called","Emailed","Replied","Tour Booked","Applied"].map(opt => `<option value="${opt}" ${st===opt?"selected":""}>${opt}</option>`).join("")}
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join("");
+      updateKpis();
+    }
+
+    window.markStatus = (id, val) => {
+      statusMap[id] = val;
+      localStorage.setItem(STORAGE_STATUS, JSON.stringify(statusMap));
+      updateKpis();
+    };
+    window.copyAgentPitch = (id) => {
+      const a = agents.find(x => x.id === id);
+      if (a) copyText(buildPitch(a), `Copied pitch for ${a.name}!`);
+    };
+
+    function updateKpis() {
+      const contacted = Object.values(statusMap).filter(v => v && v !== "Pending").length;
+      const tours = Object.values(statusMap).filter(v => v === "Tour Booked" || v === "Applied").length;
+      document.getElementById("kpi-rent").textContent = "$" + activeRent.toLocaleString("en-US") + "/mo";
+      document.getElementById("kpi-dep").textContent = "$" + activeRent.toLocaleString("en-US");
+      document.getElementById("kpi-income").textContent = "$" + Math.ceil(activeRent * 2.5).toLocaleString("en-US") + "/mo";
+      document.getElementById("kpi-contacted").textContent = `${contacted} / ${agents.length}`;
+      document.getElementById("kpi-tours").textContent = `${tours} tours/apps logged`;
+      document.getElementById("kpi-pos").textContent = activeRent <= 1195 ? "Beats even 2-bed rentals in 77088!" : "#1 lowest 3-bed house in 77088";
+    }
+
+    function renderAds() {
+      const r = "$" + activeRent.toLocaleString("en-US");
+      const inc = "$" + Math.ceil(activeRent * 2.5).toLocaleString("en-US");
+      const cards = [
+        {title:"HAR Public Remarks (MLS #13949166)",text:`HUGE PRICE DROP TO ${r}/MO — LOWEST-PRICED 3-BED HOUSE IN 77088 + $${specialAmt} OFF 1ST FULL MONTH (sign by Jan 8, 2027)! Rent a full detached single-family house on a huge 7,250 sqft fenced lot with NO HOA for less than a 2-bedroom apartment! This 3-bed, 1-bath 1947 bungalow (1,064 sqft) features Central Electric A/C (>13 SEER + programmable thermostat), Central Gas Heat, ceiling fans, refrigerator & gas range included [CONFIRM working], covered front porch, spacious 17x14 living room, open kitchen/dining w/ soft-close drawers, 14x14 primary bedroom w/ en-suite bath, walk-in closets, indoor 10x6 utility room w/ W/D hookups, and off-street driveway parking. Freshly cleaned with safety updates; owner handles scheduled maintenance—no repair-loan or tenant-rehab requirement! Zoned to A-rated Carver HS & B-rated Drew Academy (Aldine ISD), near Winzer Park & fast I-45 access. Pets case by case. Housing vouchers welcome. Flexible move-in through Feb 1, 2027. OPEN HOUSE Sat Jan 2 & Sun Jan 3, 11a–2p!`},
+        {title:"HAR Agent-Only Remarks ($500 Bonus)",text:`$${bonusAmt} TENANT-AGENT BONUS on leases executed & funded by 1/8/2027 (paid at funding on top of standard co-op commission)! Motivated owner — 24-hour approval turnaround on complete applications! Rent slashed to ${r}/mo (#1 lowest-priced 3-bed detached home in 77088) + $${specialAmt} off tenant's 1st full month if signed by 1/8/2027. Deposit: ${r}. App fee: $50/adult 18+; written TX Prop. Code §92.3515 selection criteria attached (must be acknowledged w/ app). Standard TXR-2001 (12–18 mos ending May–Jul 2028) + TXR-2006 (1947 Lead Paint) + TXR-2015 (TX Flood Notice). Old repair-financing/tenant-rehab terms WITHDRAWN. Move-in any date through 2/1/2027 (prorated). Pets case by case ($300 refundable deposit + $25/mo; assistance animals exempt). Housing Choice Vouchers (HHA Tier D) welcome — RFTA processed same day. Open house Sat 1/2 & Sun 1/3, 11a–2p.`},
+        {title:"Facebook Marketplace — English",text:`TITLE: ${r} · 3 Bed House · Central A/C · Fenced Yard · Fridge & Stove · $${specialAmt} Off! (77088)\n\n🏡 Whole 3 Bed / 1 Bath Detached House (1,064 sqft) on a HUGE 7,250 sqft fenced lot — NO HOA!\n💲 ${r}/month (lowest 3-bed house in 77088!) + $${specialAmt} OFF your 1st month if you sign by Jan 8!\n❄️ Central A/C + Gas Heat + Ceiling Fans\n✅ Refrigerator & gas stove included [CONFIRM], W/D hookups, covered porch, driveway parking\n🎓 Zoned to A-rated Carver High School & B-rated Drew Academy (Aldine ISD)\n✅ Min income 2.5x (${inc}/mo) · Flexible move-in up to Feb 1 · 24-hr approvals\n🐾 Pets considered · 🏠 Housing Vouchers Welcome\n📅 OPEN HOUSE: Sat 1/2 & Sun 1/3, 11am – 2pm\n📍 7101 Wendemere St, Houston TX 77088\n\nMessage me now for a tour slot! Official HAR listing: ${HAR_URL}`},
+        {title:"Facebook Marketplace & Craigslist — Español",text:`TÍTULO: SE RENTA Casa 3 Recámaras · Aire Central · Patio Cercado · ${r} · ¡$${specialAmt} Desc.! (77088)\n\n🏡 Casa independiente de 3 recámaras y 1 baño (1,064 pies²) en terreno grande cercado de 7,250 pies² — SIN HOA\n💲 ${r}/mes + ¡$${specialAmt} DE DESCUENTO en su primer mes si firma antes del 8 de enero!\n❄️ Aire acondicionado central + calefacción de gas + ventiladores de techo\n✅ Refrigerador y estufa de gas incluidos [CONFIRMAR], conexiones lavadora/secadora, porche cubierto, estacionamiento privado\n🎓 Escuelas Aldine ISD: Carver High School (calificación A) y Drew Academy (calificación B)\n✅ Mudanza flexible hasta el 1 de febrero · Contrato 12–18 meses · Aprobación en 24 horas\n🐾 Se consideran mascotas · 🏠 ¡Se aceptan Vouchers (Sección 8 / HHA)!\n📅 CASA ABIERTA: Sábado 2 y Domingo 3 de enero, 11:00 am – 2:00 pm\n📍 7101 Wendemere St, Houston, TX 77088\n\nEnvíe mensaje hoy para agendar cita. HAR oficial: ${HAR_URL}`},
+        {title:"AffordableHousing.com (HHA Section 8 Track)",text:`Rent: $1,350 (HHA Tier D 3-bed payment standard is $1,792 gross) · 3 Bed / 1 Bath Detached House · Vouchers Accepted: YES\n\nDetached 3-bedroom, 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot in ZIP 77088 (HHA Tier D). Central electric A/C (>13 SEER), central gas heat, refrigerator & gas stove [CONFIRM], covered porch, indoor 10x6 utility room w/ W/D hookups, no HOA. Zoned to A-rated Carver HS & B-rated Drew Academy. Owner processes RFTA paperwork same day and is completing HQS/NSPIRE safety updates now for a first-try pass. Open house Sat 1/2 & Sun 1/3, 11 am–2 pm, or call/text (832) 309-5129.`},
+        {title:"Past Inquirer Re-Engagement SMS",text:`Hi [NAME], you reached out about 7101 Wendemere St earlier! Big update: rent just dropped to ${r}/mo (lowest 3-bed house in 77088), we removed the old repair-financing requirement, AND we're giving $${specialAmt} off your first month if signed by Jan 8 (move in any day up to Feb 1). Central A/C, fridge & gas stove, big fenced yard, A-rated Carver HS. Open house Sat 1/2 & Sun 1/3, 11–2, or I can show it privately this week. Want to take a look?`}
+      ];
+      document.getElementById("ads-grid").innerHTML = cards.map((c, idx) => `
+        <div class="card">
+          <h3>${c.title} <span style="font-size:11px;color:var(--muted);font-weight:600;">${c.text.length} chars</span></h3>
+          <textarea class="ad-box" id="ad-${idx}" readonly>${c.text}</textarea>
+          <div style="margin-top:8px;display:flex;gap:8px;">
+            <button class="btn gold" type="button" onclick="copyText(document.getElementById('ad-${idx}').value, 'Copied ${c.title}!')">Copy to Clipboard</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    const offers = [
+      {title:"Offer A (Fast Cash Move-In)", rent:1250, moveIn:"2027-01-10", special:300, bonus:500},
+      {title:"Offer B (Full Ask, Feb 1 Move-In)", rent:1295, moveIn:"2027-02-01", special:300, bonus:500},
+      {title:"Offer C (HHA Voucher, Inspection Pass)", rent:1400, moveIn:"2027-02-15", special:0, bonus:500}
+    ];
+
+    function renderCalc() {
+      const startRef = new Date("2026-12-28T00:00:00");
+      const dailyCarry = (373.75 + 167 + 100) / 30;
+      const results = offers.map(o => {
+        const d = new Date(o.moveIn + "T00:00:00");
+        const vacantDays = Math.max(0, Math.round((d - startRef) / 86400000));
+        const paidDaysInYr = Math.max(0, 365 - vacantDays);
+        const grossYr1 = Math.round((o.rent / 30.4167) * paidDaysInYr);
+        const carryLoss = Math.round(vacantDays * dailyCarry);
+        const netYr1 = grossYr1 - o.special - o.bonus - carryLoss;
+        return { ...o, vacantDays, grossYr1, carryLoss, netYr1 };
+      });
+      const maxNet = Math.max(...results.map(x => x.netYr1));
+
+      document.getElementById("calc-grid").innerHTML = results.map((o, i) => `
+        <div class="card offer-card ${o.netYr1 === maxNet ? "winner" : ""}">
+          <h3><span>${o.title}</span><span class="winner-tag">BEST 12-MO NET</span></h3>
+          <div class="field"><label>Monthly Rent ($)</label><input type="number" value="${o.rent}" onchange="updOffer(${i},'rent',this.value)"></div>
+          <div class="field"><label>Rent Start Date</label><input type="date" value="${o.moveIn}" onchange="updOffer(${i},'moveIn',this.value)"></div>
+          <div class="field"><label>Move-In Special ($)</label><input type="number" value="${o.special}" onchange="updOffer(${i},'special',this.value)"></div>
+          <div class="field"><label>Agent Bonus ($)</label><input type="number" value="${o.bonus}" onchange="updOffer(${i},'bonus',this.value)"></div>
+          <div class="metric-line"><span>Vacant Days from Dec 28</span><strong>${o.vacantDays} days</strong></div>
+          <div class="metric-line"><span>Est. Year-1 Rent Collected</span><strong>$${o.grossYr1.toLocaleString("en-US")}</strong></div>
+          <div class="metric-line"><span>Vacant Carrying Cost (Tax/Ins/Util)</span><strong style="color:var(--red)">-$${o.carryLoss.toLocaleString("en-US")}</strong></div>
+          <div class="metric-line"><span>Special + Bonus</span><strong style="color:var(--red)">-$${(o.special + o.bonus).toLocaleString("en-US")}</strong></div>
+          <div class="metric-line total"><span>True 12-Mo Net Cash</span><span>$${o.netYr1.toLocaleString("en-US")}</span></div>
+        </div>
+      `).join("");
+    }
+    window.updOffer = (i, key, val) => {
+      offers[i][key] = key === "moveIn" ? val : Number(val || 0);
+      renderCalc();
+    };
+
+    function renderChecks() {
+      const renderList = (items, prefix, targetId, progId) => {
+        let done = 0;
+        document.getElementById(targetId).innerHTML = items.map((txt, idx) => {
+          const k = prefix + idx;
+          const ck = !!checksMap[k];
+          if (ck) done++;
+          return `<label class="check-item ${ck ? "done" : ""}"><input type="checkbox" ${ck ? "checked" : ""} onchange="toggleCheck('${k}', this.checked)"><span>${txt}</span></label>`;
+        }).join("");
+        document.getElementById(progId).textContent = `${done} / ${items.length} done`;
+      };
+      renderList(mrItems, "mr-", "mr-list", "mr-prog");
+      renderList(clItems, "cl-", "cl-list", "cl-prog");
+    }
+    window.toggleCheck = (k, val) => {
+      checksMap[k] = val;
+      localStorage.setItem(STORAGE_CHECKS, JSON.stringify(checksMap));
+      renderChecks();
+    };
+
+    document.querySelectorAll("[data-tier]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeRent = Number(btn.dataset.tier);
+        document.querySelectorAll("[data-tier]").forEach(b => b.classList.toggle("active", b === btn));
+        renderAgents(); renderAds();
+        showToast("All pitches & ads switched to $" + activeRent.toLocaleString("en-US") + "/mo");
+      });
+    });
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + btn.dataset.tab));
+      });
+    });
+
+    document.querySelectorAll("[data-wave]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeWave = btn.dataset.wave;
+        document.querySelectorAll("[data-wave]").forEach(b => b.classList.toggle("active", b === btn));
+        renderAgents();
+      });
+    });
+
+    document.getElementById("agent-search").addEventListener("input", renderAgents);
+
+    document.getElementById("export-csv").addEventListener("click", () => {
+      const header = "wave,agent_name,brokerage,phone,email,har_url,status\n";
+      const rows = agents.map(a => [a.wave, a.name, a.brokerage, a.phone, a.email, a.har, statusMap[a.id] || "Pending"].map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n");
+      const blob = new Blob([header + rows], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url; link.download = "7101-wendemere-agent-outreach-progress.csv"; link.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported progress CSV!");
+    });
+
+    function updateCountdown() {
+      const deadline = new Date("2027-01-08T18:00:00-06:00");
+      const diff = deadline - new Date();
+      const days = Math.max(0, Math.floor(diff / 86400000));
+      const hrs = Math.max(0, Math.floor((diff % 86400000) / 3600000));
+      document.getElementById("countdown").textContent = diff > 0 ? `Jan 8 Deadline: ${days}d ${hrs}h left` : "Deadline Reached (Jan 8, 2027)";
+    }
+
+    renderAgents(); renderAds(); renderCalc(); renderChecks(); updateCountdown();
+    setInterval(updateCountdown, 60000);
+  </script>
+</body>
+</html>

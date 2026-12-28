@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FOR RENT / SE RENTA — 7101 Wendemere St Yard Sign & Window Poster</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #e5e7eb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    .toolbar {
+      max-width: 10.5in;
+      margin: 0 auto 12px;
+      padding: 10px 14px;
+      background: #111827;
+      color: #fff;
+      border-radius: 8px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .toolbar button {
+      background: #d97706;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toolbar button.step { background: #374151; }
+    .toolbar button.step.active { background: #059669; }
+    .sign {
+      width: 10.5in;
+      height: 7.9in;
+      margin: 0 auto;
+      background: #0f172a;
+      color: #ffffff;
+      border: 14px solid #fbbf24;
+      padding: 28px 34px;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .headline {
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 0.98;
+      color: #fbbf24;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .spanish {
+      font-size: 38px;
+      font-weight: 900;
+      color: #ffffff;
+      margin: 6px 0 14px;
+      letter-spacing: 0.04em;
+    }
+    .price {
+      display: inline-block;
+      background: #fbbf24;
+      color: #0f172a;
+      font-size: 56px;
+      font-weight: 900;
+      padding: 8px 22px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .special {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fef08a;
+      margin: 6px 0 14px;
+    }
+    .bullets {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .phone {
+      margin-top: 18px;
+      font-size: 36px;
+      font-weight: 900;
+      color: #34d399;
+      letter-spacing: 0.02em;
+    }
+    .qr-panel {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .qr-panel img {
+      width: 100%;
+      max-width: 285px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .qr-panel b {
+      display: block;
+      font-size: 22px;
+      margin-top: 10px;
+      font-weight: 900;
+    }
+    .qr-panel small {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 4px;
+    }
+    @media print {
+      @page { size: letter landscape; margin: 0.25in; }
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .sign { width: 100%; height: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>Sign Price:</strong></span>
+    <button class="step active" type="button" data-price="1295">$1,295</button>
+    <button class="step" type="button" data-price="1195">$1,195</button>
+    <button class="step" type="button" data-price="1150">$1,150</button>
+    <button type="button" onclick="window.print()" style="margin-left:auto;">Print Sign / Poster</button>
+  </div>
+
+  <main class="sign">
+    <div>
+      <h1 class="headline">FOR RENT</h1>
+      <div class="spanish">SE RENTA CASA · 3 RECÁMARAS</div>
+      <div class="price" id="sign-price">$1,295 / MO</div>
+      <div class="special">$300 OFF 1ST MONTH · SIGN BY JAN 8!</div>
+      <ul class="bullets">
+        <li>✓ 3 BED / 1 BATH · HUGE FENCED YARD · NO HOA</li>
+        <li>✓ CENTRAL A/C · FRIDGE &amp; GAS STOVE · W/D HOOKUPS</li>
+        <li>✓ VOUCHERS WELCOME · PETS CONSIDERED</li>
+        <li>✓ OPEN HOUSE SAT 1/2 &amp; SUN 1/3 · 11 AM – 2 PM</li>
+      </ul>
+      <div class="phone">CALL / TEXT: (832) 309-5129</div>
+    </div>
+    <div class="qr-panel">
+      <img src="./har-qr.svg" alt="Scan QR for HAR Listing">
+      <b>SCAN FOR PHOTOS &amp; APPLY</b>
+      <small>ESCANEA PARA FOTOS Y APLICAR</small>
+      <small>7101 Wendemere St · MLS #13949166</small>
+    </div>
+  </main>
+
+  <script>
+    const btns = document.querySelectorAll(".step");
+    const el = document.getElementById("sign-price");
+    btns.forEach(b => b.addEventListener("click", () => {
+      const n = Number(b.dataset.price);
+      el.textContent = "$" + n.toLocaleString("en-US") + " / MO";
+      btns.forEach(x => x.classList.toggle("active", x === b));
+    }));
+  </script>
+</body>
+</html>

@@ -1310,12 +1310,17 @@ h1 {
   }
 
   .title {
-    grid-template-columns: 1fr;
-    gap: .8rem;
+    flex-wrap: wrap;
+    gap: .6rem;
   }
 
   .title h2 {
-    font-size: 1.45rem;
+    font-size: 1.3rem;
+    white-space: normal;
+  }
+
+  .title-line {
+    display: none;
   }
 
   .cta {
@@ -1573,7 +1578,7 @@ const lightbox = `
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox-close" type="button">Close</button>
     <button class="lightbox-prev" type="button">Prev</button>
-    <img src="" alt="">
+    <img alt="">
     <p class="lightbox-caption" id="lightbox-caption"></p>
     <button class="lightbox-next" type="button">Next</button>
   </div>
@@ -1661,7 +1666,7 @@ const clientScript = `
 
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
-    lightboxImage.src = "";
+    lightboxImage.removeAttribute("src");
   }
 
   function movePhoto(direction) {
