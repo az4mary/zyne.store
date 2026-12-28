@@ -280,8 +280,8 @@ try {
   if ((agentJson.agents || []).length !== 38) {
     errors.push(`/${propertyRoute}/lease-up/agent-outreach-list.json expected 38 agents, found ${(agentJson.agents || []).length}`);
   }
-  if (emailReadyCount < 25) {
-    errors.push(`/${propertyRoute}/lease-up/agent-outreach-list.json expected >=25 verified emails, found ${emailReadyCount}`);
+  if (emailReadyCount < 36) {
+    errors.push(`/${propertyRoute}/lease-up/agent-outreach-list.json expected >=36 verified emails, found ${emailReadyCount}`);
   }
   if (agentJsonRaw.includes("$1,195") || agentJsonRaw.includes("$1,150")) {
     errors.push(`/${propertyRoute}/lease-up/agent-outreach-list.json must not expose future step-down rent tiers`);
