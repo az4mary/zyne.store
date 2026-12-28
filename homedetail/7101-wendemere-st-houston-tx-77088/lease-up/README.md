@@ -79,6 +79,7 @@ Updated with **live HAR.com & Rent.com audit and 35+ verified 77088 agent contac
 
 | File | Purpose |
 |---|---|
+| [handover.md](handover.md) | **Live Session Handover & Continuity Record:** verified commit SHAs, active IDs, locked live HAR facts, and exact post-compaction next actions |
 | [command-center.html](command-center.html) | **Interactive Browser App:** 1-click SMS/Call/Email launcher for all 38 verified 77088 agents, dynamic `$1,295 / $1,195 / $1,150` bilingual ad copier, 3-offer Vacancy ROI calculator & persistent checklists |
 | [flyer-printable.html](flyer-printable.html) | **1-Page Printable Bilingual Flyer (EN + ES):** Open in Chrome/Edge, pick price tier, hit Print — includes verified scannable QR code ([har-qr.svg](har-qr.svg)) |
 | [yard-sign-printable.html](yard-sign-printable.html) | **Printable High-Contrast `FOR RENT / SE RENTA` Sign/Poster** with large verified scannable QR code to HAR #11143299 |

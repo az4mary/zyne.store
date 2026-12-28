@@ -1,0 +1,61 @@
+# Live Session Handover & Continuity Record — 7101 Wendemere St Lease-Up
+
+- **Owner / Principal:** Architect (Owner)
+- **Active Agent:** Marcus Ellery — Leasing Strategy Lead
+- **Active Conversation ID:** `c17e9701-1191-4578-af37-f97968b68a77`
+- **Idle Browser Subagent ID:** `182fc480-b23e-4d3b-bb88-d08206fe9ebd` (HAR.com / Rent.com researcher — left idle at 0 token cost; reuse only for closely related HAR.com follow-ups)
+- **Last Sync:** Monday, December 28, 2026 (pre-compaction gate prior to controlled `/compact`)
+- **Goal Deadline:** Signed Texas residential lease (`TXR-2001` + mandatory 1947 `TXR-2006` Lead-Based Paint + `TXR-2015` Flood Notice) + good funds **on or before Friday, January 8, 2027, 6:00 PM CT** (move-in up to Feb 1, 2027).
+- **Status:** All agent-side research, live HAR audit, 38-agent outreach directory, interactive browser tools, verified QR flyers, and `zyne.store` funnel/mobile fixes are **complete, Playwright-verified, and pushed to `origin/main`**. Real-world lease execution awaits owner/team implementation.
+
+---
+
+## 1. Verified Git State (`origin/main`)
+
+| Commit SHA | Summary |
+|---|---|
+| `cfb6af4` | `[Marcus Ellery] Add 7101 Wendemere lease-up kit, 77088 agent directory, and fix rental page funnel` |
+| `98d999c` | `[Marcus Ellery] Add interactive command center, bilingual QR flyers, enriched emails, and fix mobile overflow` |
+| *(this commit)* | `[Marcus Ellery] Pre-compaction handover sync for 7101 Wendemere lease-up` |
+
+- **Clean-Tree Note:** `projects/zyne-homepage/src/render.js` had a pre-existing unrelated modification before this session began (`2 insertions, 2 deletions`); it was intentionally left untouched and unstaged. Zero temporary or scratch files remain in our workspace scope.
+
+---
+
+## 2. Canonical Durable Artifacts (Source of Truth on Disk)
+
+### Lease-Up Command Center (`homedetail/7101-wendemere-st-houston-tx-77088/lease-up/`)
+- `README.md` — 11-day calendar, root-cause diagnosis, checkpoints, full index
+- `command-center.html` — standalone browser app: 1-click SMS/Call/Email launcher for 38 verified 77088 agents, dynamic `$1,295/$1,195/$1,150` bilingual ad copier, 3-offer Vacancy ROI calculator, persistent checklists
+- `agent-outreach-directory.md` & `agent-outreach-list.csv` — 38 verified 77088 agents/brokerages (Waves 0–3) w/ direct phones, HAR URLs, showing/lease counts, enriched emails (`joni@htownrpm.com`, `wojciech@MANAGErenthouses.com`, `aqeel@aqeelvirk.com`, `Norberto@norbertopez.com`, `slandryrealty@gmail.com`, `vinh.ngo@vivihomes.net`), and TREC exclusivity guardrail
+- `pricing-analysis.md` — 17+ live Dec 28 HAR/Rent.com 77088 comps, ~$1,936/mo vacancy cost math, calibrated `$1,295` → `$1,195` (Mon Jan 4) → `$1,150` (Tue Jan 5) ladder, parallel HHA Tier D voucher track (`$1,792` gross standard → `$1,350–$1,450` target)
+- `listing-copy.md` — HAR public/agent remarks, Zillow, English + Spanish Facebook/Craigslist ads, AffordableHousing, Nextdoor, 25-photo shot list
+- `messages-to-send.md` — ready-to-send Owner Decision Memo, Shantel Landry Instructions, Contractor RFQ, Agent Bonus Blast, Past-Lead Re-Engagement
+- `make-ready-checklist.md` — photo-audited Dec 29–30 Group A (legal/safety/mailbox/window) & Group B (2 Bed-1 doors, collapsed fence panel, rear siding, bath vanity, utility drywall, soft floor spots) checklist
+- `distribution-playbook.md`, `lead-scripts.md`, `lead-tracker.csv` (template only — never commit real PII), `tenant-selection-criteria.md` (TX Prop. Code §92.3515, $50/adult), `open-house-flyer.md` (incl. 1947 closing compliance checklist)
+- `flyer-printable.html`, `yard-sign-printable.html`, `har-qr.svg` (ISO 18004 V5-M QR verified `RS_OK=true` → `https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299`)
+
+### `zyne.store` Site Fixes (`projects/zyne-homepage/`)
+- `src/data/properties.mjs` — single-source `priceAmount` (still `1495`, `promo: null` until HAR updates), Central A/C, A-rated Carver HS / B-rated Drew Academy, MLS #13949166; comment noting Shantel Landry mismatch vs. Carissa Weber
+- `scripts/generate-property-route.mjs` — fixed gallery order (`front.webp` = Hero & `og:image`), excluded `front-yard-mailbox-carport.png`, explicit room + AI/virtual-staging labels
+- `scripts/templates/template-rental.mjs` — CTAs routed to HAR #11143299, Central A/C, leasing table, lightbox captions, working Save/Share/Print, mobile `390px` overflow fix
+- `scripts/validate-generated-routes.mjs` — regression guards for HAR CTAs, `og:image=front.webp`, Central A/C, 9-photo gallery, single-source price/promo
+
+---
+
+## 3. Locked Facts (Live HAR Audit, Dec 28, 2026)
+
+- **Active MLS #13949166 Listing Agent:** **Shantel Landry** (`4.96/5`, `(832) 309-5129`, `slandryrealty@gmail.com`, `https://www.har.com/shantel-landry/agent_SCLandry`) at **BHGRE Gary Greene — The Woodlands** (`Exclusive Right to Sell/Lease`; office `281-367-3531`). Same-brokerage NW Houston co-host candidate: **Lucia Clark** (`(832) 492-6575`, BHGRE Gary Greene — Champions 77070, #1 on HAR 77088 showings).
+- **Live HAR Snapshot:** `$1,495/mo`, **210 DOM** (posted `2026-06-01`, stale `Date Available: 06/01/26`), copy-pasted *"new owner or investors personal touch"* sales text, only 7 dark photos (incl. water heater closet; photo #2 confirms white fridge, white gas stove, and red/orange real kitchen cabinets vs. `zyne.store`'s AI white kitchen), `$50` app fee, Central Electric A/C (>13 SEER), Central Gas Heat, Carver HS (**A**), Drew Academy (**B**).
+- **Key Comps Driving `$1,295` Launch:** `998 Glen Ave` (newly renovated 3/1 + fridge & W/D) sitting **49 days at `$1,350`**; `1894 Dolly Wright` (2021 3/2) at `$1,400`; `3201 McCrarey` (freshly made-ready 3/1 + fridge/range/DW) at `$1,450` (45 DOM); `832 Elkhart` (2023 3/2.5) leased at `$1,510`; `8606 Prairie View` (3/1 @ `$1,495`) at **514 DOM**.
+- **Verification Evidence:** All 6 `zyne-homepage` validators passed; Playwright E2E passed on desktop (`1440×900`) & mobile (`390×844`) across `zyne.store`, `command-center.html`, `flyer-printable.html`, and `yard-sign-printable.html` (0 errors, 0 broken images, 0px overflow); 36/36 markdown relative links valid.
+
+---
+
+## 4. Immediate Post-Compaction Next Actions
+
+1. **Await owner approvals** on Owner Decision Memo #1 (`$1,295/mo` launch, `$1,195`/`$1,150` step-downs, `$300` special, `$500` tenant-agent bonus, withdrawing repair-loan addendum, Dec 29–30 make-ready budget, and whether to switch `zyne.store`'s agent card from Carissa Weber to Shantel Landry).
+2. **Once HAR updates to `$1,295`:** Update `priceAmount: 1295`, `promo` banner, and (if approved) `agent` in `projects/zyne-homepage/src/data/properties.mjs`, rebuild/validate, commit & push.
+3. **Once Dec 29–30 window/mailbox/door repairs finish:** Update `docs/property-management/maintenance/repair-schedule.md` and `projects/zyne-homepage/src/data/repair-schedule-content.js` (removing 2029 dates) and swap in real Dec 30 daylight photos.
+4. **Track Checkpoints:** Wed Dec 30 (≥12 leads / ≥4 tours), **Checkpoint 1 Sun Jan 3 6 pm** (≥1 app OR ≥8 tours → else `$1,195` Mon Jan 4), **Checkpoint 2 Tue Jan 5 6 pm** (≥1 qualified app → else `$1,150`), **Fri Jan 8 6 pm** (signed lease + good funds).
+5. **Workspace Boundary Note (`AGENTS.md`):** Screenshot `C:\Users\murad\.gemini\antigravity\scratch\Screenshot 2026-12-28 102923.png` lies outside `e:\PROJECTS\GITHUB\az4mary\zyne.store` and was not read. Record exact token/quota numbers here if the user pastes them in chat or places a copy inside the repo.
