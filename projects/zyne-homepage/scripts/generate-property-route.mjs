@@ -1,4 +1,4 @@
-import { mkdir, readdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { properties, navItems } from "../src/data/properties.mjs";
 import { buildRentalPage } from "./templates/template-rental.mjs";
@@ -94,3 +94,22 @@ for (const prop of properties) {
 
   console.log(`Generated ${route}/index.html using '${prop.template}' template with ${photos.length} image(s)`);
 }
+
+// Publish unlisted (noindex) lease-up command center & AI-agent outreach feeds
+// from the canonical repo source so zyne.store serves them live without adding to sitemap.xml.
+const leaseUpSourceDir = join("..", "..", "homedetail", "7101-wendemere-st-houston-tx-77088", "lease-up");
+const leaseUpOutputDir = join("dist", "homedetail", "7101-wendemere-st-houston-tx-77088", "lease-up");
+const leaseUpPublishFiles = [
+  "command-center.html",
+  "agent-outreach-list.json",
+  "agent-outreach-list.csv",
+  "flyer-printable.html",
+  "yard-sign-printable.html",
+  "har-qr.svg"
+];
+
+await mkdir(leaseUpOutputDir, { recursive: true });
+for (const fileName of leaseUpPublishFiles) {
+  await copyFile(join(leaseUpSourceDir, fileName), join(leaseUpOutputDir, fileName));
+}
+console.log(`Published ${leaseUpPublishFiles.length} lease-up ops files to homedetail/7101-wendemere-st-houston-tx-77088/lease-up/`);

@@ -4,7 +4,7 @@
 - **Active Agent:** Marcus Ellery — Leasing Strategy Lead
 - **Active Conversation ID:** `c17e9701-1191-4578-af37-f97968b68a77`
 - **Idle Browser Subagent ID:** `182fc480-b23e-4d3b-bb88-d08206fe9ebd` (HAR.com / Rent.com researcher — left idle at 0 token cost; reuse only for closely related HAR.com follow-ups)
-- **Last Sync:** Monday, December 28, 2026 (post-compaction: switched `zyne.store` agent to Shantel Landry & fixed `command-center.html` desktop/`file://` button bugs)
+- **Last Sync:** Monday, December 28, 2026 (enriched 26 verified agent emails & published unlisted `noindex` Command Center + AI-Agent JSON/CSV feeds on live `zyne.store`)
 - **Goal Deadline:** Signed Texas residential lease (`TXR-2001` + mandatory 1947 `TXR-2006` Lead-Based Paint + `TXR-2015` Flood Notice) + good funds **on or before Friday, January 8, 2027, 6:00 PM CT** (move-in up to Feb 1, 2027).
 - **Status:** All agent-side research, live HAR audit, 38-agent outreach directory, interactive browser tools, verified QR flyers, and `zyne.store` funnel/mobile fixes are **complete, Playwright-verified, and pushed to `origin/main`**. Real-world lease execution awaits owner/team implementation.
 
@@ -17,7 +17,8 @@
 | `cfb6af4` | `[Marcus Ellery] Add 7101 Wendemere lease-up kit, 77088 agent directory, and fix rental page funnel` |
 | `98d999c` | `[Marcus Ellery] Add interactive command center, bilingual QR flyers, enriched emails, and fix mobile overflow` |
 | `43e7aea` | `[Marcus Ellery] Pre-compaction handover sync for 7101 Wendemere lease-up` |
-| *(this commit)* | `[Marcus Ellery] Switch zyne.store agent to Shantel Landry and fix command-center desktop actions` |
+| `3ef1daf` | `[Marcus Ellery] Switch zyne.store agent to Shantel Landry and fix command-center desktop actions` |
+| *(this commit)* | `[Marcus Ellery] Publish noindex command center and 26-email AI outreach JSON on zyne.store` |
 
 - **Clean-Tree Note:** `projects/zyne-homepage/src/render.js` had a pre-existing unrelated modification before this session began (`2 insertions, 2 deletions`); it was intentionally left untouched and unstaged. Zero temporary or scratch files remain in our workspace scope.
 
@@ -27,8 +28,8 @@
 
 ### Lease-Up Command Center (`homedetail/7101-wendemere-st-houston-tx-77088/lease-up/`)
 - `README.md` — 11-day calendar, root-cause diagnosis, checkpoints, full index
-- `command-center.html` — standalone browser app: fixed `file://` clipboard crash (`navigator.clipboard` guard + `execCommand` fallback), guarded `localStorage`, delegated event listeners, interactive Quick-Send modal with 1-click Copy Pitch / Copy Phone / WhatsApp Web / Gmail Compose / SMS / Call / HAR for 38 verified 77088 agents, dynamic `$1,295/$1,195/$1,150` bilingual ad copier, live 3-offer Vacancy ROI calculator, persistent checklists, and collapsible Quick-Start guide
-- `agent-outreach-directory.md` & `agent-outreach-list.csv` — 38 verified 77088 agents/brokerages (Waves 0–3) w/ direct phones, HAR URLs, showing/lease counts, enriched emails (`joni@htownrpm.com`, `wojciech@MANAGErenthouses.com`, `aqeel@aqeelvirk.com`, `Norberto@norbertopez.com`, `slandryrealty@gmail.com`, `vinh.ngo@vivihomes.net`), and TREC exclusivity guardrail
+- `command-center.html` — standalone & live-hosted (`noindex, nofollow`) browser app: 38 verified 77088 agents (**26 verified direct public emails**), `Has Verified Email (26)` filter, `Copy Filtered Emails`, `AI Agent JSON` link, Quick-Send modal (Copy Pitch / Copy Phone / WhatsApp Web / Gmail / SMS / Call / HAR), dynamic `$1,295/$1,195/$1,150` bilingual ad copier, live 3-offer Vacancy ROI calculator, persistent checklists, and Quick-Start guide
+- `agent-outreach-list.json` & `agent-outreach-list.csv` & `agent-outreach-directory.md` — 38 verified 77088 agents/brokerages (Waves 0–3) with **26 verified direct public emails** (2 Wave 0, 15 Wave 1, 3 Wave 2, 6 Wave 3), wave-tailored email subjects/bodies (zero future step-down leaks), and TREC exclusivity guardrails
 - `pricing-analysis.md` — 17+ live Dec 28 HAR/Rent.com 77088 comps, ~$1,936/mo vacancy cost math, calibrated `$1,295` → `$1,195` (Mon Jan 4) → `$1,150` (Tue Jan 5) ladder, parallel HHA Tier D voucher track (`$1,792` gross standard → `$1,350–$1,450` target)
 - `listing-copy.md` — HAR public/agent remarks, Zillow, English + Spanish Facebook/Craigslist ads, AffordableHousing, Nextdoor, 25-photo shot list
 - `messages-to-send.md` — ready-to-send Owner Decision Memo, Shantel Landry Instructions, Contractor RFQ, Agent Bonus Blast, Past-Lead Re-Engagement
@@ -45,6 +46,9 @@
 - **Live URLs (auto-deployed via `.github/workflows/zyne-homepage-pages.yml`):**
   - Rental: `https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/`
   - Buy/Investment: `https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/buy/`
+  - Command Center (unlisted, `noindex`): `https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/lease-up/command-center.html`
+  - AI-Agent Outreach Feed (JSON, 26 verified emails): `https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/lease-up/agent-outreach-list.json`
+  - Outreach CSV: `https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/lease-up/agent-outreach-list.csv`
 
 ---
 

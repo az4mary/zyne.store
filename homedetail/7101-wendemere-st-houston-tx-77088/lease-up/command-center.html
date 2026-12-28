@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0f19'/><text x='16' y='22' text-anchor='middle' font-size='18' fill='%23fcd34d'>W</text></svg>">
   <title>7101 Wendemere St — Lease-Up Command Center (Jan 8, 2027)</title>
   <style>
     :root {
@@ -461,6 +463,7 @@
         <button class="pill active" type="button" data-tier="1295">Step 1: $1,295</button>
         <button class="pill" type="button" data-tier="1195">Step 2: $1,195</button>
         <button class="pill" type="button" data-tier="1150">Step 3: $1,150</button>
+        <a class="pill" href="./agent-outreach-list.json" target="_blank" rel="noopener">AI Agent JSON (26 Emails)</a>
         <a class="pill" href="./flyer-printable.html" target="_blank" rel="noopener">Print Flyer + QR</a>
         <a class="pill" href="./yard-sign-printable.html" target="_blank" rel="noopener">Print Yard Sign</a>
         <div class="countdown" id="countdown">Deadline: Fri Jan 8, 2027</div>
@@ -515,8 +518,10 @@
         <button class="pill" type="button" data-wave="Wave 2">Wave 2: Comp / Sec 8 (5)</button>
         <button class="pill" type="button" data-wave="Wave 3">Wave 3: Leasing PM (10)</button>
         <button class="pill" type="button" data-wave="SPANISH">Spanish-Speaking</button>
-        <input type="text" id="agent-search" placeholder="Search name, brokerage, phone..." style="min-width:220px;">
-        <button class="btn gold" type="button" id="export-csv" style="margin-left:auto;">Export Progress CSV</button>
+        <button class="pill" type="button" data-wave="EMAIL">Has Verified Email (26)</button>
+        <input type="text" id="agent-search" placeholder="Search name, brokerage, phone, email..." style="min-width:220px;">
+        <button class="btn blue" type="button" id="copy-emails" style="margin-left:auto;">Copy Filtered Emails</button>
+        <button class="btn gold" type="button" id="export-csv">Export Progress CSV</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -613,44 +618,44 @@
       const checksMap = safeReadJson(STORAGE_CHECKS);
 
       const agents = [
-        {id:"w0-1",wave:"Wave 0",name:"Shantel Landry",brokerage:"BHGRE Gary Greene - The Woodlands",phone:"(832) 309-5129",email:"slandryrealty@gmail.com",har:"https://www.har.com/shantel-landry/agent_SCLandry",showings:"Active Listing Agent",leased:"4.96/5 (45)",tags:"Platinum · Active on HAR & zyne.store",notes:"Confirmed active listing agent on MLS #13949166 & zyne.store (Office: 281-367-3531)"},
-        {id:"w0-2",wave:"Wave 0",name:"Lucia Clark",brokerage:"BHGRE Gary Greene - Champions (77070)",phone:"(832) 492-6575",email:"",har:"https://www.har.com/lucia-clark/agent_luciac",showings:"32 (#1 77088)",leased:"131",tags:"Same Brokerage · Platinum",notes:"Ask Shantel to co-host Jan 2-3 open houses internally"},
+        {id:"w0-1",wave:"Wave 0",name:"Shantel Landry",brokerage:"BHGRE Gary Greene - The Woodlands",phone:"(832) 309-5129",email:"slandryrealty@gmail.com",har:"https://www.har.com/shantel-landry/agent_SCLandry",showings:"Active Listing Agent",leased:"4.96/5 (45)",tags:"Platinum · Active on HAR & zyne.store",notes:"Confirmed active listing agent on MLS #13949166 & zyne.store (Office: 281-367-3531 / laura.gee@garygreene.com)"},
+        {id:"w0-2",wave:"Wave 0",name:"Lucia Clark",brokerage:"BHGRE Gary Greene - Champions (77070)",phone:"(832) 492-6575",email:"lucia.clark@garygreene.com",har:"https://www.har.com/lucia-clark/agent_luciac",showings:"32 (#1 77088)",leased:"131",tags:"Same Brokerage · Platinum",notes:"Ask Shantel to co-host Jan 2-3 open houses internally"},
         {id:"w0-3",wave:"Wave 0",name:"Carissa Weber",brokerage:"BHGRE Gary Greene - Sugar Land",phone:"(346) 572-8706",email:"",har:"https://www.har.com/carissa-weber/agent_WEBERC",showings:"Prior Agent (Handed Over)",leased:"—",tags:"Same Brokerage · Platinum",notes:"Handed over listing to Shantel Landry (same brokerage); zyne.store now updated to Shantel"},
         {id:"w1-1",wave:"Wave 1",name:"Norberto Lopez",brokerage:"Keller Williams Signature",phone:"(281) 804-9906",email:"Norberto@norbertopez.com",har:"https://www.har.com/norberto-lopez/agent_lopeznor",showings:"189",leased:"162",tags:"Spanish · Platinum",notes:"Highest 77088 showing volume + bilingual Spanish"},
-        {id:"w1-2",wave:"Wave 1",name:"Jose Nieto",brokerage:"Nan & Company Properties (Heights)",phone:"(281) 258-5019",email:"",har:"https://www.har.com/jose-nieto/agent_jnieto",showings:"121",leased:"216",tags:"Spanish & English · Platinum",notes:"Active 77088 comp (834 Ellington St) + bilingual"},
-        {id:"w1-3",wave:"Wave 1",name:"Jimmy Franklin",brokerage:"eXp Realty LLC",phone:"(281) 949-6362",email:"",har:"https://www.har.com/jimmy-franklin/agent_franklin",showings:"183",leased:"1,123",tags:"Platinum",notes:"Massive 77088 showings & leases"},
+        {id:"w1-2",wave:"Wave 1",name:"Jose Nieto",brokerage:"Nan & Company Properties (Heights)",phone:"(281) 258-5019",email:"jose@nanproperties.com",har:"https://www.har.com/jose-nieto/agent_jnieto",showings:"121",leased:"216",tags:"Spanish & English · Platinum",notes:"Active 77088 comp (834 Ellington St) + bilingual"},
+        {id:"w1-3",wave:"Wave 1",name:"Jimmy Franklin",brokerage:"eXp Realty LLC",phone:"(281) 949-6362",email:"jimmy@thefranklinteam.com",har:"https://www.har.com/jimmy-franklin/agent_franklin",showings:"183",leased:"1,123",tags:"Platinum",notes:"Massive 77088 showings & leases"},
         {id:"w1-4",wave:"Wave 1",name:"Vinh Ngo",brokerage:"5th Stream Realty",phone:"(346) 344-3333",email:"vinh.ngo@vivihomes.net",har:"https://www.har.com/vinh-ngo/agent_vinhpxngo",showings:"177",leased:"173",tags:"Platinum",notes:"177 showings + 173 leases"},
-        {id:"w1-5",wave:"Wave 1",name:"Trace Brown",brokerage:"KSP (Heights 77008)",phone:"(713) 449-4633",email:"",har:"https://www.har.com/trace-brown/agent_traceb97",showings:"164",leased:"86",tags:"Platinum · 4.99/5",notes:"Nearby 77008 office + 164 showings"},
+        {id:"w1-5",wave:"Wave 1",name:"Trace Brown",brokerage:"KSP / Selling Houston Team (77008)",phone:"(713) 449-4633",email:"tracebrown@sellinghoustonteam.com",har:"https://www.har.com/trace-brown/agent_traceb97",showings:"164",leased:"86",tags:"Platinum · 4.99/5",notes:"Nearby 77008 office + 164 showings"},
         {id:"w1-6",wave:"Wave 1",name:"Aqeel Virk",brokerage:"Keller Williams Realty Southwest",phone:"(281) 984-4321",email:"aqeel@aqeelvirk.com",har:"https://www.har.com/aqeel-virk/agent_aqeel",showings:"143",leased:"183",tags:"Platinum · 4.98/5",notes:"Alt phone (713) 702-2070"},
-        {id:"w1-7",wave:"Wave 1",name:"Mayra Castro",brokerage:"Peak Real Estate (77009)",phone:"(713) 829-1733",email:"",har:"https://www.har.com/mayra-castro/agent_castromayra",showings:"105",leased:"7",tags:"Platinum",notes:"Nearby 77009 office + 105 showings"},
-        {id:"w1-8",wave:"Wave 1",name:"Hongmei Polk",brokerage:"Coldwell Banker Realty - Greater NW",phone:"(832) 390-8158",email:"",har:"https://www.har.com/hongmei-polk/agent_hongmei",showings:"101",leased:"81",tags:"Platinum",notes:"101 showings in 77088"},
-        {id:"w1-9",wave:"Wave 1",name:"Frank Marquez",brokerage:"Equity Real Estate (NW 77040)",phone:"(713) 480-4857",email:"",har:"https://www.har.com/frank-marquez/agent_fmarquez",showings:"44",leased:"46",tags:"Spanish · Platinum",notes:"Bilingual Spanish + NW Houston 77040"},
-        {id:"w1-10",wave:"Wave 1",name:"Deborah Bly",brokerage:"eXp Realty LLC",phone:"(281) 782-5313",email:"",har:"https://www.har.com/deborah-bly/agent_bly",showings:"73",leased:"1,073",tags:"Platinum · 4.83/5",notes:"High lease volume + 73 showings"},
-        {id:"w1-11",wave:"Wave 1",name:"Bruce Ham",brokerage:"Real Broker LLC",phone:"(832) 271-7001",email:"",har:"https://www.har.com/bruce-ham/agent_hamb",showings:"67",leased:"428",tags:"Platinum",notes:"428 leases + 67 showings"},
-        {id:"w1-12",wave:"Wave 1",name:"Brook Wilson",brokerage:"BMW Realty of Texas LLC",phone:"(346) 714-8666",email:"",har:"https://www.har.com/brook-wilson/agent_bwilrealtor",showings:"61",leased:"342",tags:"Platinum · 41 Active",notes:"High active rental inventory"},
-        {id:"w1-13",wave:"Wave 1",name:"Chalise Baker",brokerage:"HAR Active 77088 Agent",phone:"(713) 409-9930",email:"",har:"",showings:"58",leased:"76",tags:"Active 77088",notes:"58 showings in 77088"},
-        {id:"w1-14",wave:"Wave 1",name:"Jamie Ramos",brokerage:"HAR Active 77088 Agent",phone:"(832) 428-2160",email:"",har:"",showings:"49",leased:"87",tags:"Active 77088",notes:"49 showings + 87 leases"},
-        {id:"w1-15",wave:"Wave 1",name:"Itzel Osorio",brokerage:"HAR Active 77088 Agent",phone:"(832) 421-7018",email:"",har:"",showings:"45",leased:"—",tags:"Active 77088",notes:"45 showings in 77088"},
-        {id:"w1-16",wave:"Wave 1",name:"Jose Moreno",brokerage:"Nan & Company Properties (Heights)",phone:"(713) 277-4440",email:"",har:"https://www.har.com/jose-moreno/agent_jmmoreno",showings:"39",leased:"82",tags:"Platinum",notes:"Heights team w/ Jose Nieto"},
-        {id:"w1-17",wave:"Wave 1",name:"Kiesha Curtis",brokerage:"Realty Kings Properties",phone:"(832) 244-2342",email:"",har:"https://www.har.com/kiesha-curtis/agent_kiesha",showings:"39",leased:"93",tags:"Platinum · 4.98/5",notes:"High rating + 39 showings"},
-        {id:"w1-18",wave:"Wave 1",name:"Joshua Hill",brokerage:"HAR Active 77088 Agent",phone:"(713) 628-7956",email:"",har:"",showings:"38",leased:"133",tags:"Active 77088",notes:"133 leases + 38 showings"},
-        {id:"w1-19",wave:"Wave 1",name:"Jason Nguyen",brokerage:"HAR Active 77088 Agent",phone:"(713) 703-0217",email:"",har:"",showings:"35",leased:"82",tags:"Active 77088",notes:"82 leases + 35 showings"},
-        {id:"w1-20",wave:"Wave 1",name:"Andre Beraud",brokerage:"Brooks & Davis Real Estate",phone:"(832) 524-4526",email:"",har:"https://www.har.com/andre-beraud/agent_aberaud",showings:"26 Active",leased:"134",tags:"Local Houston",notes:"26 active rentals + 134 leases"},
-        {id:"w2-1",wave:"Wave 2",name:"Serena Zindler / Pro Plus",brokerage:"Pro Plus Realtors",phone:"(346) 406-5088",email:"",har:"https://www.har.com/homedetail/3201-mccrarey-dr-houston-tx-77088/7977825",showings:"Comp: 3201 McCrarey",leased:"HHA Sec 8",tags:"Section 8 Specialist",notes:"Active 77088 3/1 comp ($1,450) + HHA voucher specialist"},
+        {id:"w1-7",wave:"Wave 1",name:"Mayra Castro",brokerage:"Peak Real Estate (77009)",phone:"(713) 829-1733",email:"",har:"https://www.har.com/mayra-castro/agent_castromayra",showings:"105",leased:"7",tags:"Platinum",notes:"Nearby 77009 office + 105 showings (SMS / HAR form)"},
+        {id:"w1-8",wave:"Wave 1",name:"Hongmei Polk",brokerage:"Coldwell Banker Realty - Greater NW",phone:"(832) 390-8158",email:"hongmei.polk@cbunited.com",har:"https://www.har.com/hongmei-polk/agent_hongmei",showings:"101",leased:"81",tags:"Platinum",notes:"101 showings in 77088"},
+        {id:"w1-9",wave:"Wave 1",name:"Frank Marquez",brokerage:"Equity Real Estate (NW 77040)",phone:"(713) 480-4857",email:"",har:"https://www.har.com/frank-marquez/agent_fmarquez",showings:"44",leased:"46",tags:"Spanish · Platinum",notes:"Bilingual Spanish + NW Houston 77040 (SMS / HAR form)"},
+        {id:"w1-10",wave:"Wave 1",name:"Deborah Bly",brokerage:"eXp Realty LLC",phone:"(281) 782-5313",email:"Deb@AgentBly.com",har:"https://www.har.com/deborah-bly/agent_bly",showings:"73",leased:"1,073",tags:"Platinum · 4.83/5",notes:"High lease volume + 73 showings"},
+        {id:"w1-11",wave:"Wave 1",name:"Bruce Ham",brokerage:"Real Broker LLC",phone:"(832) 271-7001",email:"bruce.hhrg@gmail.com",har:"https://www.har.com/bruce-ham/agent_hamb",showings:"67",leased:"428",tags:"Platinum",notes:"428 leases + 67 showings"},
+        {id:"w1-12",wave:"Wave 1",name:"Brook Wilson",brokerage:"BMW Realty of Texas LLC",phone:"(346) 714-8666",email:"soldbybrookwilson@thebmwgroup.com",har:"https://www.har.com/brook-wilson/agent_bwilrealtor",showings:"61",leased:"342",tags:"Platinum · 41 Active",notes:"High active rental inventory"},
+        {id:"w1-13",wave:"Wave 1",name:"Chalise Baker",brokerage:"Coldwell Banker Realty",phone:"(713) 409-9930",email:"chalise.baker@cbunited.com",har:"",showings:"58",leased:"76",tags:"Active 77088",notes:"58 showings in 77088"},
+        {id:"w1-14",wave:"Wave 1",name:"Jamie Ramos",brokerage:"Bierman Realty / Wolfpack Realty",phone:"(832) 428-2160",email:"",har:"https://www.har.com/jamie-ramos/agent_jmeramos",showings:"49",leased:"87",tags:"Active 77088",notes:"49 showings + 87 leases (SMS / HAR form)"},
+        {id:"w1-15",wave:"Wave 1",name:"Itzel Osorio",brokerage:"Premier Haus Realty",phone:"(832) 421-7018",email:"itzel@premierhausrealty.com",har:"",showings:"45",leased:"—",tags:"Active 77088",notes:"45 showings in 77088"},
+        {id:"w1-16",wave:"Wave 1",name:"Jose Moreno",brokerage:"Nan & Company Properties (Heights)",phone:"(713) 277-4440",email:"jose.moreno@nanproperties.com",har:"https://www.har.com/jose-moreno/agent_jmmoreno",showings:"39",leased:"82",tags:"Platinum",notes:"Heights team w/ Jose Nieto"},
+        {id:"w1-17",wave:"Wave 1",name:"Kiesha Curtis",brokerage:"Realty Kings Properties",phone:"(832) 244-2342",email:"kiesha@realtykingsteam.com",har:"https://www.har.com/kiesha-curtis/agent_kiesha",showings:"39",leased:"93",tags:"Platinum · 4.98/5",notes:"High rating + 39 showings"},
+        {id:"w1-18",wave:"Wave 1",name:"Joshua Hill",brokerage:"HTX Group / Realty of America LLC",phone:"(713) 628-7956",email:"",har:"https://www.har.com/joshuahill/broker_joshhill",showings:"38",leased:"133",tags:"Active 77088",notes:"133 leases + 38 showings (SMS / HAR form)"},
+        {id:"w1-19",wave:"Wave 1",name:"Jason Nguyen",brokerage:"HAR Active 77088 Agent",phone:"(713) 703-0217",email:"",har:"",showings:"35",leased:"82",tags:"Active 77088",notes:"82 leases + 35 showings (SMS / Call)"},
+        {id:"w1-20",wave:"Wave 1",name:"Andre Beraud",brokerage:"Brooks & Davis Real Estate",phone:"(832) 524-4526",email:"andrejb@ytrteam.com",har:"https://www.har.com/andre-beraud/agent_aberaud",showings:"26 Active",leased:"134",tags:"Local Houston",notes:"26 active rentals + 134 leases"},
+        {id:"w2-1",wave:"Wave 2",name:"Serena Zindler / Pro Plus",brokerage:"Pro Plus Realtors",phone:"(346) 406-5088",email:"serena@proplusrealtors.com",har:"https://www.har.com/homedetail/3201-mccrarey-dr-houston-tx-77088/7977825",showings:"Comp: 3201 McCrarey",leased:"HHA Sec 8",tags:"Section 8 Specialist",notes:"Active 77088 3/1 comp ($1,450) + HHA voucher specialist"},
         {id:"w2-2",wave:"Wave 2",name:"Chet Polniazek",brokerage:"1st Texas Realty Services",phone:"(713) 231-1129",email:"",har:"https://www.har.com/chet-polniazek/agent_polniazc",showings:"95 Active",leased:"33",tags:"Platinum",notes:"Active 77088 3/1 comp (8606 Prairie View @ $1,495)"},
         {id:"w2-3",wave:"Wave 2",name:"Tami Peters",brokerage:"Peters Properties",phone:"",email:"",har:"https://www.har.com/homedetail/998-glen-ave-houston-tx-77088/9962682",showings:"Comp: 998 Glen",leased:"3/1 @ $1,350",tags:"Direct Comp Overflow",notes:"Ask for runner-up 3/1 applicants when 998 Glen leases"},
-        {id:"w2-4",wave:"Wave 2",name:"Khalimah McClure",brokerage:"Synmark Realty",phone:"",email:"",har:"https://www.har.com/homedetail/2155-twinbrooke-dr-houston-tx-77088/7773569",showings:"Comp: 2155 Twinbrooke",leased:"Section 8 OK",tags:"Section 8 Overflow",notes:"Taking 77088 3-bed voucher calls"},
-        {id:"w2-5",wave:"Wave 2",name:"Roland Rasos",brokerage:"KW Houston Central",phone:"",email:"",har:"https://www.har.com/homedetail/6510-grand-haven-dr-houston-tx-77088/8642478",showings:"Comp: 6510 Grand Haven",leased:"Section 8 OK",tags:"Section 8 Overflow",notes:"Taking 77088 3-bed voucher calls"},
+        {id:"w2-4",wave:"Wave 2",name:"Khalimah McClure",brokerage:"Synmark Realty",phone:"(832) 800-4909",email:"khalimah@synmarkrealty.com",har:"https://www.har.com/homedetail/2155-twinbrooke-dr-houston-tx-77088/7773569",showings:"Comp: 2155 Twinbrooke",leased:"Section 8 OK",tags:"Section 8 Overflow",notes:"Taking 77088 3-bed voucher calls"},
+        {id:"w2-5",wave:"Wave 2",name:"Roland Rasos",brokerage:"KW Houston Central",phone:"(713) 367-9748",email:"roland@communitywarriors.com",har:"https://www.har.com/homedetail/6510-grand-haven-dr-houston-tx-77088/8642478",showings:"Comp: 6510 Grand Haven",leased:"Section 8 OK",tags:"Section 8 Overflow",notes:"Taking 77088 3-bed voucher calls"},
         {id:"w3-1",wave:"Wave 3",name:"Dawn Madrid",brokerage:"Landlords of Texas LLC",phone:"(281) 982-1010",email:"",har:"https://www.har.com/dawn-madrid/agent_dmad4u",showings:"Comp: 8807 Lakeside",leased:"146",tags:"TRLS · Platinum",notes:"Texas Residential Leasing Specialist"},
         {id:"w3-2",wave:"Wave 3",name:"Wojciech Kic",brokerage:"MANAGErenthouses.com (77008)",phone:"(713) 528-5311",email:"wojciech@MANAGErenthouses.com",har:"https://www.har.com/wojciech-kic/agent_kicw",showings:"49",leased:"3,962",tags:"CPM · CCIM · Platinum",notes:"Heights office 15 min away; 3,962 leases"},
         {id:"w3-3",wave:"Wave 3",name:"Joni Wolfswinkel",brokerage:"Real Property Management Preferred (77070)",phone:"(281) 894-9111",email:"joni@htownrpm.com",har:"https://www.har.com/joni-wolfswinkel/agent_joniw",showings:"85 Active",leased:"4,384",tags:"#1 Lease Vol 77088",notes:"Just leased 832 Elkhart St A on Dec 16"},
-        {id:"w3-4",wave:"Wave 3",name:"Kettle & Oak Texas",brokerage:"Kettle & Oak Texas",phone:"(832) 501-1753",email:"",har:"",showings:"Greater Houston",leased:"Flat-Fee Sec 8",tags:"Section 8 / Flat-Fee PM",notes:"Flat-fee Section 8 & SFH tenant placement"},
+        {id:"w3-4",wave:"Wave 3",name:"Kettle & Oak Texas",brokerage:"Kettle & Oak Texas",phone:"(832) 501-1753",email:"gha@kettleandoak.com",har:"",showings:"Greater Houston",leased:"Flat-Fee Sec 8",tags:"Section 8 / Flat-Fee PM",notes:"Flat-fee Section 8 & SFH tenant placement"},
         {id:"w3-5",wave:"Wave 3",name:"Flat Fee Landlord",brokerage:"Flat Fee Landlord Houston",phone:"(281) 972-4566",email:"",har:"",showings:"NW Houston",leased:"Placement Only",tags:"Tenant Placement Only",notes:"Standalone flat-fee leasing option"},
         {id:"w3-6",wave:"Wave 3",name:"Zain Momin",brokerage:"Atlas Real Estate (77008)",phone:"(346) 418-8229",email:"",har:"https://www.har.com/zain-momin/agent_zainmomin",showings:"12",leased:"353",tags:"Platinum · 34 Active",notes:"Heights 77008 investor/rental specialist"},
-        {id:"w3-7",wave:"Wave 3",name:"Nola Lusk",brokerage:"A'Lon Realty Co.",phone:"(713) 551-2030",email:"",har:"https://www.har.com/nola-lusk/agent_nola",showings:"27",leased:"919",tags:"Platinum",notes:"919 leases + 27 showings in 77088"},
+        {id:"w3-7",wave:"Wave 3",name:"Nola Lusk",brokerage:"A'Lon Realty Co.",phone:"(713) 551-2030",email:"nola@alonrealty.com",har:"https://www.har.com/nola-lusk/agent_nola",showings:"27",leased:"919",tags:"Platinum",notes:"919 leases + 27 showings in 77088"},
         {id:"w3-8",wave:"Wave 3",name:"Tyrone Hamilton",brokerage:"Hamilton Properties",phone:"(713) 748-3502",email:"",har:"https://www.har.com/tyrone-hamilton/agent_hamiltot",showings:"4",leased:"357",tags:"Platinum",notes:"357 leases in Houston"},
-        {id:"w3-9",wave:"Wave 3",name:"Area Texas Realty",brokerage:"Area Texas Realty & Management",phone:"(713) 268-0799",email:"",har:"",showings:"Houston",leased:"Voucher-Friendly",tags:"Leasing & Voucher PM",notes:"Tenant placement & voucher experience"},
-        {id:"w3-10",wave:"Wave 3",name:"HCHA / HHA Housing Navigator",brokerage:"Official Housing Authority Landlord Line",phone:"(877) 428-8844",email:"",har:"",showings:"Free Landlord Listing",leased:"HHA: 713-260-0500",tags:"Official Voucher Line",notes:"List voucher-ready 3-bed house directly w/ navigators"}
+        {id:"w3-9",wave:"Wave 3",name:"Area Texas Realty",brokerage:"Area Texas Realty & Management",phone:"(713) 268-0799",email:"info@areatexas.com",har:"",showings:"Houston",leased:"Voucher-Friendly",tags:"Leasing & Voucher PM",notes:"Tenant placement & voucher experience (alt: Kevin@areatexas.com)"},
+        {id:"w3-10",wave:"Wave 3",name:"HCHA / HHA Housing Navigator",brokerage:"Official Housing Authority Landlord Line",phone:"(877) 428-8844",email:"info@housingforhouston.com",har:"",showings:"Free Landlord Listing",leased:"HHA: 713-260-0500",tags:"Official Voucher Line",notes:"HHA email (HCHA alt: hcha@hchatexas.org)"}
       ];
 
       const mrItems = [
@@ -784,15 +789,20 @@
         document.getElementById("kpi-pos").textContent = activeRent <= 1195 ? "Beats even 2-bed rentals in 77088!" : "#1 lowest 3-bed house in 77088";
       }
 
-      function renderAgents() {
+      function getFilteredAgents() {
         const q = (document.getElementById("agent-search").value || "").toLowerCase();
-        const tbody = document.getElementById("agents-tbody");
-        const filtered = agents.filter(a => {
+        return agents.filter(a => {
           if (activeWave === "SPANISH" && !a.tags.toLowerCase().includes("spanish")) return false;
-          else if (activeWave !== "ALL" && activeWave !== "SPANISH" && a.wave !== activeWave) return false;
-          if (q && !(a.name + " " + a.brokerage + " " + a.phone + " " + a.tags + " " + a.notes).toLowerCase().includes(q)) return false;
+          else if (activeWave === "EMAIL" && !a.email) return false;
+          else if (activeWave !== "ALL" && activeWave !== "SPANISH" && activeWave !== "EMAIL" && a.wave !== activeWave) return false;
+          if (q && !(a.name + " " + a.brokerage + " " + a.phone + " " + a.email + " " + a.tags + " " + a.notes).toLowerCase().includes(q)) return false;
           return true;
         });
+      }
+
+      function renderAgents() {
+        const tbody = document.getElementById("agents-tbody");
+        const filtered = getFilteredAgents();
 
         tbody.innerHTML = filtered.map(a => {
           const wCls = a.wave === "Wave 0" ? "b-w0" : a.wave === "Wave 1" ? "b-w1" : a.wave === "Wave 2" ? "b-w2" : "b-w3";
@@ -1108,6 +1118,15 @@
 
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && modalAgentId) closePitchModal();
+      });
+
+      document.getElementById("copy-emails").addEventListener("click", () => {
+        const emails = getFilteredAgents().map(a => a.email).filter(Boolean);
+        if (!emails.length) {
+          showToast("No verified emails in current filter.");
+          return;
+        }
+        copyText(emails.join(", "), `Copied ${emails.length} verified emails!`);
       });
 
       document.getElementById("export-csv").addEventListener("click", () => {

@@ -262,6 +262,39 @@ assertIncludes(buyDetail, buyRoute, [
   "/assets/catalog/agents/shantel-landry.svg"
 ]);
 
+const leaseUpDir = join("dist", propertyRoute, "lease-up");
+try {
+  const ccHtml = await readFile(join(leaseUpDir, "command-center.html"), "utf8");
+  assertIncludes(ccHtml, `${propertyRoute}/lease-up/command-center.html`, [
+    'content="noindex, nofollow"',
+    "Shantel Landry",
+    "agent-outreach-list.json",
+    "Copy Filtered Emails"
+  ]);
+  const agentJsonRaw = await readFile(join(leaseUpDir, "agent-outreach-list.json"), "utf8");
+  const agentJson = JSON.parse(agentJsonRaw);
+  const emailReadyCount = (agentJson.agents || []).filter((a) => a.email && !a.do_not_email).length;
+  if ((agentJson.agents || []).length !== 38) {
+    errors.push(`/${propertyRoute}/lease-up/agent-outreach-list.json expected 38 agents, found ${(agentJson.agents || []).length}`);
+  }
+  if (emailReadyCount < 25) {
+    errors.push(`/${propertyRoute}/lease-up/agent-outreach-list.json expected >=25 verified emails, found ${emailReadyCount}`);
+  }
+  if (agentJsonRaw.includes("$1,195") || agentJsonRaw.includes("$1,150")) {
+    errors.push(`/${propertyRoute}/lease-up/agent-outreach-list.json must not expose future step-down rent tiers`);
+  }
+  await access(join(leaseUpDir, "agent-outreach-list.csv"));
+  await access(join(leaseUpDir, "flyer-printable.html"));
+  await access(join(leaseUpDir, "yard-sign-printable.html"));
+  await access(join(leaseUpDir, "har-qr.svg"));
+  const sitemapXml = await readFile(join("dist", "sitemap.xml"), "utf8").catch(() => "");
+  if (sitemapXml.includes("lease-up")) {
+    errors.push("sitemap.xml must not index unlisted lease-up ops files");
+  }
+} catch (error) {
+  errors.push(`Lease-up ops bundle validation failed: ${error.message}`);
+}
+
 for (const product of catalogProducts) {
   const route = join("services", product.slug);
   const html = await assertFile(route);
