@@ -4,9 +4,9 @@
 - **Active Agent:** Marcus Ellery — Leasing Strategy Lead
 - **Active Conversation ID:** `c17e9701-1191-4578-af37-f97968b68a77`
 - **Idle Browser Subagent ID:** `182fc480-b23e-4d3b-bb88-d08206fe9ebd` (HAR.com / Rent.com researcher — left idle at 0 token cost; reuse only for closely related HAR.com follow-ups)
-- **Last Sync:** Monday, December 28, 2026 (upgraded Command Center into Live Activity Tracker & Single Source of Truth backed by `activity-state.json` + GitHub API real-time sync)
+- **Last Sync:** Monday, December 28, 2026, 5:33 PM CT (pre-compaction gate — synced live `activity-state.json @ 23abac6`)
 - **Goal Deadline:** Signed Texas residential lease (`TXR-2001` + mandatory 1947 `TXR-2006` Lead-Based Paint + `TXR-2015` Flood Notice) + good funds **on or before Friday, January 8, 2027, 6:00 PM CT** (move-in up to Feb 1, 2027).
-- **Status:** All agent-side research, live HAR audit, 38-agent outreach directory, interactive browser tools, verified QR flyers, and `zyne.store` funnel/mobile fixes are **complete, Playwright-verified, and pushed to `origin/main`**. Real-world lease execution awaits owner/team implementation.
+- **Live Execution Status (`activity-state.json @ 23abac6`):** Hybrid real-time sync is live & verified in production. **`1` Email Sent** (Wave 0), **`25` Queued** (awaiting HAR price drop from `$1,495` → `$1,295/mo`), **`1` Handed Over / Skip** (Carissa Weber), `0` Bounced, `0` Replies so far (`26` total logged events; `har_price_live_at_target: false`).
 
 ---
 
@@ -19,7 +19,9 @@
 | `43e7aea` | `[Marcus Ellery] Pre-compaction handover sync for 7101 Wendemere lease-up` |
 | `3ef1daf` | `[Marcus Ellery] Switch zyne.store agent to Shantel Landry and fix command-center desktop actions` |
 | `a487473` | `[Marcus Ellery] Publish noindex command center and 26-email AI outreach JSON on zyne.store` |
-| *(this commit)* | `[Marcus Ellery] Add real-time Activity Tracker, follow-up queue, and live GitHub sync to command center` |
+| `d661277` | `[Marcus Ellery] Add real-time Activity Tracker, follow-up queue, and live GitHub sync to command center` |
+| `23abac6` | `[Command Center] Update lease-up activity state (26 events) [skip ci]` (live user sync) |
+| *(this commit)* | `[Marcus Ellery] Pre-compaction handover sync (activity-state @ 23abac6)` |
 
 - **Clean-Tree Note:** `projects/zyne-homepage/src/render.js` had a pre-existing unrelated modification before this session began (`2 insertions, 2 deletions`); it was intentionally left untouched and unstaged. Zero temporary or scratch files remain in our workspace scope.
 
@@ -63,10 +65,9 @@
 
 ---
 
-## 4. Immediate Post-Compaction Next Actions
+## 4. Immediate Post-Compaction Next Actions (Goal Tracking to Jan 8, 2027)
 
-1. **Await owner approvals** on Owner Decision Memo #1 (`$1,295/mo` launch, `$1,195`/`$1,150` step-downs, `$300` special, `$500` tenant-agent bonus, withdrawing repair-loan addendum, Dec 29–30 make-ready budget, and stove/fridge confirmation).
-2. **Once HAR updates to `$1,295`:** Update `priceAmount: 1295` and `promo` banner in `projects/zyne-homepage/src/data/properties.mjs`, rebuild/validate, commit & push. (Listing agent is already updated to Shantel Landry; swap `shantel-landry.svg` for her real headshot once received.)
-3. **Once Dec 29–30 window/mailbox/door repairs finish:** Update `docs/property-management/maintenance/repair-schedule.md` and `projects/zyne-homepage/src/data/repair-schedule-content.js` (removing 2029 dates) and swap in real Dec 30 daylight photos.
-4. **Track Checkpoints:** Wed Dec 30 (≥12 leads / ≥4 tours), **Checkpoint 1 Sun Jan 3 6 pm** (≥1 app OR ≥8 tours → else `$1,195` Mon Jan 4), **Checkpoint 2 Tue Jan 5 6 pm** (≥1 qualified app → else `$1,150`), **Fri Jan 8 6 pm** (signed lease + good funds).
-5. **Workspace Boundary Note (`AGENTS.md`):** Screenshot `C:\Users\murad\.gemini\antigravity\scratch\Screenshot 2026-12-28 102923.png` lies outside `e:\PROJECTS\GITHUB\az4mary\zyne.store` and was not read. Record exact token/quota numbers here if the user pastes them in chat or places a copy inside the repo.
+1. **Track Shantel Landry reply & HAR MLS `#13949166` update:** Confirm owner approvals (`$1,295/mo` + `$300` special + `$500` tenant-agent bonus + withdraw repair-loan addendum + Dec 29–30 make-ready + fridge/stove confirmation) and wait for HAR to reflect `$1,295/mo`.
+2. **Release queued outreach (`25` verified emails + `11` SMS/HAR-only):** Once HAR shows `$1,295/mo`, update `projects/zyne-homepage/src/data/properties.mjs` (`priceAmount: 1295`, `promo` banner), rebuild/validate/push `zyne.store`, and track the 25 queued agent emails + replies/bounces live via `activity-state.json` (always `git fetch origin` / pull before local pushes so browser sync commits are preserved!).
+3. **Dec 29–30 Make-Ready & Photo Reshoot:** Once repairs complete, remove 2029 dates from `docs/property-management/maintenance/repair-schedule.md` & `projects/zyne-homepage/src/data/repair-schedule-content.js` and swap in real Dec 30 daylight photos (and Shantel's headshot once received).
+4. **Enforce Hard Checkpoints:** Wed Dec 30 (`>=12` leads / `>=4` tours) → **Checkpoint 1 Sun Jan 3 6 pm** (`>=1` app OR `>=8` tours → else `$1,195` Mon Jan 4) → **Checkpoint 2 Tue Jan 5 6 pm** (`>=1` qualified app → else `$1,150`) → **Fri Jan 8 6 pm** (signed `TXR-2001` + `TXR-2006` + `TXR-2015` + good funds).
