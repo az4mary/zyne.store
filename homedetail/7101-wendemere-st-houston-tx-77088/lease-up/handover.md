@@ -4,9 +4,9 @@
 - **Active Agent:** Marcus Ellery — Leasing Strategy Lead
 - **Active Conversation ID:** `c17e9701-1191-4578-af37-f97968b68a77`
 - **Idle Browser Subagent ID:** `182fc480-b23e-4d3b-bb88-d08206fe9ebd` (HAR.com / Rent.com researcher — left idle at 0 token cost; reuse only for closely related HAR.com follow-ups)
-- **Last Sync:** Monday, December 28, 2026, 6:25 PM CT (pre-compaction gate — synced `@ 3805324`; next task: mobile view)
+- **Last Sync:** Monday, December 28, 2026, 6:42 PM CT (mobile views optimized & verified for both Command Center and `zyne.store` listing page; synced with live `activity-state.json @ f0b1759`)
 - **Goal Deadline:** Signed Texas residential lease (`TXR-2001` + mandatory 1947 `TXR-2006` Lead-Based Paint + `TXR-2015` Flood Notice) + good funds **on or before Friday, January 8, 2027, 6:00 PM CT** (move-in up to Feb 1, 2027).
-- **Live Execution Status (`activity-state.json @ 23abac6`):** Hybrid real-time sync is live & verified in production. **`1` Email Sent** (Wave 0), **`25` Queued** (Gmail drafts saved; awaiting HAR price drop from `$1,495` → `$1,295/mo`), **`10` Newly Enriched Verified Emails Pending Draft/Send**, **`1` SMS/HAR-Only** (Mayra Castro, `w1-7`), **`1` Handed Over / Skip** (Carissa Weber), `0` Bounced, `0` Replies so far (`26` total logged events; `har_price_live_at_target: false`).
+- **Live Execution Status (`activity-state.json @ f0b1759`):** Hybrid real-time sync is live & verified in production. **`1` Email Sent** (Shantel Landry, Wave 0), **`35` Queued** (all 35 remaining verified-email agents queued in Gmail drafts; awaiting HAR price drop from `$1,495` → `$1,295/mo`), **`1` SMS/HAR-Only** (Mayra Castro, `w1-7`), **`1` Handed Over / Skip** (Carissa Weber, `w0-3`), `0` Bounced, `0` Replies so far (`36` total logged events; `har_price_live_at_target: false`).
 
 ---
 
@@ -23,7 +23,9 @@
 | `23abac6` | `[Command Center] Update lease-up activity state (26 events) [skip ci]` (live user sync) |
 | `32bf74f` | `[Marcus Ellery] Pre-compaction handover sync (activity-state @ 23abac6)` |
 | `3805324` | `[Marcus Ellery] Enrich 10 verified agent emails and Tami Peters phone (36/37 active email-ready)` |
-| *(this commit)* | `[Marcus Ellery] Pre-compaction handover sync (mobile view next)` |
+| `e9a94b8` | `[Marcus Ellery] Pre-compaction handover sync (mobile view next)` |
+| `f0b1759` | `[Command Center] Update lease-up activity state (36 events) [skip ci]` (live user sync — all 35 queued + 1 sent) |
+| *(this commit)* | `[Marcus Ellery] Optimize mobile views for Command Center and zyne.store rental listing` |
 
 - **Clean-Tree Note:** `projects/zyne-homepage/src/render.js` had a pre-existing unrelated modification before this session began (`2 insertions, 2 deletions`); it was intentionally left untouched and unstaged. Zero temporary or scratch files remain in our workspace scope.
 
@@ -46,7 +48,7 @@
 - `src/data/properties.mjs` & `src/data/buy-page-content.js` — single-source `priceAmount` (still `1495`, `promo: null` until HAR updates), Central A/C, A-rated Carver HS / B-rated Drew Academy, MLS #13949166; listing agent switched from Carissa Weber to **Shantel Landry** (`PLATINUM`, BHGRE Gary Greene – The Woodlands, `(832) 309-5129`, `https://www.har.com/shantel-landry/agent_SCLandry`, `/assets/catalog/agents/shantel-landry.svg`) across rental, buy, and investment routes
 - `public/assets/catalog/agents/shantel-landry.svg` — gold-framed ZYNE `SL` monogram placeholder avatar (ready to swap when Shantel sends her headshot)
 - `scripts/generate-property-route.mjs` & `scripts/generate-buy-route.mjs` — fixed gallery order (`front.webp` = Hero & `og:image`), excluded `front-yard-mailbox-carport.png`, explicit room + AI/virtual-staging labels, updated buy-route agent/phone to Shantel Landry `(832) 309-5129`
-- `scripts/templates/template-rental.mjs`, `scripts/templates/template-investment.mjs`, `scripts/templates/buy/property-panel.mjs` — CTAs routed to HAR #11143299, Shantel Landry phone & HAR profile, Central A/C, leasing table, lightbox captions, working Save/Share/Print, mobile `390px` overflow fix
+- `scripts/templates/template-rental.mjs`, `scripts/templates/template-investment.mjs`, `scripts/templates/buy/property-panel.mjs` — CTAs routed to HAR #11143299, Shantel Landry phone & HAR profile, Central A/C, leasing table, lightbox captions + mobile touch-swipe, working Save/Share/Print, mobile-optimized above-the-fold gallery/summary order, 2×2 mobile metrics/stats, sticky mobile Call Agent / Schedule Tour bar, and `40px+` touch targets (`390×844` & `375×812` verified)
 - `scripts/validate-generated-routes.mjs` — regression guards for Shantel Landry (blocking Carissa Weber regressions), HAR CTAs, `og:image=front.webp`, Central A/C, 9-photo gallery, single-source price/promo
 - **Live URLs (auto-deployed via `.github/workflows/zyne-homepage-pages.yml`):**
   - Rental: `https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/`
@@ -63,14 +65,13 @@
 - **Active MLS #13949166 Listing Agent:** **Shantel Landry** (`4.96/5`, `(832) 309-5129`, `slandryrealty@gmail.com`, `https://www.har.com/shantel-landry/agent_SCLandry`) at **BHGRE Gary Greene — The Woodlands** (`Exclusive Right to Sell/Lease`; office `281-367-3531`). Same-brokerage NW Houston co-host candidate: **Lucia Clark** (`(832) 492-6575`, BHGRE Gary Greene — Champions 77070, #1 on HAR 77088 showings).
 - **Live HAR Snapshot:** `$1,495/mo`, **210 DOM** (posted `2026-06-01`, stale `Date Available: 06/01/26`), copy-pasted *"new owner or investors personal touch"* sales text, only 7 dark photos (incl. water heater closet; photo #2 confirms white fridge, white gas stove, and red/orange real kitchen cabinets vs. `zyne.store`'s AI white kitchen), `$50` app fee, Central Electric A/C (>13 SEER), Central Gas Heat, Carver HS (**A**), Drew Academy (**B**).
 - **Key Comps Driving `$1,295` Launch:** `998 Glen Ave` (newly renovated 3/1 + fridge & W/D) sitting **49 days at `$1,350`**; `1894 Dolly Wright` (2021 3/2) at `$1,400`; `3201 McCrarey` (freshly made-ready 3/1 + fridge/range/DW) at `$1,450` (45 DOM); `832 Elkhart` (2023 3/2.5) leased at `$1,510`; `8606 Prairie View` (3/1 @ `$1,495`) at **514 DOM**.
-- **Verification Evidence:** All 6 `zyne-homepage` validators passed; Playwright E2E passed on desktop (`1440×900`) & mobile (`390×844`) across `zyne.store`, `command-center.html`, `flyer-printable.html`, and `yard-sign-printable.html` (0 errors, 0 broken images, 0px overflow); 36/36 markdown relative links valid.
+- **Verification Evidence:** All 6 `zyne-homepage` validators passed; Playwright E2E passed on desktop (`1440×900`) & mobile (`390×844`, `375×812`) across `zyne.store` rental/buy pages and `command-center.html` (0 errors, 0 broken images, 0px doc & table overflow, mobile cards + sticky tabs + sticky mobile CTA bar + modals + lightbox verified).
 
 ---
 
-## 4. Immediate Post-Compaction Next Actions (Goal Tracking to Jan 8, 2027)
+## 4. Immediate Next Actions (Goal Tracking to Jan 8, 2027)
 
-1. **NEXT PRIORITY — Mobile View Audit & Optimization:** Inspect and upgrade the mobile responsive layout (e.g., `command-center.html` mobile card/table view, sticky header/sync bar, modals, & touch targets, and/or `zyne.store` rental/buy mobile views — clarify target with user if unspecified, then verify at `390×844` / `375×812` in Playwright with 0px overflow & 0 errors).
-2. **Track Shantel Landry reply & HAR MLS `#13949166` update:** Confirm owner approvals (`$1,295/mo` + `$300` special + `$500` tenant-agent bonus + withdraw repair-loan addendum + Dec 29–30 make-ready + fridge/stove confirmation) and wait for HAR to reflect `$1,295/mo`.
-3. **Release queued outreach (`35` Wave 0–3 verified emails + `1` SMS/HAR-only Mayra Castro):** Draft the 10 newly enriched emails in Gmail alongside the 25 already queued; once HAR shows `$1,295/mo`, update `projects/zyne-homepage/src/data/properties.mjs` (`priceAmount: 1295`, `promo` banner), rebuild/validate/push `zyne.store`, and track all 35 agent emails + replies/bounces live via `activity-state.json` (always `git fetch origin` / pull before local pushes so browser sync commits are preserved!).
-4. **Dec 29–30 Make-Ready & Photo Reshoot:** Once repairs complete, remove 2029 dates from `docs/property-management/maintenance/repair-schedule.md` & `projects/zyne-homepage/src/data/repair-schedule-content.js` and swap in real Dec 30 daylight photos (and Shantel's headshot once received).
-5. **Enforce Hard Checkpoints:** Wed Dec 30 (`>=12` leads / `>=4` tours) → **Checkpoint 1 Sun Jan 3 6 pm** (`>=1` app OR `>=8` tours → else `$1,195` Mon Jan 4) → **Checkpoint 2 Tue Jan 5 6 pm** (`>=1` qualified app → else `$1,150`) → **Fri Jan 8 6 pm** (signed `TXR-2001` + `TXR-2006` + `TXR-2015` + good funds).
+1. **Track Shantel Landry reply & HAR MLS `#13949166` update:** Confirm owner approvals (`$1,295/mo` + `$300` special + `$500` tenant-agent bonus + withdraw repair-loan addendum + Dec 29–30 make-ready + fridge/stove confirmation) and wait for HAR to reflect `$1,295/mo`.
+2. **Release queued outreach (`35` Wave 0–3 verified emails + `1` SMS/HAR-only Mayra Castro):** All 35 verified-email agents are already queued (`f0b1759`). Once HAR shows `$1,295/mo`, update `projects/zyne-homepage/src/data/properties.mjs` (`priceAmount: 1295`, `promo` banner), rebuild/validate/push `zyne.store`, release the 35 queued Gmail drafts + Mayra Castro (`w1-7`) SMS/HAR note, and track replies/bounces/tours live via `activity-state.json` (always `git fetch origin` / pull before local pushes so browser sync commits are preserved!).
+3. **Dec 29–30 Make-Ready & Photo Reshoot:** Once repairs complete, remove 2029 dates from `docs/property-management/maintenance/repair-schedule.md` & `projects/zyne-homepage/src/data/repair-schedule-content.js` and swap in real Dec 30 daylight photos (and Shantel's headshot once received).
+4. **Enforce Hard Checkpoints:** Wed Dec 30 (`>=12` leads / `>=4` tours) → **Checkpoint 1 Sun Jan 3 6 pm** (`>=1` app OR `>=8` tours → else `$1,195` Mon Jan 4) → **Checkpoint 2 Tue Jan 5 6 pm** (`>=1` qualified app → else `$1,150`) → **Fri Jan 8 6 pm** (signed `TXR-2001` + `TXR-2006` + `TXR-2015` + good funds).

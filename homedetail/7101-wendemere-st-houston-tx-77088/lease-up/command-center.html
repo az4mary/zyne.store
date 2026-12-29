@@ -519,7 +519,406 @@
       display: none;
       z-index: 95;
     }
-    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .wave-chips, .filter-actions {
+      display: contents;
+    }
+    .phone-link {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .phone-link:hover {
+      color: var(--gold2);
+      text-decoration: underline;
+    }
+    .email-text {
+      color: var(--blue);
+      word-break: break-word;
+    }
+    .btn, .pill, .tab-btn {
+      touch-action: manipulation;
+    }
+    @media (max-width: 860px) {
+      header {
+        position: static;
+        padding: 10px 12px;
+      }
+      .header-inner {
+        gap: 8px;
+      }
+      .brand {
+        width: 100%;
+      }
+      .brand h1 {
+        font-size: 15.5px;
+        line-height: 1.25;
+      }
+      .brand small {
+        display: block;
+        margin-top: 3px;
+        font-size: 11.5px;
+        line-height: 1.4;
+      }
+      .controls {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        gap: 6px;
+      }
+      .controls::-webkit-scrollbar,
+      .tabs::-webkit-scrollbar,
+      .wave-chips::-webkit-scrollbar {
+        display: none;
+      }
+      .controls .pill,
+      .controls .countdown {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 11px;
+      }
+      .sync-bar {
+        padding: 9px 12px;
+      }
+      .sync-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .sync-left {
+        gap: 6px;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .sync-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+      }
+      .sync-actions .btn {
+        min-height: 40px;
+        justify-content: center;
+        text-align: center;
+        padding: 7px 8px;
+        font-size: 12px;
+      }
+      .sync-actions select {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-height: 40px;
+        font-size: 16px;
+      }
+      .wrap {
+        padding: 12px 12px 48px;
+      }
+      .howto {
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      .howto summary {
+        font-size: 12.5px;
+        line-height: 1.35;
+      }
+      .howto summary::after {
+        flex-shrink: 0;
+        content: "Toggle";
+      }
+      .howto-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .kpi {
+        padding: 10px 11px;
+      }
+      .kpi small {
+        font-size: 10px;
+        letter-spacing: 0.05em;
+      }
+      .kpi b {
+        font-size: 18px;
+      }
+      .kpi > span {
+        display: block;
+        font-size: 11px;
+        line-height: 1.3;
+        margin-top: 2px;
+      }
+      .tabs {
+        position: sticky;
+        top: 0;
+        z-index: 25;
+        background: rgba(11, 15, 25, 0.96);
+        backdrop-filter: blur(8px);
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin: 0 -12px 12px;
+        padding: 8px 12px;
+        gap: 6px;
+        max-width: 100vw;
+      }
+      .tab-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+      .filter-bar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
+      }
+      .wave-chips {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+      .wave-chips .pill {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 11px;
+      }
+      #agent-search {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+      }
+      .filter-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+      .filter-actions #copy-emails {
+        grid-column: 1 / -1;
+        margin-left: 0 !important;
+      }
+      .filter-actions .btn {
+        min-height: 40px;
+        justify-content: center;
+        width: 100%;
+      }
+      tbody tr, .card, .queue-item {
+        scroll-margin-top: 72px;
+      }
+      /* Convert 6-column Agent Table into zero-overflow mobile cards */
+      .table-wrap {
+        background: transparent;
+        border: none;
+        overflow: visible;
+      }
+      table, tbody {
+        display: block;
+        width: 100%;
+      }
+      thead {
+        display: none;
+      }
+      tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 10px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+      tbody td {
+        display: block;
+        border: none;
+        padding: 0;
+        min-width: 0;
+      }
+      tbody td.col-agent {
+        grid-column: 1 / 2;
+        grid-row: 1;
+      }
+      tbody td.col-agent strong {
+        font-size: 15px;
+      }
+      tbody td.col-wave {
+        grid-column: 2 / 3;
+        grid-row: 1;
+        text-align: right;
+        align-self: start;
+      }
+      tbody td.col-contact {
+        grid-column: 1 / -1;
+        background: #0f1626;
+        border: 1px solid rgba(42, 55, 84, 0.75);
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+      tbody td.col-contact .phone-link {
+        display: inline-block;
+        padding: 2px 0;
+        font-size: 14px;
+      }
+      tbody td.col-status {
+        grid-column: 1 / -1;
+        line-height: 1.45;
+      }
+      tbody td.col-actions {
+        grid-column: 1 / -1;
+      }
+      tbody td.col-actions .act-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      tbody td.col-actions .btn {
+        min-height: 40px;
+        justify-content: center;
+        padding: 7px 10px;
+        font-size: 12.5px;
+      }
+      tbody td.col-update {
+        grid-column: 1 / -1;
+        padding-top: 8px;
+        border-top: 1px solid rgba(42, 55, 84, 0.7);
+      }
+      tbody td.col-update::before {
+        content: "Quick Status Update";
+        display: block;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 5px;
+        font-weight: 700;
+      }
+      tbody td.col-update select {
+        width: 100%;
+        min-height: 42px;
+        font-size: 16px;
+      }
+      .grid-2, .grid-3, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      input[type="text"],
+      input[type="password"],
+      input[type="number"],
+      input[type="date"],
+      input[type="datetime-local"],
+      select,
+      textarea {
+        font-size: 16px;
+        min-height: 42px;
+      }
+      textarea.ad-box {
+        font-size: 13.5px;
+      }
+      .card {
+        padding: 13px 12px;
+      }
+      .card h3 {
+        flex-wrap: wrap;
+        font-size: 14.5px;
+      }
+      .timeline {
+        max-height: none;
+        overflow-y: visible;
+      }
+      .queue-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .queue-item .act-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .queue-item .btn {
+        min-height: 40px;
+        justify-content: center;
+      }
+      .field {
+        flex-wrap: wrap;
+      }
+      .field input {
+        width: 150px;
+      }
+      .check-item {
+        padding: 10px 0;
+        gap: 11px;
+        font-size: 13.5px;
+      }
+      .check-item input {
+        width: 20px;
+        height: 20px;
+        margin-top: 1px;
+        flex-shrink: 0;
+        transform: none;
+      }
+      .modal-backdrop {
+        padding: 8px;
+        align-items: flex-end;
+      }
+      .modal {
+        max-height: 92dvh;
+        border-radius: 14px 14px 10px 10px;
+        padding: 14px 14px calc(16px + env(safe-area-inset-bottom));
+      }
+      .modal-head h2 {
+        font-size: 16px;
+      }
+      .modal-head .btn {
+        min-height: 40px;
+        flex-shrink: 0;
+      }
+      .modal-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .modal-actions .btn {
+        min-height: 42px;
+        justify-content: center;
+      }
+      .modal-status-row {
+        gap: 6px;
+      }
+      .modal-status-row .pill {
+        min-height: 36px;
+        padding: 6px 10px;
+      }
+      .toast {
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -554,7 +953,7 @@
         <strong id="sync-label">Single Source of Truth: Local + Live activity-state.json</strong>
         <span id="sync-detail" style="color:var(--muted);">Ready</span>
       </div>
-      <div class="act-group">
+      <div class="act-group sync-actions">
         <button class="btn" type="button" id="btn-refresh-live">Refresh Live State</button>
         <button class="btn primary" type="button" id="btn-push-live">Push Changes Live</button>
         <button class="btn blue" type="button" id="btn-import-ai">Import AI Update JSON</button>
@@ -612,18 +1011,22 @@
     <!-- TAB 1: AGENTS -->
     <section class="panel active" id="tab-agents">
       <div class="filter-bar">
-        <button class="pill active" type="button" data-wave="ALL">All (38)</button>
-        <button class="pill" type="button" data-wave="Wave 0">Wave 0 (3)</button>
-        <button class="pill" type="button" data-wave="Wave 1">Wave 1 (20)</button>
-        <button class="pill" type="button" data-wave="Wave 2">Wave 2 (5)</button>
-        <button class="pill" type="button" data-wave="Wave 3">Wave 3 (10)</button>
-        <button class="pill" type="button" data-wave="EMAIL">Verified Email (36)</button>
-        <button class="pill" type="button" data-wave="ATTENTION">Needs Attention</button>
-        <button class="pill" type="button" data-wave="SPANISH">Spanish</button>
+        <div class="wave-chips">
+          <button class="pill active" type="button" data-wave="ALL">All (38)</button>
+          <button class="pill" type="button" data-wave="Wave 0">Wave 0 (3)</button>
+          <button class="pill" type="button" data-wave="Wave 1">Wave 1 (20)</button>
+          <button class="pill" type="button" data-wave="Wave 2">Wave 2 (5)</button>
+          <button class="pill" type="button" data-wave="Wave 3">Wave 3 (10)</button>
+          <button class="pill" type="button" data-wave="EMAIL">Verified Email (36)</button>
+          <button class="pill" type="button" data-wave="ATTENTION">Needs Attention</button>
+          <button class="pill" type="button" data-wave="SPANISH">Spanish</button>
+        </div>
         <input type="text" id="agent-search" placeholder="Search name, email, status, note..." style="min-width:210px;">
-        <button class="btn blue" type="button" id="copy-emails" style="margin-left:auto;">Copy Filtered Emails</button>
-        <button class="btn gold" type="button" id="export-csv">Export CSV</button>
-        <button class="btn" type="button" id="export-state-json">Export State JSON</button>
+        <div class="filter-actions">
+          <button class="btn blue" type="button" id="copy-emails" style="margin-left:auto;">Copy Filtered Emails</button>
+          <button class="btn gold" type="button" id="export-csv">Export CSV</button>
+          <button class="btn" type="button" id="export-state-json">Export State JSON</button>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
@@ -1383,24 +1786,24 @@
           const gmailHref = a.email ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(a.email)}&su=${encodeURIComponent(buildSubject())}&body=${encodeURIComponent(pitch)}` : "";
           return `
             <tr>
-              <td><span class="badge ${wCls}">${escapeHtml(a.wave)}</span>${isEs ? '<br><span class="badge b-es" style="margin-top:4px;">ES</span>' : ""}</td>
-              <td>
+              <td class="col-wave"><span class="badge ${wCls}">${escapeHtml(a.wave)}</span>${isEs ? '<br><span class="badge b-es" style="margin-top:4px;">ES</span>' : ""}</td>
+              <td class="col-agent">
                 <strong>${escapeHtml(a.name)}</strong><br>
                 <small style="color:var(--muted)">${escapeHtml(a.brokerage)}</small><br>
                 <small style="color:var(--gold2)">${escapeHtml(a.showings)} · Leased: ${escapeHtml(a.leased)}</small>
               </td>
-              <td>
-                ${a.phone ? `<strong>${escapeHtml(a.phone)}</strong>` : '<span style="color:var(--muted)">Via HAR</span>'}
-                ${a.email ? `<br><small style="color:var(--blue)">${escapeHtml(a.email)}</small>` : '<br><small style="color:var(--muted)">No public email (SMS/HAR)</small>'}
+              <td class="col-contact">
+                ${a.phone ? `<a class="phone-link" href="tel:+1${dig}" data-mark-status="Called" data-mark-channel="Call" data-agent-id="${a.id}">${escapeHtml(a.phone)}</a>` : '<span style="color:var(--muted)">Via HAR</span>'}
+                ${a.email ? `<br><small class="email-text">${escapeHtml(a.email)}</small>` : '<br><small style="color:var(--muted)">No public email (SMS/HAR)</small>'}
               </td>
-              <td>
+              <td class="col-status">
                 <span class="st-pill ${statusClass(rec.status)}">${escapeHtml(rec.status)}</span>
                 ${rec.last_contact_at ? `<br><small style="color:var(--muted)">${escapeHtml(rec.last_channel || "Log")} · ${escapeHtml(formatShortTime(rec.last_contact_at))}</small>` : ""}
                 ${rec.error_detail ? `<br><small style="color:var(--red)">Error: ${escapeHtml(rec.error_detail)}</small>` : ""}
                 ${rec.next_followup_at ? `<br><small style="color:var(--orange)">Follow-up: ${escapeHtml(formatShortTime(rec.next_followup_at))}</small>` : ""}
                 ${rec.note ? `<br><small style="color:#cbd5e1">${escapeHtml(rec.note.slice(0, 90))}</small>` : ""}
               </td>
-              <td>
+              <td class="col-actions">
                 <div class="act-group">
                   <button class="btn primary" type="button" data-action="open-modal" data-agent-id="${a.id}">Send / Pitch</button>
                   <button class="btn gold" type="button" data-action="copy-pitch" data-agent-id="${a.id}">Copy</button>
@@ -1410,7 +1813,7 @@
                   <button class="btn" type="button" data-action="quick-log" data-agent-id="${a.id}">+ Log</button>
                 </div>
               </td>
-              <td>
+              <td class="col-update">
                 <select data-status-id="${a.id}">
                   ${STATUS_OPTS.map(opt => `<option value="${opt}" ${rec.status === opt ? "selected" : ""}>${opt}</option>`).join("")}
                 </select>
