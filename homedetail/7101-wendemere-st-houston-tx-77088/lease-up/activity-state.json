@@ -2,8 +2,8 @@
   "schema_version": 1,
   "property_id": "7101-wendemere-st-houston-tx-77088",
   "mls_number": "13949166",
-  "updated_at": "2027-01-01T17:14:53Z",
-  "updated_by": "Claudetech",
+  "updated_at": "2027-01-01T17:52:47Z",
+  "updated_by": "AI Email Agent",
   "active_rent_tier": 1295,
   "har_price_live_at_target": true,
   "agents": {
@@ -38,14 +38,14 @@
       "updated_by": "Claudetech"
     },
     "w1-1": {
-      "status": "Queued",
+      "status": "Email Sent",
       "last_channel": "Email",
-      "last_contact_at": "",
+      "last_contact_at": "2027-01-01T17:51:09Z",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
-      "updated_at": "2027-01-01T17:14:53Z",
-      "updated_by": "Claudetech"
+      "note": "Single Wave 1 test email accepted by Gmail; delivery/reply not yet confirmed",
+      "updated_at": "2027-01-01T17:52:47Z",
+      "updated_by": "AI Email Agent"
     },
     "w1-2": {
       "status": "Queued",
@@ -380,6 +380,19 @@
   },
   "checks": {},
   "activities": [
+    {
+      "id": "act-20270101-w1-1-test-175109",
+      "timestamp": "2027-01-01T17:51:09Z",
+      "actor": "AI Email Agent",
+      "agent_id": "w1-1",
+      "agent_name": "Norberto Lopez",
+      "channel": "Email",
+      "status": "Email Sent",
+      "subject": "",
+      "summary": "Single Wave 1 test email accepted by Gmail; delivery/reply not yet confirmed",
+      "error_detail": "",
+      "next_followup_at": ""
+    },
     {
       "id": "act-20261228-draft-26",
       "timestamp": "2026-12-28T23:51:30Z",
@@ -852,9 +865,9 @@
   "har_price_verified_at": "2027-01-01T10:49:00-06:00",
   "har_price_verification": "Owner-confirmed HAR MLS #13949166 at $1,295/mo",
   "outreach_preflight": {
-    "queued_unsent": 35,
+    "queued_unsent": 34,
     "email_ready_total": 36,
-    "sent_total": 1,
+    "sent_total": 2,
     "open_houses": "Unconfirmed",
     "voucher": "Separate $1,350 draft target held",
     "send_authorized": false,

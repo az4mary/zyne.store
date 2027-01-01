@@ -45,11 +45,11 @@ const context={
 vm.createContext(context);vm.runInContext(block,context);
 const run=source=>vm.runInContext(source,context);
 (async()=>{
-  check("canonical roster/state validate; actual 38 contacts 35 queued 1 sent",()=>{
+  check("canonical roster/state validate; aggregate counts agree",()=>{
     assert.equal(run("validateRoster("+JSON.stringify(roster)+").roster.length"),38);
     assert.equal(run("validateActivity("+JSON.stringify(state)+").activities.length"),state.activities.length);
-    assert.equal(Object.values(state.agents).filter(x=>x.status==="Queued").length,35);
-    assert.equal(Object.values(state.agents).filter(x=>x.status==="Email Sent").length,1);
+    assert.equal(Object.values(state.agents).filter(x=>x.status==="Queued").length,roster.summary.queued_unsent_email_count);
+    assert.equal(Object.values(state.agents).filter(x=>x.status==="Email Sent").length,roster.summary.previously_sent_email_count);
   });
   await Promise.all([run("fetchRemoteState(false)"),run("fetchRemoteState(true)"),run("fetchRemoteState(false)")]);
   check("concurrent manual/poll requests share one pair; credentials omitted",()=>{
@@ -70,7 +70,7 @@ const run=source=>vm.runInContext(source,context);
   const previous=JSON.stringify(context.outreachTemplates),last=context.lastPullAt;
   remoteState.agents["w1-1"].status="ILLEGAL";
   await run("fetchRemoteState(false)");
-  check("invalid state rejects whole batch; retains validated templates and status",()=>{assert.equal(JSON.stringify(context.outreachTemplates),previous);assert.equal(context.lastPullAt,last);assert.equal(context.liveState.agents["w1-1"].status,"Queued");});
+  check("invalid state rejects whole batch; retains validated templates and status",()=>{assert.equal(JSON.stringify(context.outreachTemplates),previous);assert.equal(context.lastPullAt,last);assert.equal(context.liveState.agents["w1-1"].status,state.agents["w1-1"].status);});
   remoteState=clone(state);
   remoteRoster.agents.push(clone(remoteRoster.agents[0]));await run("fetchRemoteState(false)");
   check("duplicate roster ID rejects whole batch",()=>assert.equal(JSON.stringify(context.outreachTemplates),previous));

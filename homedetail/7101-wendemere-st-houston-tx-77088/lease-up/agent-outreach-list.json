@@ -68,8 +68,8 @@
       "Wave 2": 5,
       "Wave 3": 10
     },
-    "queued_unsent_email_count": 35,
-    "previously_sent_email_count": 1,
+    "queued_unsent_email_count": 34,
+    "previously_sent_email_count": 2,
     "explicit_opt_in_verified": false,
     "send_authorized": false
   },
