@@ -952,15 +952,15 @@
         <span id="sync-detail" style="color:var(--muted);">Ready</span>
       </div>
       <div class="act-group sync-actions">
-        <button class="btn" type="button" id="btn-refresh-live">Refresh Live State</button>
+        <button class="btn" type="button" id="btn-refresh-live">Refresh Roster &amp; Live State</button>
         <button class="btn primary" type="button" id="btn-push-live">Push Changes Live</button>
         <button class="btn blue" type="button" id="btn-import-ai">Import AI Update JSON</button>
         <button class="btn" type="button" id="btn-sync-settings">Live Sync Settings</button>
         <select id="auto-poll-select" title="Auto-refresh interval">
           <option value="0">Auto-Poll: Off</option>
-          <option value="15000">Auto-Poll: 15s</option>
-          <option value="30000" selected>Auto-Poll: 30s</option>
-          <option value="60000">Auto-Poll: 60s</option>
+          <option value="150000" selected>Auto-Poll: 2.5 min (public API)</option>
+          <option value="300000">Auto-Poll: 5 min</option>
+          <option value="600000">Auto-Poll: 10 min</option>
         </select>
       </div>
     </div>
@@ -972,11 +972,11 @@
       <div class="howto-grid">
         <div class="howto-step">
           <strong>1. Reviewed AI Agent Updates</strong>
-          <span>Agents update verified statuses through the authorized local checkout only. This page reads published state; a draft or opened composer is not evidence of sending.</span>
+          <span>Refresh retrieves the public roster, pitch templates and activity together every 2.5 minutes by default (or manually). Invalid or unavailable updates retain the last good data. Drafts and opened composers are not evidence of sending. UI revision changes can reload once when safe; a local file must first contain updated code.</span>
         </div>
         <div class="howto-step">
-          <strong>2. Your Browser Updates Push Live Too</strong>
-          <span>Click <code>Live Sync Settings</code> and paste a fine-grained GitHub Token (<code>Contents: Read &amp; Write</code> on <code>zyne.store</code> only; stored strictly in your own browser) — or a custom webhook URL — so every click here syncs live to the same file.</span>
+          <strong>2. Local Edits Require Explicit Sync</strong>
+          <span>Activity edits remain local until an explicit <code>Push Changes Live</code> action. Read-only refresh requires no token or webhook; use the approved Git workflow for published changes.</span>
         </div>
         <div class="howto-step">
           <strong>3. Zero-Token Fallback (Import AI JSON)</strong>
@@ -1247,7 +1247,17 @@
       let activeWave = "ALL";
       let modalAgentId = null;
       let lastRemoteSha = null;
-      let dirtyLocal = false;
+      const UI_REVISION = "2027-01-01-live-sync-v1";
+      const STORAGE_DIRTY = "wendemere:dirty:v1";
+      const STORAGE_RELOAD = "wendemere:reload-attempt:v1";
+      const STORAGE_FEED = "wendemere:last-good-feed:v1";
+      let dirtyLocal = safeReadJson(STORAGE_DIRTY, false) === true;
+      let localFormEdited = false;
+      let modalPitchBaseline = null;
+      let pullInFlight = null;
+      let lastPullAt = "";
+      let lastGoodData = false;
+      let firstPull = true;
       let pollTimer = null;
       let ghCooldownUntil = 0;
 
@@ -1277,7 +1287,7 @@
       };
       const syncConfig = Object.assign({}, defaultSyncConfig, safeReadJson(STORAGE_SYNC, {}));
 
-      const agents = [
+      let agents = [
         {id:"w0-1",wave:"Wave 0",name:"Shantel Landry",brokerage:"BHGRE Gary Greene - The Woodlands",phone:"(832) 309-5129",email:"slandryrealty@gmail.com",har:"https://www.har.com/shantel-landry/agent_SCLandry",showings:"Active Listing Agent",leased:"4.96/5 (45)",tags:"Platinum · Active on HAR & zyne.store",notes:"Confirmed active listing agent on MLS #13949166 & zyne.store (Office: 281-367-3531 / laura.gee@garygreene.com)"},
         {id:"w0-2",wave:"Wave 0",name:"Lucia Clark",brokerage:"BHGRE Gary Greene - Champions (77070)",phone:"(832) 492-6575",email:"lucia.clark@garygreene.com",har:"https://www.har.com/lucia-clark/agent_luciac",showings:"32 (#1 77088)",leased:"131",tags:"Same Brokerage · Platinum",notes:"Coordinate possible co-hosting with Shantel; appointment unconfirmed"},
         {id:"w0-3",wave:"Wave 0",name:"Carissa Weber",brokerage:"BHGRE Gary Greene - Sugar Land",phone:"(346) 572-8706",email:"",har:"https://www.har.com/carissa-weber/agent_WEBERC",showings:"Prior Agent (Handed Over)",leased:"—",tags:"Same Brokerage · Platinum",notes:"Handed over listing to Shantel Landry (same brokerage); zyne.store updated to Shantel"},
@@ -1413,6 +1423,7 @@
         safeWriteJson(STORAGE_STATE, liveState);
         if (markDirty) {
           dirtyLocal = true;
+          safeWriteJson(STORAGE_DIRTY, true);
           setSyncIndicator("warn", "Unsynced Local Changes", "Click 'Push Changes Live' (or configure Sync Settings)");
         }
       }
@@ -1472,64 +1483,211 @@
         document.getElementById("sync-detail").textContent = detail;
       }
 
-      async function fetchRemoteState(silent) {
-        try {
-          if (syncConfig.webhookUrl) {
-            const resp = await fetch(syncConfig.webhookUrl + (syncConfig.webhookUrl.includes("?") ? "&" : "?") + "_ts=" + Date.now(), { cache: "no-store" });
-            if (!resp.ok) throw new Error("Webhook HTTP " + resp.status);
-            const data = await resp.json();
-            mergeState(data, "Custom Webhook");
-            renderAll();
-            if (!silent) showToast("Refreshed from live webhook!");
-            return;
-          }
-
-          // Try live GitHub Contents API first (instant, 0-second CDN lag on public repos or with token)
-          const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
-          const apiUrl = `https://api.github.com/repos/${syncConfig.repo}/contents/${syncConfig.filePath}?ref=${encodeURIComponent(syncConfig.branch)}&_ts=${Date.now()}`;
-          const headers = { Accept: "application/vnd.github+json" };
-          if (syncConfig.token) headers.Authorization = `Bearer ${syncConfig.token}`;
-
-          let fetched = null;
-          let sourceName = "GitHub Live API";
-          const canCallGh = Boolean(syncConfig.token) || Date.now() > ghCooldownUntil;
-          if (canCallGh) {
-            try {
-              const ghResp = await fetch(apiUrl, { headers, cache: "no-store" });
-              if (ghResp.ok) {
-                const meta = await ghResp.json();
-                lastRemoteSha = meta.sha || null;
-                const decoded = decodeURIComponent(escape(atob((meta.content || "").replace(/\n/g, ""))));
-                fetched = JSON.parse(decoded);
-              } else if (ghResp.status === 403 || ghResp.status === 429) {
-                ghCooldownUntil = Date.now() + 5 * 60 * 1000;
-              }
-            } catch {
-              // Fall through to sibling ./activity-state.json
-            }
-          }
-
-          if (!fetched && isHttp) {
-            const localResp = await fetch(`./activity-state.json?_ts=${Date.now()}`, { cache: "no-store" });
-            if (localResp.ok) {
-              fetched = await localResp.json();
-              sourceName = "zyne.store Snapshot";
-            }
-          }
-
-          if (fetched) {
-            mergeState(fetched, sourceName);
-            renderAll();
-            if (!silent) showToast(`Synced live state (${sourceName})`);
-          } else if (!silent) {
-            setSyncIndicator("warn", "Local Mode (Offline / file://)", "Open on zyne.store or configure Live Sync Settings");
-            showToast("Running in local browser mode.");
-          }
-        } catch (err) {
-          setSyncIndicator("err", "Sync Warning", err.message);
-          if (!silent) showToast("Sync error: " + err.message);
+      // LIVE_SYNC_V1_START: public, read-only, validated snapshot pull.
+      // At 150 seconds two API calls/poll leave margin under GitHub's unauthenticated 60/hour limit.
+      const PUBLIC_POLL_MS = 150000;
+      const PROPERTY_ID = "7101-wendemere-st-houston-tx-77088";
+      const MLS_ID = "13949166";
+      const CANONICAL_API = "https://api.github.com/repos/az4mary/zyne.store/contents/homedetail/" + PROPERTY_ID + "/lease-up/";
+      const asObject = value => value && typeof value === "object" && !Array.isArray(value);
+      const isId = id => typeof id === "string" && /^[a-zA-Z0-9_-]{1,64}$/.test(id) && !["__proto__", "constructor", "prototype"].includes(id);
+      const isText = (value, max = 20000) => typeof value === "string" && value.length <= max;
+      const validDate = value => isText(value, 100) && (value === "" || Number.isFinite(Date.parse(value)));
+      const validUrl = value => isText(value, 2048) && (value === "" || /^https?:\/\/[^\s<>"']+$/i.test(value));
+      const safeJSON = value => JSON.parse(JSON.stringify(value));
+      const safeRecord = (r, keys) => keys.every(k => isText(r[k], 20000));
+      const optionalRecord = (r, keys) => keys.every(k => r[k]===undefined || isText(r[k],20000));
+      const validStatus = value => STATUS_OPTS.includes(value);
+      function validateRoster(doc) {
+        if (!asObject(doc) || !asObject(doc.property) || String(doc.property.mls_number) !== MLS_ID ||
+            doc.property.address !== "7101 Wendemere St, Houston, TX 77088" || !asObject(doc.active_campaign) ||
+            !Number.isInteger(doc.active_campaign.target_rent_monthly_usd) || doc.active_campaign.target_rent_monthly_usd < 1 ||
+            doc.active_campaign.move_in_special_usd !== 0 || doc.active_campaign.tenant_agent_bonus_usd !== 0 ||
+            !Array.isArray(doc.agents) || doc.agents.length < 1 || doc.agents.length > 1000) throw Error("Roster schema/property/approved terms invalid");
+        const ids = new Set(), emails = new Set(), roster = [], templates = Object.create(null);
+        for (const a of doc.agents) {
+          const keys = ["name","brokerage","phone","email","showings_77088","leased_count","tags","notes","email_subject","email_body","contact_fallback","pre_send_hold"];
+          if (!asObject(a) || !isId(a.id) || ids.has(a.id) || !/^Wave [0-9]{1,2}$/.test(a.wave) ||
+              !safeRecord(a, keys) || !a.name || !a.brokerage || !validUrl(a.har_url) ||
+              typeof a.email_ready !== "boolean" || typeof a.do_not_email !== "boolean" ||
+              (a.email && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(a.email)) ||
+              (a.email_ready && (!a.email || a.do_not_email || !a.email_subject || !a.email_body))) throw Error("Invalid/duplicate roster record");
+          if (a.email_ready) { const k=a.email.toLowerCase(); if(emails.has(k)) throw Error("Duplicate ready email"); emails.add(k); }
+          if (/\$(?:200|300|500)\s*(?:off|bonus|de descuento)|\b(?:tenant-agent|co-op)\s+bonus\b/i.test(a.email_subject + "\n" + a.email_body)) throw Error("Unapproved incentive in active template");
+          ids.add(a.id);
+          roster.push({id:a.id,wave:a.wave,name:a.name,brokerage:a.brokerage,phone:a.phone,email:a.email,
+            har:a.har_url,showings:a.showings_77088,leased:a.leased_count,tags:a.tags,notes:a.notes,
+            email_ready:a.email_ready,do_not_email:a.do_not_email});
+          templates[a.id]={subject:a.email_subject,body:a.email_body,hold:a.pre_send_hold};
+        }
+        const rev = doc.command_center_ui_revision;
+        if (rev !== undefined && (!isText(rev, 100) || !/^[A-Za-z0-9._-]+$/.test(rev))) throw Error("Invalid UI revision");
+        return {roster,templates,revision:rev || "",rent:doc.active_campaign.target_rent_monthly_usd};
+      }
+      function validateActivity(doc) {
+        if (!asObject(doc) || doc.schema_version !== 1 || doc.property_id !== PROPERTY_ID ||
+            String(doc.mls_number) !== MLS_ID || !validDate(doc.updated_at) || !doc.updated_at ||
+            !asObject(doc.agents) || !asObject(doc.checks) || !Array.isArray(doc.activities) ||
+            Object.keys(doc.agents).length > 2000 || doc.activities.length > 20000 ||
+            typeof doc.har_price_live_at_target !== "boolean" || !Number.isInteger(doc.active_rent_tier)) throw Error("Activity schema/property invalid");
+        for (const [id,rec] of Object.entries(doc.agents)) {
+          if (!isId(id) || !asObject(rec) || !validStatus(rec.status) || !validDate(rec.updated_at) ||
+              !validDate(rec.last_contact_at || "") || !validDate(rec.next_followup_at || "") ||
+              !optionalRecord(rec,["last_channel","error_detail","note","updated_by"])) throw Error("Invalid activity status");
+        }
+        const seen = new Set();
+        for (const ev of doc.activities) {
+          if (!asObject(ev) || !isId(ev.id) || seen.has(ev.id) || !validStatus(ev.status) ||
+              !validDate(ev.timestamp) || !ev.timestamp || !isText(ev.agent_id,64) ||
+              !safeRecord(ev,["actor","agent_name","channel","summary","error_detail"]) || !optionalRecord(ev,["subject"]) ||
+              !validDate(ev.next_followup_at)) throw Error("Invalid activity event");
+          seen.add(ev.id);
+        }
+        for (const [k,v] of Object.entries(doc.checks)) if (!isId(k) || typeof v !== "boolean") throw Error("Invalid checklist");
+        return doc;
+      }
+      function decodeContents(meta, expectedName) {
+        if (!asObject(meta) || meta.name !== expectedName || meta.type !== "file" || meta.encoding !== "base64" ||
+            !/^[a-f0-9]{40}$/i.test(meta.sha || "") || !isText(meta.content, 5000000)) throw Error("Invalid GitHub Contents metadata");
+        const raw = atob(meta.content.replace(/\s/g,""));
+        return JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(Uint8Array.from(raw,c=>c.charCodeAt(0))));
+      }
+      function rateBackoff(resp) {
+        const rawReset=resp.headers.get("x-ratelimit-reset"), reset=rawReset ? Number(rawReset)*1000 : 0;
+        const retry=Number(resp.headers.get("retry-after")) || 0;
+        if (resp.status===403 || resp.status===429 || resp.headers.get("x-ratelimit-remaining")==="0") {
+          ghCooldownUntil=Math.max(ghCooldownUntil,Date.now()+300000,Date.now()+retry*1000,reset+1000);
         }
       }
+      async function fetchPublicFile(name) {
+        const response=await fetch(CANONICAL_API + name + "?ref=main", {
+          method:"GET",headers:{Accept:"application/vnd.github+json"},cache:"no-cache",credentials:"omit",
+          signal:AbortSignal.timeout(15000)
+        });
+        rateBackoff(response);
+        if (!response.ok) throw Error("GitHub public API HTTP " + response.status + " (" + name + ")");
+        const meta=await response.json();
+        return {value:decodeContents(meta,name),sha:meta.sha};
+      }
+      // Merge into a clone, retaining dirty local records/checks and all historical activities, including removed contacts.
+      function mergePulledState(current,incoming,dirty,initial) {
+        const next=safeJSON(current);
+        const known=new Set(incoming.activities.map(ev=>ev.id));
+        const agentConflict = Object.entries(current.agents || {}).some(([id,rec])=>{
+          const rem=incoming.agents[id];
+          return !rem || (Date.parse(rec.updated_at || "") > Date.parse(rem.updated_at || "") && JSON.stringify(rec)!==JSON.stringify(rem));
+        });
+        const checklistConflict=Object.entries(current.checks || {}).some(([id,value])=>!(id in incoming.checks) || incoming.checks[id]!==value);
+        const localEvents=(current.activities || []).some(ev=>!known.has(ev.id));
+        // An old, pre-feature local session may contain unsynced work even without a persisted marker.
+        const preserve=dirty || (initial && (agentConflict || checklistConflict || localEvents));
+        next.agents=next.agents || {}; next.checks=next.checks || {}; next.activities=next.activities || [];
+        const dirtyIds=new Set((current.activities || []).filter(ev=>!known.has(ev.id)).map(ev=>ev.agent_id));
+        for(const [id,rec] of Object.entries(incoming.agents)) {
+          const cur=next.agents[id];
+          const incomingTime=Date.parse(rec.updated_at || incoming.updated_at);
+          const localTime=Date.parse(cur?.updated_at || "1970-01-01");
+          const protectedLocal=preserve && cur && (dirtyIds.has(id) || localTime>=incomingTime || (dirty && dirtyIds.size===0));
+          if(!cur || (!protectedLocal && incomingTime>=localTime)) next.agents[id]=Object.assign({},safeJSON(cur || {}),safeJSON(rec));
+        }
+        for(const [id,value] of Object.entries(incoming.checks)) if(!preserve || !(id in next.checks)) next.checks[id]=value;
+        const localIds=new Set(next.activities.map(ev=>ev.id));
+        for(const ev of incoming.activities) if(!localIds.has(ev.id)) {next.activities.push(safeJSON(ev));localIds.add(ev.id);}
+        next.activities.sort((a,b)=>(Date.parse(b.timestamp)||0)-(Date.parse(a.timestamp)||0));
+        if (!preserve) for(const k of ["updated_at","updated_by","active_rent_tier","har_price_live_at_target","har_price_verified_at","har_price_verification","outreach_preflight"])
+          if(Object.hasOwn(incoming,k)) next[k]=safeJSON(incoming[k]);
+        return {next,preserve};
+      }
+      function refreshOpenPitch(oldTemplate) {
+        if (!modalAgentId) return;
+        const id=modalAgentId, box=document.getElementById("modal-pitch");
+        const agent=agents.find(a=>a.id===id);
+        const stillSame=agent && oldTemplate && JSON.stringify(oldTemplate)===JSON.stringify(outreachTemplates[id]);
+        if (stillSame) {renderModalStatusButtons(id);return;}
+        if (!agent || box.value!==modalPitchBaseline) {
+          const sub=document.getElementById("modal-sub");
+          sub.textContent="REMOTE UPDATE — " + (agent?"Your edited draft has been preserved; close/reopen to view latest template.":"This contact was removed from current roster; your text is preserved for review only.");
+          if (!agent) document.getElementById("modal-status-row").textContent="Contact no longer in active roster.";
+          return;
+        }
+        openPitchModal(id,false);
+      }
+      function applyPulledPair(feed,state,sourceLabel,sha) {
+        const nextRoster=validateRoster(feed), incoming=validateActivity(state);
+        if(incoming.active_rent_tier!==nextRoster.rent || incoming.har_price_live_at_target!==feed.active_campaign.har_price_live_at_target) throw Error("Roster/activity rent confirmation mismatch");
+        const merged=mergePulledState(liveState,incoming,dirtyLocal,firstPull);
+        const oldTemplate=modalAgentId ? outreachTemplates[modalAgentId] : null;
+        // No UI mutation, local storage write, or last-good marker before both docs validate and copy succeeds.
+        agents=nextRoster.roster; outreachTemplates=nextRoster.templates; liveState=merged.next; dirtyLocal=merged.preserve;
+        activeRent=nextRoster.rent; firstPull=false; lastGoodData=true;lastPullAt=new Date().toISOString();
+        if(sha) lastRemoteSha=sha;
+        safeWriteJson(STORAGE_STATE,liveState);safeWriteJson(STORAGE_DIRTY,dirtyLocal);
+        safeWriteJson(STORAGE_FEED,{feed,at:lastPullAt});
+        refreshOpenPitch(oldTemplate);renderAll();renderAds();
+        const now=new Date(lastPullAt).toLocaleTimeString();
+        const text="Roster + pitches + activity updated " + now + " | " + sourceLabel + (dirtyLocal?" | Local changes preserved":"");
+        setSyncIndicator(dirtyLocal?"warn":"ok",dirtyLocal?"Live data; unsynced local changes retained":"Live roster & activity synced",text);
+        maybeReloadRevision(nextRoster.revision);
+      }
+      function restoreLastGoodFeed() {
+        try {
+          const cached=safeReadJson(STORAGE_FEED,null);
+          if(!cached || !cached.feed || !validDate(cached.at) || !cached.at) return;
+          const validated=validateRoster(cached.feed);
+          agents=validated.roster;outreachTemplates=validated.templates;activeRent=validated.rent;
+          lastPullAt=cached.at;lastGoodData=true;
+          setSyncIndicator("warn","Cached validated roster & pitches","Last good sync: "+lastPullAt+"; checking for updates.");
+        } catch {} // Invalid persisted copy never replaces embedded fallback.
+      }
+      function maybeReloadRevision(rev) {
+        if(!rev || rev===UI_REVISION) return;
+        const detail=document.getElementById("sync-detail");
+        const msg="New UI revision " + rev + ". For file://, sync the local Git checkout before reopening.";
+        detail.textContent += " | " + msg;
+        const editing=dirtyLocal || localFormEdited || modalAgentId || document.querySelector(".modal-backdrop.open") ||
+          /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
+        if(editing) {detail.textContent += " Reload deferred to protect your work.";return;}
+        try {
+          // One attempt per revision, per tab. If the local file is stale the same value survives reload.
+          let attempted=[];
+          const saved=sessionStorage.getItem(STORAGE_RELOAD);
+          if(saved) {try {const list=JSON.parse(saved);attempted=Array.isArray(list)?list:[saved];} catch {attempted=[saved];}}
+          if(attempted.includes(rev)) {detail.textContent += " Auto-reload already attempted; sync the local checkout and reopen.";return;}
+          // Bound stored metadata and never auto-reload if this tab has encountered an unexpected number of revisions.
+          if(attempted.length>=20) {detail.textContent += " Revision guard exhausted; reopen manually after syncing.";return;}
+          attempted.push(rev);
+          const encoded=JSON.stringify(attempted);
+          sessionStorage.setItem(STORAGE_RELOAD,encoded);
+          if(sessionStorage.getItem(STORAGE_RELOAD)!==encoded) return;
+          detail.textContent += " Reloading once.";
+          window.location.reload();
+        } catch {detail.textContent += " Automatic reload unavailable; reopen after local Git sync.";}
+      }
+      async function fetchRemoteState(silent) {
+        if(pullInFlight) return pullInFlight;
+        if(Date.now()<ghCooldownUntil) {
+          setSyncIndicator("warn","Public API rate-limit backoff", "Last good sync: " + (lastPullAt || "none this session") + " | Retry after "+new Date(ghCooldownUntil).toLocaleTimeString());
+          return;
+        }
+        let task;
+        task=(async()=>{
+          try {
+            // Canonical read-only contents API is intentionally fixed; no saved token is read or sent.
+            const pair=await Promise.allSettled([fetchPublicFile("agent-outreach-list.json"),fetchPublicFile("activity-state.json")]);
+            if(pair.some(x=>x.status==="rejected")) throw pair.find(x=>x.status==="rejected").reason;
+            const [feed,state]=pair.map(x=>x.value);
+            applyPulledPair(feed.value,state.value,"GitHub public API",state.sha);
+            if(!silent) showToast("Refreshed roster, pitches and activity.");
+          } catch (err) {
+            // Do not fetch sibling file URLs on file://. Keep last-good data and all unsynced local state.
+            setSyncIndicator("warn","Live update unavailable — retained previous data",
+              "Last good sync: "+(lastPullAt || "none this session; embedded fallback")+" | "+String(err.message || err).slice(0,180));
+            if(!silent) showToast("Live update unavailable. Previous data and local edits retained.");
+          } finally {pullInFlight=null;}
+        })();
+        pullInFlight=task;return task;
+      }
+      // LIVE_SYNC_V1_END
 
       async function pushRemoteState() {
         try {
@@ -1541,6 +1699,7 @@
             });
             if (!resp.ok) throw new Error("Webhook POST HTTP " + resp.status);
             dirtyLocal = false;
+            safeWriteJson(STORAGE_DIRTY, false);
             setSyncIndicator("ok", "Pushed to Live Webhook", `Saved at ${new Date().toLocaleTimeString()}`);
             showToast("Pushed live via webhook!");
             return;
@@ -1588,6 +1747,7 @@
           const putData = await putResp.json();
           lastRemoteSha = putData.content?.sha || lastRemoteSha;
           dirtyLocal = false;
+          safeWriteJson(STORAGE_DIRTY, false);
           safeWriteJson(STORAGE_STATE, liveState);
           setSyncIndicator("ok", "Live Synced to GitHub", `Pushed at ${new Date().toLocaleTimeString()} (visible immediately)`);
           showToast("Changes pushed live to activity-state.json!");
@@ -1701,12 +1861,10 @@
         });
         saveLocalState(true);
         renderAll();
-        if (syncConfig.token || syncConfig.webhookUrl) {
-          pushRemoteState();
-        }
+        // Local status edits remain unsynced until the explicit Push Changes Live action.
       }
 
-      const outreachTemplates = {
+      let outreachTemplates = {
   "w0-1": {
     "subject": "Listing follow-up — 7101 Wendemere St, MLS #13949166",
     "body": "Hi Shantel,\n\nThe HAR price of $1,295/mo was confirmed Jan 1. Please confirm any showing arrangements before publication.\n\nHAR: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
@@ -1923,13 +2081,20 @@
           if (st === "Follow-Up Needed" || rec.next_followup_at) followups++;
         });
 
-        const verifiedEmailTotal = agents.filter(a => a.email && a.id !== "w0-3").length;
+        const verifiedEmailTotal = agents.filter(a => a.email && a.email_ready !== false && !a.do_not_email && a.id !== "w0-3").length;
         document.getElementById("kpi-rent").textContent = "$" + activeRent.toLocaleString("en-US") + "/mo";
+        document.querySelectorAll("[data-wave]").forEach(btn=>{
+          const w=btn.dataset.wave;
+          if(w==="ALL")btn.textContent="All ("+agents.length+")";
+          else if(w==="EMAIL")btn.textContent="Email-ready ("+verifiedEmailTotal+")";
+          else if(/^Wave [0-9]+$/.test(w))btn.textContent=w+" ("+agents.filter(a=>a.wave===w).length+")";
+        });
+        document.querySelector("[data-tab=agents]").textContent="1. Agent Roster & Status ("+agents.length+")";
         document.getElementById("kpi-dep").textContent = "$" + activeRent.toLocaleString("en-US");
         document.getElementById("kpi-income").textContent = "$" + Math.ceil(activeRent * 2.5).toLocaleString("en-US") + "/mo";
         document.getElementById("kpi-pos").textContent = activeRent <= 1195 ? "Beats even 2-bed rentals in 77088!" : "#1 lowest 3-bed house in 77088";
         document.getElementById("kpi-sent").textContent = `${emailSent} / ${verifiedEmailTotal}`;
-        document.getElementById("kpi-contacted-sub").textContent = agents.filter(a => getAgentRecord(a.id).status === "Queued").length + " queued · 1 SMS/HAR only";
+        document.getElementById("kpi-contacted-sub").textContent = agents.filter(a => getAgentRecord(a.id).status === "Queued").length + " queued · " + agents.filter(a=>!a.email && !a.do_not_email && a.id!=="w0-3").length + " SMS/HAR only";
         document.getElementById("kpi-replied").textContent = String(replied + tours);
         document.getElementById("kpi-tours").textContent = `${replied} replies · ${tours} tours/apps`;
         document.getElementById("kpi-attention").textContent = String(failed + followups);
@@ -1942,7 +2107,7 @@
         return agents.filter(a => {
           const rec = getAgentRecord(a.id);
           if (activeWave === "SPANISH" && !a.tags.toLowerCase().includes("spanish")) return false;
-          else if (activeWave === "EMAIL" && (!a.email || a.id === "w0-3")) return false;
+          else if (activeWave === "EMAIL" && (!a.email || a.email_ready === false || a.do_not_email || a.id === "w0-3")) return false;
           else if (activeWave === "ATTENTION" && !["Email Failed / Bounced", "Replied", "Follow-Up Needed"].includes(rec.status) && !rec.next_followup_at) return false;
           else if (!["ALL", "SPANISH", "EMAIL", "ATTENTION"].includes(activeWave) && a.wave !== activeWave) return false;
           if (q && !(a.name + " " + a.brokerage + " " + a.phone + " " + a.email + " " + a.tags + " " + a.notes + " " + rec.status + " " + rec.note + " " + rec.error_detail).toLowerCase().includes(q)) return false;
@@ -2005,6 +2170,9 @@
         const agentSel = document.getElementById("act-agent");
         const prevVal = agentSel.value;
         agentSel.innerHTML = agents.map(a => `<option value="${a.id}">${escapeHtml(a.wave)} · ${escapeHtml(a.name)}${a.email ? ` (${escapeHtml(a.email)})` : " (SMS/HAR)"}</option>`).join("");
+        if (prevVal && !agents.some(a=>a.id===prevVal)) {
+          const option=document.createElement("option");option.value=prevVal;option.textContent="Removed contact — retained selection for review";option.disabled=true;agentSel.appendChild(option);
+        }
         if (prevVal) agentSel.value = prevVal;
 
         const stSel = document.getElementById("act-status");
@@ -2090,10 +2258,10 @@
         if (!el) return;
         el.classList.remove("open");
         el.setAttribute("aria-hidden", "true");
-        if (modalId === "pitch-modal") modalAgentId = null;
+        if (modalId === "pitch-modal") {modalAgentId = null; modalPitchBaseline = null;}
       }
 
-      function openPitchModal(id) {
+      function openPitchModal(id, focusPitch = true) {
         const a = agents.find(x => x.id === id);
         if (!a) return;
         modalAgentId = id;
@@ -2109,6 +2277,7 @@
         ].join("");
         const pitchBox = document.getElementById("modal-pitch");
         pitchBox.value = pitch;
+        modalPitchBaseline = pitch;
         document.getElementById("modal-sub").textContent += " | REVIEW ONLY — " + (outreachTemplates[id]?.hold || "Confirm authorization before use.");
 
         const actions = [`<button class="btn gold" type="button" data-action="modal-copy-pitch">Copy Draft for Review</button>`];
@@ -2124,7 +2293,7 @@
         document.getElementById("modal-actions").innerHTML = actions.join("");
         renderModalStatusButtons(id);
         openModal("pitch-modal");
-        pitchBox.focus();
+        if (focusPitch) pitchBox.focus();
       }
 
       function buildAdCards() {
@@ -2229,7 +2398,7 @@
       function setupPolling() {
         clearInterval(pollTimer);
         const ms = Number(document.getElementById("auto-poll-select").value || 0);
-        if (ms > 0) pollTimer = setInterval(() => fetchRemoteState(true), ms);
+        if (ms > 0) pollTimer = setInterval(() => fetchRemoteState(true), Math.max(PUBLIC_POLL_MS, ms));
       }
 
       // Click Delegation
@@ -2307,6 +2476,7 @@
 
       // Change & Input Delegation
       document.addEventListener("change", (event) => {
+        if (event.target.id !== "auto-poll-select") localFormEdited = true;
         const statusSel = event.target.closest("[data-status-id]");
         if (statusSel) {
           recordActivity({
@@ -2338,6 +2508,7 @@
       });
 
       document.addEventListener("input", (event) => {
+        localFormEdited = true;
         if (event.target.id === "agent-search") { renderAgents(); return; }
         if (event.target.id === "modal-pitch" && modalAgentId) {
           const a = agents.find(x => x.id === modalAgentId);
@@ -2443,7 +2614,7 @@
       });
 
       document.getElementById("copy-emails").addEventListener("click", () => {
-        const emails = getFilteredAgents().filter(a => a.id !== "w0-3").map(a => a.email).filter(Boolean);
+        const emails = getFilteredAgents().filter(a => a.id !== "w0-3" && a.email_ready !== false && !a.do_not_email).map(a => a.email).filter(Boolean);
         if (!emails.length) { showToast("No verified emails in current filter."); return; }
         copyText(emails.join(", "), `Copied ${emails.length} verified emails!`);
       });
@@ -2484,6 +2655,7 @@
         document.getElementById("countdown").textContent = diff > 0 ? `Jan 8 Deadline: ${days}d ${hrs}h left` : "Deadline Reached (Jan 8, 2027)";
       }
 
+      restoreLastGoodFeed();
       renderAll();
       renderAds();
       renderCalc();

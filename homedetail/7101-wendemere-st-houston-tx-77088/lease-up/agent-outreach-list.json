@@ -834,5 +834,11 @@
       "email_body": "Hello Housing Navigator Team,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nWe have a detached 3-bedroom, 1-bath single-family home (1,064 sqft on a 7,250 sqft fenced lot, Central A/C, gas heat, no HOA, zoned to A-rated Carver HS) immediately available in ZIP 77088 (HHA Tier D) at 7101 Wendemere St, Houston, TX 77088.\n\nWe welcome Housing Choice Vouchers (target $1,350/mo; HHA Tier D 3-bed standard $1,792 gross), process RFTA packets same day, and are completing HQS/NSPIRE safety updates now for a first-try pass.\n\nOfficial HAR Listing (MLS #13949166): https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nPlease share with any 3-bedroom voucher holders looking in Northwest Houston!\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
       "pre_send_hold": "Confirm separate voucher price/terms, housing standard and readiness; verify sending compliance."
     }
-  ]
+  ],
+  "command_center_ui_revision": "2027-01-01-live-sync-v1",
+  "command_center_sync": {
+    "public_poll_seconds": 150,
+    "manual_refresh": "Fetch validated roster, pitches and activity together; last good data retained on error.",
+    "local_code_revision": "If a newer UI revision is announced, one safe reload may occur; local checkout must contain the new HTML."
+  }
 }
