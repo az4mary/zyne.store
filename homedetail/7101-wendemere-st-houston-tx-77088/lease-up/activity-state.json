@@ -2,7 +2,7 @@
   "schema_version": 1,
   "property_id": "7101-wendemere-st-houston-tx-77088",
   "mls_number": "13949166",
-  "updated_at": "2027-01-01T18:06:36Z",
+  "updated_at": "2027-01-01T18:26:28Z",
   "updated_by": "AI Email Agent",
   "active_rent_tier": 1295,
   "har_price_live_at_target": true,
@@ -38,13 +38,13 @@
       "updated_by": "Claudetech"
     },
     "w1-1": {
-      "status": "Email Sent",
+      "status": "Email Failed / Bounced",
       "last_channel": "Email",
       "last_contact_at": "2027-01-01T17:51:09Z",
       "next_followup_at": "",
-      "error_detail": "",
-      "note": "Single Wave 1 test email accepted by Gmail; delivery/reply not yet confirmed",
-      "updated_at": "2027-01-01T17:52:47Z",
+      "error_detail": "SMTP 5.1.2; recipient-domain DNS MX NXDOMAIN.",
+      "note": "Delivery failed: invalid recipient domain. No retry performed.",
+      "updated_at": "2027-01-01T18:26:28Z",
       "updated_by": "AI Email Agent"
     },
     "w1-2": {
@@ -615,6 +615,19 @@
       "next_followup_at": ""
     },
     {
+      "id": "act-20270101-w1-1-bounce-175111",
+      "timestamp": "2027-01-01T17:51:11Z",
+      "actor": "AI Email Agent",
+      "agent_id": "w1-1",
+      "agent_name": "Norberto Lopez",
+      "channel": "Email",
+      "status": "Email Failed / Bounced",
+      "subject": "",
+      "summary": "Delivery failed: invalid recipient domain. No retry performed.",
+      "error_detail": "SMTP 5.1.2; recipient-domain DNS MX NXDOMAIN.",
+      "next_followup_at": ""
+    },
+    {
       "id": "act-20270101-w1-1-test-175109",
       "timestamp": "2027-01-01T17:51:09Z",
       "actor": "AI Email Agent",
@@ -1101,10 +1114,12 @@
   "outreach_preflight": {
     "queued_unsent": 16,
     "email_ready_total": 36,
-    "sent_total": 20,
+    "sent_total": 19,
     "open_houses": "Unconfirmed",
     "voucher": "Separate $1,350 draft target held",
     "send_authorized": false,
-    "commercial_email_review": "Pending"
+    "commercial_email_review": "Pending",
+    "bounced_total": 1,
+    "confirmed_send_attempts_total": 20
   }
 }

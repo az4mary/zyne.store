@@ -69,9 +69,11 @@
       "Wave 3": 10
     },
     "queued_unsent_email_count": 16,
-    "previously_sent_email_count": 20,
+    "previously_sent_email_count": 19,
     "explicit_opt_in_verified": false,
-    "send_authorized": false
+    "send_authorized": false,
+    "bounced_email_count": 1,
+    "confirmed_send_attempt_count": 20
   },
   "agents": [
     {
