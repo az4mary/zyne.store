@@ -1,5 +1,7 @@
 # 7101 Wendemere St: Complete Lease-Up Command Center (Dec 28, 2026 – Jan 8, 2027)
 
+> **Current campaign status (Jan 1, 2027): $1,295/mo confirmed; no move-in concession or agent incentive. Any listed open-house time or separate voucher offer is unconfirmed and requires approval before use. No outreach is authorized by this document.**
+
 Prepared by: Marcus Ellery, Leasing Strategy Lead
 Updated with **live HAR.com & Rent.com audit and 35+ verified 77088 agent contacts** on Monday, December 28, 2026.
 
@@ -29,8 +31,8 @@ Updated with **live HAR.com & Rent.com audit and 35+ verified 77088 agent contac
 | Lever | Live-Calibrated Recommendation | Owner Approval Needed |
 |---|---|---|
 | **Launch Rent (Cash)** | Drop directly to **$1,295/mo TODAY** (undercuts `998 Glen Ave` @ $1,350, breaks below the `$1,300` search filter, becomes **#1 cheapest detached 3-bed house in 77088**). Step-downs: **$1,195** Mon Jan 4, **$1,150** Tue Jan 5 evening. Full math: [pricing-analysis.md](pricing-analysis.md). | Approve $1,295 + step-downs |
-| **Deadline Special** | **$300 off first full month** for lease signed & deposit funded by **Fri Jan 8, 2027** | Approve |
-| **Tenant-Agent Bonus** | **$500 bonus** (on top of standard co-op) to any Texas agent who brings a leased tenant by Jan 8 — pitched directly to our **35+ verified active 77088 agents** ([agent-outreach-directory.md](agent-outreach-directory.md))! | Approve |
+| **Current listed rent** | **$1,295/mo** confirmed Jan 1, 2027 | Verified |
+| **Outreach** | 36 email-ready; 1 previously sent; 35 queued, unsent | Review holds apply |
 | **Same-Brokerage Open House Co-Host** | Ask **Shantel Landry** (`832-309-5129`) to execute the HAR updates today AND invite **Lucia Clark** (`832-492-6575`, **BHGRE Gary Greene — Champions 77070**, #1 on HAR 77088 showings!) to co-host the Sat/Sun Jan 2–3 open houses internally! | Approve |
 | **Lease Terms** | Standard **TXR-2001** (12–18 months ending **May–Jul 2028** so next turnover hits summer peak!) + mandatory **TXR-2006 (1947 Lead Paint)** + **TXR-2015 (TX Flood Notice)**. **Withdraw repair-financing addendum.** Move-in any day up to **Feb 1, 2027**. | Approve |
 | **Appliances** | Confirm **white refrigerator & white gas stove** (seen in live HAR photo #2) are working and included. | Confirm |
@@ -45,10 +47,10 @@ Updated with **live HAR.com & Rent.com audit and 35+ verified 77088 agent contac
 | Date | Who | Actions |
 |---|---|---|
 | **Mon Dec 28** | Owner | Reply YES to the 8 items in [messages-to-send.md §1](messages-to-send.md#1-owner-decision-memo-send-mon-dec-28--needs-fast-approval). Confirm whether `zyne.store` agent card should switch from Carissa Weber to Shantel Landry. Book cleaner + handyman for Dec 29–30. |
-| | Shantel Landry (Listing Agent) | On HAR MLS #13949166: drop price **$1,495 → $1,295**, fix `Date Available` to `12/28/26`, delete *"new owner or investors"* copy, post new remarks highlighting **Central A/C, fridge/gas stove, A-rated Carver HS, $300 off**, add **$500 Tenant-Agent Bonus** to agent remarks, enter **Jan 2–3 open houses (11–2)**, run HAR Reverse Prospecting, and coordinate with BHGRE Champions agent **Lucia Clark**. |
+| | Shantel Landry (Listing Agent) | HAR $1,295 confirmed Jan 1; confirm showing availability and factual listing details before outreach. |
 | | Leasing Team | Text/call **Wave 1 (Top 20 active 77088 showing agents)** + **Wave 2 (comp & Section 8 agents)** from [agent-outreach-list.csv](agent-outreach-list.csv). Post English & Spanish ads on Facebook Marketplace, Craigslist, Nextdoor, and **AffordableHousing.com**. |
 | **Tue Dec 29** | Contractors | **Group A:** smoke alarms, window latches, broken bedroom window glass, **$25 mailbox + `7101` numbers**, deadbolts/viewers, utilities & Central A/C/gas heat test, GFCI, deep clean, leaf raking/mowing. |
-| | Leasing Team | Install bilingual `FOR RENT / SE RENTA · $1,295 · $300 OFF` yard sign w/ HAR QR code. Reply to all leads within 15 min. |
+| | Leasing Team | Use bilingual yard sign with $1,295 listed rent and HAR QR code. |
 | **Wed Dec 30** | Contractors | **Group B:** 2 Bed-1 doors + wall patch, collapsed front-left fence panel, rear siding patch/wash, red bath vanity paint + mirror, utility drywall cover, stabilize soft floor spots, daylight LEDs. |
 | | Photographer | Reshoot **20–25 honest bright daylight photos** (replacing the 7 dark HAR photos + water heater closet + `zyne.store`'s AI kitchen!) + 60-sec walkthrough video + floor plan. Upload to HAR. |
 | | Web | Update `priceAmount: 1295`, `promo`, and agent details in `projects/zyne-homepage/src/data/properties.mjs` once HAR is live at $1,295, and push. |
@@ -58,7 +60,7 @@ Updated with **live HAR.com & Rent.com audit and 35+ verified 77088 agent contac
 | **Sun Jan 3** | Shantel / Lucia / Team | **OPEN HOUSE 11:00 am – 2:00 pm.** **Checkpoint 1 at 6:00 pm** (see §4). |
 | **Mon Jan 4** | Shantel / Owner | If Checkpoint 1 triggers: drop to **$1,195 + 2-part deposit** immediately; re-blast all agents & prior leads. Screen & decide on every complete application within **24 hours**. |
 | **Tue Jan 5** | Owner / Agent | **Checkpoint 2 at 6:00 pm:** if still no qualifying app, drop to **$1,150** and phone every warm tour prospect. |
-| **Wed Jan 6** | Shantel | Send **TXR-2001 + TXR-2006 (Lead Paint) + TXR-2015 (Flood Notice) + $300 Credit Addendum** for e-signature; collect good funds. |
+| **Wed Jan 6** | Shantel | Review and send applicable lease and disclosure forms only as authorized. |
 | **Thu Jan 7** | All | Backup applicant fallback if #1 fails to fund within 24 hours. |
 | **Fri Jan 8** | All | **DEADLINE:** Signed lease + good funds in hand! Schedule move-in (<= Feb 1) & schedule **7-day mandatory rekey** (TX Prop. Code §92.156). |
 
@@ -92,7 +94,7 @@ Updated with **live HAR.com & Rent.com audit and 35+ verified 77088 agent contac
 | [open-house-flyer.md](open-house-flyer.md) | Printable 1-page open house flyer, sign-in sheet, and 1947 TX/Federal lease-closing compliance checklist |
 | [tenant-selection-criteria.md](tenant-selection-criteria.md) | Written TX Property Code §92.3515 selection criteria ($50/adult fee) & fair-housing guardrails |
 | [make-ready-checklist.md](make-ready-checklist.md) | Photo-audited Dec 29–30 make-ready checklist (Group A safety/legal + Group B tour killers) |
-| [messages-to-send.md](messages-to-send.md) | Ready-to-send Owner Decision Memo, Shantel Landry Instructions, Contractor RFQ, Agent Bonus Blast, Past-Lead Re-Engagement |
+| [messages-to-send.md](messages-to-send.md) | Ready-to-send Owner Decision Memo, Shantel Landry Instructions, Contractor RFQ, Agent Outreach, Past-Lead Re-Engagement |
 | [lead-tracker.csv](lead-tracker.csv) | **Template only** — copy to a private sheet; never commit real applicant PII to this public repo |
 
 ## 6. Website Changes Live in This Commit (`zyne.store`)

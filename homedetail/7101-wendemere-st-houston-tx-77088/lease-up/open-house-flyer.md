@@ -1,12 +1,14 @@
 # Open House Flyer & Lease-Closing Compliance Checklist
 
+> **Current campaign status (Jan 1, 2027): $1,295/mo confirmed; no move-in concession or agent incentive. Any listed open-house time or separate voucher offer is unconfirmed and requires approval before use. No outreach is authorized by this document.**
+
 Prepared by Marcus Ellery, Leasing Strategy Lead, on Dec 28, 2026.
 
 ---
 
-## Part 1: Printable 1-Page Open House Flyer (Hand Out Sat Jan 2 & Sun Jan 3)
+## Part 1: Printable 1-Page Open House Flyer (Showing dates unconfirmed)
 
-> Print 25–30 copies (or print directly from `https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/` using the **Print** button once the $1,395 price is live). Keep printed copies of [tenant-selection-criteria.md](tenant-selection-criteria.md) clipped behind it!
+> Print 25–30 copies (or print directly from `https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/` using the **Print** button after the current $1,295 price and showing details are verified). Keep printed copies of [tenant-selection-criteria.md](tenant-selection-criteria.md) clipped behind it!
 
 ```
 ========================================================================
@@ -16,7 +18,7 @@ Prepared by Marcus Ellery, Leasing Strategy Lead, on Dec 28, 2026.
 ========================================================================
 
   RENT: $1,295 / MONTH  (Lowest-priced detached 3-bed house in 77088!)
-  JANUARY SPECIAL: $300 OFF YOUR 1ST FULL MONTH (Sign by Jan 8, 2027!)
+LISTED RENT: $1,295/MO — contact listing agent for confirmed showing availability.
 
   3 Bedrooms  |  1 Full Bath  |  1,064 Sq Ft  |  7,250 Sq Ft Lot
 
@@ -69,17 +71,17 @@ Keep a simple clipboard at the front door. Ask **only** these fields:
 
 ## Part 3: Mandatory Texas & Federal Lease-Closing Compliance Checklist (1947 Built Home)
 
-Do **not** let missing legal paperwork stall a Jan 6–8 closing! Prepare every document below with Carissa Weber **before** the Jan 2 open house:
+Do **not** let missing legal paperwork stall a Jan 6–8 closing! Prepare every document below with Shantel Landry before any confirmed showing:
 
 - [ ] **Written Tenant Selection Criteria + Bold Acknowledgment** (Texas Property Code **§92.3515**) — handed/sent *at the exact time* the application is provided, signed by every adult applicant. (Failure requires refunding the $50 application fee if declined!)
 - [ ] **Texas REALTORS® Residential Lease (TXR-2001)** (or broker-approved Texas lease) — completely standard lease, **NO repair-financing addendum**.
 - [ ] **FEDERAL MANDATORY — Lead-Based Paint Disclosure Addendum (TXR-2006) + EPA Pamphlet ("Protect Your Family From Lead in Your Home")** — required by **42 U.S.C. §4852d** for EVERY residential rental built **before 1978** (7101 Wendemere St was built in **1947**!). Must be provided & signed *before* tenant is bound by the lease.
 - [ ] **TEXAS MANDATORY — Landlord's Floodplain and Flood Notice (TXR-2015)** — required by **Texas Property Code §92.0135** before or at lease execution (discloses known 100-year floodplain status and any flooding in the prior 5 years).
-- [ ] **Move-In Special Addendum / Credit Language** — explicitly stating the **$300 one-time credit** applied to the first full month's rent upon lease execution & funding on or before Jan 8, 2027.
+- [ ] Confirm executed lease terms and actual amounts with listing agent.
 - [ ] **Pet Addendum (if applicable)** — $300 refundable pet deposit + $25/mo pet rent (never charge for verified assistance animals under the Fair Housing Act).
 - [ ] **Move-In Condition Inventory Form (TXR-2007)** + timestamped move-in photos (protects both parties and documents any scheduled future owner improvements).
 - [ ] **Security Devices & 7-Day Rekey Compliance** (Texas Property Code **§92.153 & §92.156**) — keyed deadbolt, keyless bolting device, door viewer (unless clear glass), window latches on every exterior window, and **rekey every keyed exterior lock within 7 days of move-in** at landlord's expense.
 - [ ] **Smoke Alarm Compliance** (Texas Property Code **§92.255**) — working smoke detector in every bedroom + hallway, tested at move-in.
 - [ ] **24-Hour Emergency Maintenance Phone & Owner/Manager Disclosure** (Texas Property Code **§92.020 & §92.201**) — clearly written in the lease.
-- [ ] **Good Funds Verification** — collect security deposit + first month's rent (prorated minus $300 special) via cashier's check, money order, or broker-approved electronic portal **before handing over keys**.
+- [ ] **Good Funds Verification** — collect the agreed deposit and first month's rent before key handover.
 - [ ] **FCRA Adverse Action Notice** — if any applicant is declined based on a screening report, the listing office/screening provider must send the mandatory written adverse-action notice.

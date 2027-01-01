@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28",
+  "generated_at": "2027-01-01",
   "property": {
     "address": "7101 Wendemere St, Houston, TX 77088",
     "mls_number": "13949166",
@@ -17,13 +17,14 @@
   },
   "active_campaign": {
     "target_rent_monthly_usd": 1295,
-    "move_in_special_usd": 300,
-    "tenant_agent_bonus_usd": 500,
+    "move_in_special_usd": 0,
+    "tenant_agent_bonus_usd": 0,
     "lease_deadline": "2027-01-08",
-    "open_houses": [
-      "Sat Jan 2, 2027 11:00 AM - 2:00 PM CT",
-      "Sun Jan 3, 2027 11:00 AM - 2:00 PM CT"
-    ]
+    "open_houses": [],
+    "har_price_live_at_target": true,
+    "har_price_verified_at": "2027-01-01T10:49:00-06:00",
+    "open_house_status": "Unconfirmed; draft appointment language must be verified before use.",
+    "voucher_status": "Separate $1,350 draft term held for owner decision; not public $1,295 listing."
   },
   "live_activity_tracker": {
     "single_source_of_truth_file": "homedetail/7101-wendemere-st-houston-tx-77088/lease-up/activity-state.json",
@@ -44,18 +45,17 @@
       "Handed Over / Skip"
     ],
     "realtime_update_protocol": [
-      "Preferred (Real-Time Auto-Sync): GET current activity-state.json + sha from github_api_contents_url, merge updated agent statuses into `agents[id]` and prepend new event objects into `activities[]`, then PUT base64 JSON back with commit message ending in `[skip ci]` so the live Command Center reflects changes within seconds without triggering full site rebuilds.",
-      "Fallback (Zero-Token Mode): If you do not have a GitHub write token, output a single valid JSON block with keys `agents` and `activities` matching activity-state.json so the owner can paste it into the Command Center's 'Import AI Update JSON' modal in one click.",
-      "NEVER write private tenant applicant PII (SSN, DOB, bank info, private personal phone/email) or any API token into activity-state.json."
+      "Use the existing reviewed local Git checkout for authorized actual-status updates; commit scoped files and push only when authorized. Never mark sent on draft/compose.",
+      "Review-only fallback: prepare JSON update for owner review.",
+      "Never publish private applicant data, private contact details, credentials or tokens."
     ]
   },
   "ai_agent_instructions": [
-    "PRE-SEND GATE: Before sending the $1,295/mo + $500 bonus blast to Waves 1-3, confirm with the user that the owner approved the price cut and Shantel Landry updated HAR MLS #13949166 from $1,495/mo to $1,295/mo.",
-    "ONLY email contacts where email_ready === true and do_not_email === false (36 verified direct public emails).",
-    "NEVER guess or fabricate email addresses for contacts where email is empty; flag the 1 remaining active contact (Mayra Castro, w1-7) for SMS/phone or HAR web contact form outreach.",
-    "SKIP Carissa Weber (w0-3, do_not_email: true) — she already handed the listing over to Shantel Landry at the same brokerage.",
-    "TREC COMPLIANCE: Waves 0, 1, and 2 are co-op / same-brokerage outreach (safe while BHGRE Gary Greene exclusive listing is active). Wave 3 emails must ONLY ask for matching tenant prospects under co-op commission (do not solicit a new listing agreement unless BHGRE Gary Greene's exclusive listing is released).",
-    "NEVER mention any future contingent price reductions below $1,295/mo in outbound emails."
+    "HAR MLS #13949166 confirmed at $1,295/mo Jan 1, 2027 10:49 CT. No sends authorized by this update.",
+    "36 email-ready include one sent listing-agent record; 35 queued drafts remain unsent. Email-ready is not opt-in.",
+    "Confirm broker permission, commercial-email compliance, factual claims and appointments before use. Open houses unconfirmed; voucher draft held. No incentives.",
+    "Do not guess email addresses; w1-7 SMS/phone/HAR only after authorization. Skip w0-3, and do not automatically resend w0-1.",
+    "Cooperating tenant-match outreach only; no new listing solicitation or unapproved future pricing."
   ],
   "summary": {
     "total_contacts": 38,
@@ -67,7 +67,11 @@
       "Wave 1": 19,
       "Wave 2": 5,
       "Wave 3": 10
-    }
+    },
+    "queued_unsent_email_count": 35,
+    "previously_sent_email_count": 1,
+    "explicit_opt_in_verified": false,
+    "send_authorized": false
   },
   "agents": [
     {
@@ -86,8 +90,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "URGENT: 7101 Wendemere St (MLS #13949166) — Cut to $1,295, Remarks Update, $500 Bonus & Jan 2-3 Open Houses",
-      "email_body": "Hi Shantel,\n\nFollowing up on 7101 Wendemere St (MLS #13949166). The owner wants a signed TXR-2001 lease + good funds on or before Friday, January 8, 2027, with these updates live immediately:\n\n1. Reduce HAR price to $1,295/mo (#1 lowest detached 3-bed house in 77088) and update Date Available to today.\n2. Replace leftover sales/repair-loan remarks with standard rental copy highlighting Central A/C, fridge & gas stove, 7,250 sqft fenced lot, A-rated Carver HS / B-rated Drew Academy, and $300 off 1st full month if signed by Jan 8.\n3. Add $500 Tenant-Agent Bonus (paid at funding on top of standard co-op) to Agent Remarks and run HAR Reverse Prospecting.\n4. Schedule Open Houses for Sat Jan 2 & Sun Jan 3 (11 am - 2 pm) — Lucia Clark (BHGRE Gary Greene Champions, 832-492-6575) is #1 in 77088 showings if you'd like an internal brokerage co-host.\n\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nUpdated ZYNE Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nPlease confirm once live so we can blast 35+ active 77088 agents!"
+      "email_subject": "Listing follow-up — 7101 Wendemere St, MLS #13949166",
+      "email_body": "Hi Shantel,\n\nThe HAR price of $1,295/mo was confirmed Jan 1. Please confirm any showing arrangements before publication.\n\nHAR: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Existing sent status is historical; revised follow-up preview only. Do not resend automatically."
     },
     {
       "id": "w0-2",
@@ -106,7 +111,8 @@
       "email_ready": true,
       "contact_fallback": "direct_email",
       "email_subject": "Same-Brokerage Open House Co-Host Opportunity in 77088 (7101 Wendemere St — MLS #13949166)",
-      "email_body": "Hi Lucia,\n\nSaw you're #1 on HAR for 77088 showings and with BHGRE Gary Greene right in NW Houston! Our active BHGRE Gary Greene listing at 7101 Wendemere St (MLS #13949166, listed with Shantel Landry at The Woodlands office) is being reduced to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off 1st month + $500 tenant-agent bonus for a lease signed by Fri Jan 8.\n\nWould you be interested in co-hosting the Sat Jan 2 & Sun Jan 3 (11 am - 2 pm) open houses with Shantel (832-309-5129) or bringing any of your active 3-bed 77088 renters?\n\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/"
+      "email_body": "Hi Lucia,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're #1 on HAR for 77088 showings and with BHGRE Gary Greene right in NW Houston! Our active BHGRE Gary Greene listing at 7101 Wendemere St (MLS #13949166, listed with Shantel Landry at The Woodlands office) is being reduced to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed by Fri Jan 8.\n\nWould you be interested in co-hosting the Sat Jan 2 & Sun Jan 3 (11 am - 2 pm) open houses with Shantel (832-309-5129) or bringing any of your active 3-bed 77088 renters?\n\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w0-3",
@@ -125,7 +131,8 @@
       "email_ready": false,
       "contact_fallback": "sms_or_call_and_har_form",
       "email_subject": "",
-      "email_body": ""
+      "email_body": "",
+      "pre_send_hold": "Handed over; no outreach."
     },
     {
       "id": "w1-1",
@@ -139,12 +146,13 @@
       "showings_77088": "189",
       "leased_count": "162",
       "tags": "Spanish / Platinum",
-      "notes": "Highest 77088 showing volume (189) + bilingual Spanish - pitch $500 bonus",
+      "notes": "Highest 77088 showing volume (189) + bilingual Spanish -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Norberto,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Norberto,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-2",
@@ -158,12 +166,13 @@
       "showings_77088": "121",
       "leased_count": "216",
       "tags": "Spanish & English / Platinum TRLP",
-      "notes": "Active 77088 comp (834 Ellington St) + bilingual + 216 leases - pitch $500 bonus",
+      "notes": "Active 77088 comp (834 Ellington St) + bilingual + 216 leases -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Jose,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Jose,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-3",
@@ -177,12 +186,13 @@
       "showings_77088": "183",
       "leased_count": "1123",
       "tags": "Platinum",
-      "notes": "183 showings + 1123 leases - pitch $500 bonus",
+      "notes": "183 showings + 1123 leases -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Jimmy,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Jimmy,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-4",
@@ -196,12 +206,13 @@
       "showings_77088": "177",
       "leased_count": "173",
       "tags": "Platinum",
-      "notes": "177 showings + 173 leases - pitch $500 bonus",
+      "notes": "177 showings + 173 leases -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Vinh,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Vinh,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-5",
@@ -215,12 +226,13 @@
       "showings_77088": "164",
       "leased_count": "86",
       "tags": "Platinum / 4.99 rating",
-      "notes": "164 showings + nearby 77008 office - pitch $500 bonus",
+      "notes": "164 showings + nearby 77008 office -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Trace,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Trace,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-6",
@@ -234,12 +246,13 @@
       "showings_77088": "143",
       "leased_count": "183",
       "tags": "Platinum / 4.98 rating",
-      "notes": "143 showings + 183 leases (alt phone 713-702-2070) - pitch $500 bonus",
+      "notes": "143 showings + 183 leases (alt phone 713-702-2070) -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Aqeel,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Aqeel,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-7",
@@ -257,8 +270,9 @@
       "do_not_email": false,
       "email_ready": false,
       "contact_fallback": "sms_or_call_and_har_form",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Mayra,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "",
+      "email_body": "",
+      "pre_send_hold": "No verified email; SMS/phone/HAR only after authorization."
     },
     {
       "id": "w1-8",
@@ -272,12 +286,13 @@
       "showings_77088": "101",
       "leased_count": "81",
       "tags": "Platinum",
-      "notes": "101 showings + 81 leases - pitch $500 bonus",
+      "notes": "101 showings + 81 leases -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Hongmei,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Hongmei,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-9",
@@ -291,12 +306,13 @@
       "showings_77088": "44",
       "leased_count": "46",
       "tags": "Spanish / Platinum CNE SRS",
-      "notes": "Bilingual Spanish + NW Houston 77040 office - pitch $500 bonus",
+      "notes": "Bilingual Spanish + NW Houston 77040 office -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Frank,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Frank,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-10",
@@ -310,12 +326,13 @@
       "showings_77088": "73",
       "leased_count": "1073",
       "tags": "Platinum / 4.83 rating",
-      "notes": "73 showings + 1073 leases - pitch $500 bonus",
+      "notes": "73 showings + 1073 leases -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Deborah,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Deborah,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-11",
@@ -329,12 +346,13 @@
       "showings_77088": "67",
       "leased_count": "428",
       "tags": "Platinum",
-      "notes": "67 showings + 428 leases - pitch $500 bonus",
+      "notes": "67 showings + 428 leases -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Bruce,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Bruce,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-12",
@@ -348,12 +366,13 @@
       "showings_77088": "61",
       "leased_count": "342",
       "tags": "Platinum",
-      "notes": "61 showings + 342 leases + 41 active rentals - pitch $500 bonus",
+      "notes": "61 showings + 342 leases + 41 active rentals -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Brook,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Brook,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-13",
@@ -367,12 +386,13 @@
       "showings_77088": "58",
       "leased_count": "76",
       "tags": "Active 77088",
-      "notes": "58 showings + 76 leases in 77088 - pitch $500 bonus",
+      "notes": "58 showings + 76 leases in 77088 -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Chalise,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Chalise,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-14",
@@ -386,12 +406,13 @@
       "showings_77088": "49",
       "leased_count": "87",
       "tags": "Active 77088",
-      "notes": "49 showings + 87 leases in 77088 - pitch $500 bonus",
+      "notes": "49 showings + 87 leases in 77088 -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Jamie,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Jamie,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-15",
@@ -405,12 +426,13 @@
       "showings_77088": "45",
       "leased_count": "",
       "tags": "Active 77088",
-      "notes": "45 showings in 77088 - pitch $500 bonus",
+      "notes": "45 showings in 77088 -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Itzel,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Itzel,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-16",
@@ -424,12 +446,13 @@
       "showings_77088": "39",
       "leased_count": "82",
       "tags": "Platinum",
-      "notes": "39 showings + 82 leases (Heights team) - pitch $500 bonus",
+      "notes": "39 showings + 82 leases (Heights team) -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Jose,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Jose,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-17",
@@ -443,12 +466,13 @@
       "showings_77088": "39",
       "leased_count": "93",
       "tags": "Platinum / 4.98 rating",
-      "notes": "39 showings + 93 leases - pitch $500 bonus",
+      "notes": "39 showings + 93 leases -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Kiesha,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Kiesha,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-18",
@@ -462,12 +486,13 @@
       "showings_77088": "38",
       "leased_count": "133",
       "tags": "Active 77088",
-      "notes": "38 showings + 133 leases in 77088 - pitch $500 bonus",
+      "notes": "38 showings + 133 leases in 77088 -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Joshua,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Joshua,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-19",
@@ -481,12 +506,13 @@
       "showings_77088": "35",
       "leased_count": "82",
       "tags": "Active 77088",
-      "notes": "35 showings + 82 leases in 77088 - pitch $500 bonus",
+      "notes": "35 showings + 82 leases in 77088 -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Jason,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Jason,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w1-20",
@@ -500,12 +526,13 @@
       "showings_77088": "",
       "leased_count": "134",
       "tags": "Local Houston",
-      "notes": "26 active rentals + 134 leases - pitch $500 bonus",
+      "notes": "26 active rentals + 134 leases -",
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Andre,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Andre,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w2-1",
@@ -523,8 +550,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Serena,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Serena,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w2-2",
@@ -542,8 +570,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Chet,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Chet,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w2-3",
@@ -561,8 +590,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Tami,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Tami,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w2-4",
@@ -580,8 +610,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Khalimah,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Khalimah,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w2-5",
@@ -599,8 +630,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "$500 BONUS + Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
-      "email_body": "Hi Roland,\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) + $300 off your client's 1st full month AND a $500 TENANT-AGENT BONUS (paid at funding on top of standard co-op commission) for a lease signed & funded by Fri Jan 8, 2027!\n\n- Old repair-loan wording is completely withdrawn (standard TXR-2001 lease)\n- 24-hour approval turnaround; flexible move-in through Feb 1, 2027\n- Pets considered case by case; HHA Housing Choice Vouchers welcome\n- Open House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129)\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?"
+      "email_subject": "Lowest 3-Bed House in 77088 ($1,295/mo) — MLS #13949166",
+      "email_body": "Hi Roland,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nSaw you're very active showing/leasing in 77088! Quick heads-up for any 3-bedroom renter looking under $1,400:\n\n7101 Wendemere St, Houston, TX 77088 (MLS #13949166) — detached 3-bed / 1-bath house (1,064 sqft) on a 7,250 sqft fenced lot, Central A/C, refrigerator & gas stove, A-rated Carver High School, no HOA — just cut to $1,295/mo (#1 lowest detached 3-bed house in 77088) for a lease signed & funded by Fri Jan 8, 2027!\n\nOld repair-loan wording is completely withdrawn (standard TXR-2001 lease).\n24-hour approval turnaround; flexible move-in through Feb 1, 2027.\nPets considered case by case; HHA Housing Choice Vouchers welcome.\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (or private showings daily via listing agent Shantel Landry, 832-309-5129).\n\nOfficial HAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nGot any 3-bed clients looking to tour this week?\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w3-1",
@@ -618,8 +650,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? $500 Co-Op Bonus — MLS #13949166",
-      "email_body": "Hi Dawn,\n\nReaching out on behalf of the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — plus $300 off the tenant's 1st full month AND a $500 Tenant-Agent Bonus (paid at funding on top of standard co-op commission) for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!"
+      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? — MLS #13949166",
+      "email_body": "Hi Dawn,\n\nJeroh's AI assistant here. I am reaching out on behalf of Jeroh, the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w3-2",
@@ -637,8 +670,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? $500 Co-Op Bonus — MLS #13949166",
-      "email_body": "Hi Wojciech,\n\nReaching out on behalf of the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — plus $300 off the tenant's 1st full month AND a $500 Tenant-Agent Bonus (paid at funding on top of standard co-op commission) for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!"
+      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? — MLS #13949166",
+      "email_body": "Hi Wojciech,\n\nJeroh's AI assistant here. I am reaching out on behalf of Jeroh, the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w3-3",
@@ -656,8 +690,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? $500 Co-Op Bonus — MLS #13949166",
-      "email_body": "Hi Joni,\n\nReaching out on behalf of the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — plus $300 off the tenant's 1st full month AND a $500 Tenant-Agent Bonus (paid at funding on top of standard co-op commission) for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!"
+      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? — MLS #13949166",
+      "email_body": "Hi Joni,\n\nJeroh's AI assistant here. I am reaching out on behalf of Jeroh, the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w3-4",
@@ -675,8 +710,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? $500 Co-Op Bonus — MLS #13949166",
-      "email_body": "Hi Kettle,\n\nReaching out on behalf of the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — plus $300 off the tenant's 1st full month AND a $500 Tenant-Agent Bonus (paid at funding on top of standard co-op commission) for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!"
+      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? — MLS #13949166",
+      "email_body": "Hi Kettle & Oak Texas Team,\n\nJeroh's AI assistant here. I am reaching out on behalf of Jeroh, the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w3-5",
@@ -694,8 +730,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? $500 Co-Op Bonus — MLS #13949166",
-      "email_body": "Hi Flat Fee Landlord Team,\n\nReaching out on behalf of the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — plus $300 off the tenant's 1st full month AND a $500 Tenant-Agent Bonus (paid at funding on top of standard co-op commission) for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!"
+      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? — MLS #13949166",
+      "email_body": "Hi Flat Fee Landlord Team,\n\nJeroh's AI assistant here. I am reaching out on behalf of Jeroh, the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w3-6",
@@ -713,8 +750,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? $500 Co-Op Bonus — MLS #13949166",
-      "email_body": "Hi Zain,\n\nReaching out on behalf of the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — plus $300 off the tenant's 1st full month AND a $500 Tenant-Agent Bonus (paid at funding on top of standard co-op commission) for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!"
+      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? — MLS #13949166",
+      "email_body": "Hi Zain,\n\nJeroh's AI assistant here. I am reaching out on behalf of Jeroh, the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w3-7",
@@ -732,8 +770,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? $500 Co-Op Bonus — MLS #13949166",
-      "email_body": "Hi Nola,\n\nReaching out on behalf of the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — plus $300 off the tenant's 1st full month AND a $500 Tenant-Agent Bonus (paid at funding on top of standard co-op commission) for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!"
+      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? — MLS #13949166",
+      "email_body": "Hi Nola,\n\nJeroh's AI assistant here. I am reaching out on behalf of Jeroh, the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w3-8",
@@ -751,8 +790,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? $500 Co-Op Bonus — MLS #13949166",
-      "email_body": "Hi Tyrone,\n\nReaching out on behalf of the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — plus $300 off the tenant's 1st full month AND a $500 Tenant-Agent Bonus (paid at funding on top of standard co-op commission) for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!"
+      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? — MLS #13949166",
+      "email_body": "Hi Tyrone,\n\nJeroh's AI assistant here. I am reaching out on behalf of Jeroh, the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w3-9",
@@ -770,8 +810,9 @@
       "do_not_email": false,
       "email_ready": true,
       "contact_fallback": "direct_email",
-      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? $500 Co-Op Bonus — MLS #13949166",
-      "email_body": "Hi Area,\n\nReaching out on behalf of the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — plus $300 off the tenant's 1st full month AND a $500 Tenant-Agent Bonus (paid at funding on top of standard co-op commission) for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!"
+      "email_subject": "Do you have a 3-Bed 77088 Renter ($1,295/mo or HHA Voucher)? — MLS #13949166",
+      "email_body": "Hi Area Texas Realty Team,\n\nJeroh's AI assistant here. I am reaching out on behalf of Jeroh, the owner of 7101 Wendemere St, Houston, TX 77088 (MLS #13949166, actively listed with Shantel Landry at BHGRE Gary Greene). Do you currently have any pre-screened 3-bedroom cash renters or HHA voucher holders looking in 77088?\n\nWe just priced this detached 3-bed/1-bath house (1,064 sqft, 7,250 sqft fenced lot, Central A/C, fridge & gas stove, A-rated Carver HS, no HOA) at $1,295/mo — the lowest-priced 3-bed detached home in 77088 — for a lease signed by Fri Jan 8, 2027. Standard TXR-2001 lease (old repair-loan wording removed), 24-hour approvals, pets & HHA vouchers welcome.\n\nOpen House: Sat Jan 2 & Sun Jan 3, 11 am - 2 pm (private showings available daily via Shantel Landry, 832-309-5129).\nHAR Listing: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Page: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nLet us know if you have a matching client to send over!\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Open-house times unconfirmed; verify current claims and sending compliance before sending."
     },
     {
       "id": "w3-10",
@@ -790,7 +831,8 @@
       "email_ready": true,
       "contact_fallback": "direct_email",
       "email_subject": "Voucher-Ready 3-Bed Detached House Available in 77088 (HHA Tier D) — 7101 Wendemere St",
-      "email_body": "Hello Housing Navigator Team,\n\nWe have a detached 3-bedroom, 1-bath single-family home (1,064 sqft on a 7,250 sqft fenced lot, Central A/C, gas heat, no HOA, zoned to A-rated Carver HS) immediately available in ZIP 77088 (HHA Tier D) at 7101 Wendemere St, Houston, TX 77088.\n\nWe welcome Housing Choice Vouchers (target $1,350/mo; HHA Tier D 3-bed standard $1,792 gross), process RFTA packets same day, and are completing HQS/NSPIRE safety updates now for a first-try pass.\n\nOfficial HAR Listing (MLS #13949166): https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 / slandryrealty@gmail.com\n\nPlease share with any 3-bedroom voucher holders looking in Northwest Houston!"
+      "email_body": "Hello Housing Navigator Team,\n\nJeroh's AI assistant here. I am reaching out on his behalf.\n\nWe have a detached 3-bedroom, 1-bath single-family home (1,064 sqft on a 7,250 sqft fenced lot, Central A/C, gas heat, no HOA, zoned to A-rated Carver HS) immediately available in ZIP 77088 (HHA Tier D) at 7101 Wendemere St, Houston, TX 77088.\n\nWe welcome Housing Choice Vouchers (target $1,350/mo; HHA Tier D 3-bed standard $1,792 gross), process RFTA packets same day, and are completing HQS/NSPIRE safety updates now for a first-try pass.\n\nOfficial HAR Listing (MLS #13949166): https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299\nProperty Details: https://zyne.store/homedetail/7101-wendemere-st-houston-tx-77088/\n\nPlease share with any 3-bedroom voucher holders looking in Northwest Houston!\n\nListing Agent: Shantel Landry, BHGRE Gary Greene — (832) 309-5129 | shantel.landry@garygreene.com\n\nBest regards,\nLauren Whitaker\nExecutive Operations Coordinator\n\n\nOn behalf of Jeroh (Owner)",
+      "pre_send_hold": "Confirm separate voucher price/terms, housing standard and readiness; verify sending compliance."
     }
   ]
 }

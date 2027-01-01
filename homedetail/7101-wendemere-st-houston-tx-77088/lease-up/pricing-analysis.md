@@ -1,5 +1,7 @@
 # Pricing Analysis & Live 77088 Comps: 7101 Wendemere St, Houston, TX 77088
 
+> **Current campaign status (Jan 1, 2027): $1,295/mo confirmed; no move-in concession or agent incentive. Any listed open-house time or separate voucher offer is unconfirmed and requires approval before use. No outreach is authorized by this document.**
+
 Prepared by: Marcus Ellery, Leasing Strategy Lead
 Updated with **live HAR.com & Rent.com comparables** on Monday, December 28, 2026.
 
@@ -64,21 +66,21 @@ To **win decisively** and close a signed lease by **Fri Jan 8, 2027**, 7101 Wend
 - **Cost of 210 days (~7 months) vacant so far:** **~$13,500–$15,000** gone forever.
 - Cutting **$200/mo** ($1,495 → $1,295) on a 12-month lease reduces annual gross by **$2,400** — which equals just **37 days of vacancy**!
 - Cutting **$300/mo** ($1,495 → $1,195) reduces annual gross by **$3,600** — less than **2 months of winter vacancy**!
-- The **$300 first-month special** costs less than **5 days** of vacancy.
-- The **$500 tenant-agent bonus** costs **8 days** of vacancy — and unlocks 20+ agents actively showing 77088 right now.
+- Additional concessions are not part of the approved offer.
+- Review actual campaign performance and costs with owner.
 
 ---
 
 ## 4. Calibrated 11-Day Price Ladder (Dec 28, 2026 – Jan 8, 2027)
 
-| Step | Trigger Date | Advertised Rent | Move-In Special | Tenant-Agent Bonus | Effective 12-Mo Net/Mo* | Competitive Position in 77088 |
+| Step | Trigger Date | Advertised Rent | Other concessions | Other fees | Effective 12-Mo Net/Mo* | Competitive Position in 77088 |
 |---|---|---:|---|---|---:|---|
 | 0 (Stale) | Jun 1 – Dec 28 | $1,495 | None | Standard | $1,495 | Overpriced vs. $1,350 renovated 3/1 & $1,450 3/2.5; 210 DOM |
-| **1 (LAUNCH)** | **Mon Dec 28 (TODAY)** | **$1,295** | **$300 off 1st full month** (sign by Jan 8) | **+$500** | **~$1,228** | **#1 lowest-priced detached 3-bed house in 77088**; breaks under `$1,300` filter; fires portal Price Reduced alerts |
-| **2 (Checkpoint 1)** | **Mon Jan 4** *(if <1 complete app & <8 tours by Sun Jan 3, 6 pm)* | **$1,195** | $300 off 1st full month + **2-part deposit** | +$500 | ~$1,128 | Beats even 2-bedroom rentals (`978 Ringold` $1,300, `791 Fortune` $1,250) — guaranteed surge of tours |
-| **3 (Checkpoint 2)** | **Tue Jan 5 evening** *(if still no qualifying app)* | **$1,150** | $300 off + 2-part deposit | +$500 | ~$1,083 | Maximum urgency closing floor; direct call-down to every prior lead & Wave 1/2 agent |
+| **1 (CURRENT)** | Jan 1 verified | **$1,295** | None | None | $1,295 | Current confirmed listing |
+| **2 (Review only)** | Owner review | Not approved | — | — | — | No automatic change |
+| **3 (Review only)** | Owner review | Not approved | — | — | — | No automatic change |
 
-*\*Effective 12-mo net/mo = (12 × rent − $300 special − $500 bonus) ÷ 12. Ignores saved vacancy carrying costs (~$1,936/mo), which strongly favor closing fast.*
+*Effective 12-mo net/mo = (12 × rent − actual approved costs) ÷ 12. Excludes vacancy carrying costs.*
 
 **Offer-selection rule:** Choose the qualified applicant with the **highest 12-month net cash flow + earliest rent-start date**, NOT the highest headline rent. A screened tenant paying **$1,250/mo moving in Jan 10** beats a **$1,295/mo tenant moving in Feb 1** by **~$380** in year-1 cash!
 
@@ -101,8 +103,8 @@ To **win decisively** and close a signed lease by **Fri Jan 8, 2027**, 7101 Wend
 | Term | Recommendation |
 |---|---|
 | Launch Rent (Cash) | **$1,295/mo** (undercuts all 77088 3-bed houses) |
-| Move-In Special | **$300 off first full month** if lease signed & deposit funded by **Fri Jan 8, 2027** |
-| Tenant-Agent Bonus | **$500** paid at funding on top of standard co-op (leases signed by Jan 8) |
+| Current listed rent | $1,295 confirmed Jan 1, 2027 |
+| Other offer terms | No additional incentives authorized |
 | Security Deposit | 1 month's rent ($1,295); allow 2 equal installments at Step 2 or for strong applicants |
 | Lease Length | **12 to 18 months**, expiring **May 31 – July 31, 2028** (so next turnover hits peak summer leasing at higher rent!) |
 | Move-In Date | Any day from approval through **Feb 1, 2027** (prorate first partial month; prioritize Jan 10–15 move-ins) |

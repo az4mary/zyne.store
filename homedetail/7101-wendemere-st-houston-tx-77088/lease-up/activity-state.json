@@ -2,10 +2,10 @@
   "schema_version": 1,
   "property_id": "7101-wendemere-st-houston-tx-77088",
   "mls_number": "13949166",
-  "updated_at": "2026-12-29T00:26:26.831Z",
-  "updated_by": "Command Center UI",
+  "updated_at": "2027-01-01T17:14:53Z",
+  "updated_by": "Claudetech",
   "active_rent_tier": 1295,
-  "har_price_live_at_target": false,
+  "har_price_live_at_target": true,
   "agents": {
     "w0-3": {
       "status": "Handed Over / Skip",
@@ -33,9 +33,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-1": {
       "status": "Queued",
@@ -43,9 +43,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-2": {
       "status": "Queued",
@@ -53,9 +53,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-3": {
       "status": "Queued",
@@ -63,9 +63,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-4": {
       "status": "Queued",
@@ -73,9 +73,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-5": {
       "status": "Queued",
@@ -83,9 +83,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-6": {
       "status": "Queued",
@@ -93,9 +93,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-8": {
       "status": "Queued",
@@ -103,9 +103,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-10": {
       "status": "Queued",
@@ -113,9 +113,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-11": {
       "status": "Queued",
@@ -123,9 +123,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-12": {
       "status": "Queued",
@@ -133,9 +133,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-13": {
       "status": "Queued",
@@ -143,9 +143,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-15": {
       "status": "Queued",
@@ -153,9 +153,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-16": {
       "status": "Queued",
@@ -163,9 +163,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-17": {
       "status": "Queued",
@@ -173,9 +173,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-20": {
       "status": "Queued",
@@ -183,9 +183,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w2-1": {
       "status": "Queued",
@@ -193,9 +193,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w2-4": {
       "status": "Queued",
@@ -203,9 +203,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w2-5": {
       "status": "Queued",
@@ -213,9 +213,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w3-2": {
       "status": "Queued",
@@ -223,9 +223,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w3-3": {
       "status": "Queued",
@@ -233,9 +233,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w3-4": {
       "status": "Queued",
@@ -243,9 +243,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w3-7": {
       "status": "Queued",
@@ -253,9 +253,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w3-9": {
       "status": "Queued",
@@ -263,9 +263,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w3-10": {
       "status": "Queued",
@@ -273,9 +273,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T22:49:00Z",
-      "updated_by": "Gemini"
+      "note": "Queued; separate voucher target and sending compliance require review. Unsent.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-9": {
       "status": "Queued",
@@ -283,9 +283,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (email retrieved from public listing, bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T23:51:30Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-14": {
       "status": "Queued",
@@ -293,9 +293,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (email retrieved from public listing, bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T23:51:30Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-18": {
       "status": "Queued",
@@ -303,9 +303,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (email retrieved from public listing, bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T23:51:30Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w1-19": {
       "status": "Queued",
@@ -313,9 +313,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (email retrieved from public listing, bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T23:51:30Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w2-2": {
       "status": "Queued",
@@ -323,9 +323,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (email retrieved from public listing, bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T23:51:30Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w2-3": {
       "status": "Queued",
@@ -333,9 +333,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (email retrieved from public listing, bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T23:51:30Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w3-1": {
       "status": "Queued",
@@ -343,9 +343,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (email retrieved from public listing, bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T23:51:30Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w3-5": {
       "status": "Queued",
@@ -353,9 +353,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (email retrieved from public listing, bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T23:51:30Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w3-6": {
       "status": "Queued",
@@ -363,9 +363,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (email retrieved from public listing, bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T23:51:30Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     },
     "w3-8": {
       "status": "Queued",
@@ -373,9 +373,9 @@
       "last_contact_at": "",
       "next_followup_at": "",
       "error_detail": "",
-      "note": "Draft saved in Gmail (email retrieved from public listing, bonus language removed), awaiting HAR $1,295/mo live update",
-      "updated_at": "2026-12-28T23:51:30Z",
-      "updated_by": "Gemini"
+      "note": "Queued draft, unsent; HAR $1,295 confirmed Jan 1 10:49 CT. Verify appointments and sending compliance.",
+      "updated_at": "2027-01-01T17:14:53Z",
+      "updated_by": "Claudetech"
     }
   },
   "checks": {},
@@ -848,5 +848,16 @@
       "error_detail": "",
       "next_followup_at": "2026-12-28T17:00"
     }
-  ]
+  ],
+  "har_price_verified_at": "2027-01-01T10:49:00-06:00",
+  "har_price_verification": "Owner-confirmed HAR MLS #13949166 at $1,295/mo",
+  "outreach_preflight": {
+    "queued_unsent": 35,
+    "email_ready_total": 36,
+    "sent_total": 1,
+    "open_houses": "Unconfirmed",
+    "voucher": "Separate $1,350 draft target held",
+    "send_authorized": false,
+    "commercial_email_review": "Pending"
+  }
 }

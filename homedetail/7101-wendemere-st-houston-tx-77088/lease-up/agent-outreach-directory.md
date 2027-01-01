@@ -1,11 +1,13 @@
 # Verified Agent & Brokerage Outreach Directory: 7101 Wendemere St (77088)
 
+> **Current campaign status (Jan 1, 2027): $1,295/mo confirmed; no move-in concession or agent incentive. Any listed open-house time or separate voucher offer is unconfirmed and requires approval before use. No outreach is authorized by this document.**
+
 Prepared by: Marcus Ellery, Leasing Strategy Lead
 Verified live on: Monday, December 28, 2026 (sourced directly from HAR.com `zipcode_77088/agents`, active 77088 rental listings on HAR.com, and public Houston leasing brokerage records).
 
 > [!CAUTION]
 > **Texas / TREC Exclusivity Rule:** Live HAR.com shows MLS #13949166 is currently an **Exclusive Right to Sell/Lease** listing under **Shantel Landry (Better Homes and Gardens Real Estate Gary Greene — The Woodlands)**.
-> - **Waves 0, 1, and 2 require ZERO contract changes:** Any licensed Texas agent can legally bring a tenant as a cooperating/tenant's agent and earn co-op commission + our **$500 Tenant-Agent Bonus** while the current listing stays active.
+> - Cooperating tenant-agent outreach only; verify permission and terms with active listing broker.
 > - **Wave 3 (new listing/PM agent):** Only sign a new listing or tenant-placement agreement **after** verifying the BHGRE Gary Greene exclusive listing agreement has expired or been mutually released in writing, so the owner never faces dual-commission liability.
 
 ---
@@ -16,16 +18,16 @@ Verified live on: Monday, December 28, 2026 (sourced directly from HAR.com `zipc
 
 | Agent | Role / Office | Direct Phone | Email / HAR Profile | Why Contact Today |
 |---|---|---|---|---|
-| **Shantel Landry** | **Current Active Listing Agent (MLS #13949166 & `zyne.store`)** · BHGRE Gary Greene — The Woodlands (8665 New Trails Ste 190) | **(832) 309-5129** (Office: `281-367-3531`) | `slandryrealty@gmail.com` · Office: `laura.gee@garygreene.com` · [HAR Profile](https://www.har.com/shantel-landry/agent_SCLandry) (`4.96/5`, 45 surveys) | Must execute the price cut to **$1,295**, delete copy-pasted *"new owner or investors"* sales remarks, add **$500 Tenant-Agent Bonus**, upload new photos, and run HAR Reverse Prospecting today. |
+| **Shantel Landry** | **Current Active Listing Agent (MLS #13949166 & `zyne.store`)** · BHGRE Gary Greene — The Woodlands (8665 New Trails Ste 190) | **(832) 309-5129** (Office: `281-367-3531`) | `slandryrealty@gmail.com` · Office: `laura.gee@garygreene.com` · [HAR Profile](https://www.har.com/shantel-landry/agent_SCLandry) (`4.96/5`, 45 surveys) | Must execute the price cut to **$1,295**, delete copy-pasted *"new owner or investors"* sales remarks upload new photos, and run HAR Reverse Prospecting today. |
 | **Lucia Clark** | **Same Brokerage (BHGRE Gary Greene — Champions, NW Houston 77070)** | **(832) 492-6575** | [HAR Profile](https://www.har.com/lucia-clark/agent_luciac) (Platinum) | **#1 on HAR's 77088 "With Showings" list** (`32 showings`, `131 leased`, much closer in NW Houston 77070 than The Woodlands!). Ask Shantel/Gary Greene if Lucia can co-host the Jan 2–3 open houses or handle fast local tours! |
 | **Rosa Martinez** | **Same Brokerage (BHGRE Gary Greene)** | Via Gary Greene / HAR | Active listing: `978 Ringold St B` ($1,300, 77088) | Actively leasing right next door in 77088 at $1,300 — ask Shantel to connect internally for overflow 3-bed leads! |
 | **Carissa Weber** | Prior Agent — handed over to Shantel Landry (`BHGRE Gary Greene — Sugar Land`) | **(346) 572-8706** / `(346) 592-4718` | [HAR Profile](https://www.har.com/carissa-weber/agent_WEBERC) | Handover to Shantel Landry confirmed; `zyne.store` updated to Shantel Landry. Keep on file only if needing past-lead history from earlier months. |
 
 ---
 
-## Wave 1 — Top 20 Active 77088 Tenant-Rep & Showing Agents (Pitch $500 Bonus TODAY!)
+## Wave 1 — Active 77088 Tenant-Rep & Showing Agents
 
-These 20 licensed agents are **proven to be physically showing homes and closing leases in ZIP 77088 right now**. Text + call them **immediately after HAR updates to $1,295/mo** offering a **$500 Tenant-Agent Bonus** (paid at funding on top of standard co-op) for a lease signed by **Fri Jan 8, 2027**.
+19 email-ready contacts and one SMS/HAR-only contact; review all drafts and obtain authorization before contacting.
 
 *(Starred `★` = Top priority: highest 77088 showing counts and/or bilingual Spanish.)*
 
@@ -58,7 +60,7 @@ These 20 licensed agents are **proven to be physically showing homes and closing
 
 ## Wave 2 — Direct 77088 Comp & Section 8 Overflow Agents (High-Leverage Referral Play!)
 
-Every agent below is **currently fielding inquiries from 3-bedroom 77088 renters right now**. When their listing gets multiple applicants (or gets price-rejected at $1,450–$1,700), they have **ready-to-move 77088 3-bedroom renters** in their inbox. Pitch them our **$1,295 price + $500 co-op bonus** for any overflow or budget-conscious client!
+Ask about matching renter prospects at the confirmed listed $1,295/mo; no new listing solicitation.
 
 | Agent / Brokerage | Active 77088 Comp Listing | Phone / Contact | Why They Have Exact Matching Renters |
 |---|---|---|---|
@@ -101,11 +103,11 @@ Every agent below is **currently fielding inquiries from 3-bedroom 77088 renters
 
 ### Script A — Fast SMS to Wave 1 & Wave 2 Agents (Send to Top 20 in 15 Minutes!)
 
-> Hi [FIRST NAME], saw you're very active showing/leasing in 77088! Quick heads-up: **7101 Wendemere St (MLS #13949166)** — detached 3-bed/1-bath house on a 7,250 sqft fenced lot w/ Central A/C, fridge & gas stove, A-rated Carver HS — just dropped to **$1,295/mo** (lowest 3-bed house in 77088) + **$300 off 1st month** for your client AND a **$500 TENANT-AGENT BONUS** (on top of co-op) for a lease signed by **Fri Jan 8**! Old repair-loan wording is gone; 24-hr approvals; pets & vouchers welcome. Open house Sat 1/2 & Sun 1/3, 11–2. HAR: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299 — got any 3-bed renters looking under $1,400?
+> Hi [FIRST NAME], the listed rent at 7101 Wendemere St (MLS #13949166) is $1,295/mo. Do you have matching 3-bedroom renters? Contact Shantel Landry to confirm showing availability. HAR: https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299
 
 ### Script B — 30-Second Phone Pitch (Wave 1 Top 10)
 
-> "Hi [NAME], I'm reaching out on behalf of the owner of 7101 Wendemere St in 77088 — MLS 13949166. I saw you've closed a ton of showings and leases in 77088. We just dropped the rent to **$1,295 a month** — lowest detached 3-bedroom house in the ZIP — with **$300 off the tenant's first month**, and we're paying a **$500 tenant-agent bonus on top of co-op** for any lease executed by Friday, January 8. Central A/C, fridge and gas range, huge fenced lot, no HOA, 24-hour approvals, vouchers welcome. Do you have any 3-bedroom renters shopping NW Houston this week who'd want a tour?"
+> Hi [NAME], I'm reaching out on behalf of the owner of 7101 Wendemere St, MLS #13949166. Listed rent is $1,295/mo. Do you have a matching renter? Please confirm showings with listing agent Shantel Landry.
 
 ### Script C — Wave 3 Inquiry (Only If Evaluating Replacement / Leasing-Only Agent)
 

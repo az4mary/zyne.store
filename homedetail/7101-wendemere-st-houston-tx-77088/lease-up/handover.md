@@ -1,5 +1,7 @@
 # Live Session Handover & Continuity Record — 7101 Wendemere St Lease-Up
 
+> **Current campaign status (Jan 1, 2027): $1,295/mo confirmed; no move-in concession or agent incentive. Any listed open-house time or separate voucher offer is unconfirmed and requires approval before use. No outreach is authorized by this document.**
+
 - **Owner / Principal:** Architect (Owner)
 - **Active Agent:** Marcus Ellery — Leasing Strategy Lead
 - **Active Conversation ID:** `c17e9701-1191-4578-af37-f97968b68a77`
@@ -39,7 +41,7 @@
 - `agent-outreach-list.json` & `agent-outreach-list.csv` & `agent-outreach-directory.md` — 38 verified 77088 agents/brokerages (Waves 0–3) with **36 verified direct public emails** (2 Wave 0, 19 Wave 1, 5 Wave 2, 10 Wave 3), 1 SMS/HAR-only (Mayra Castro, `w1-7`), wave-tailored email subjects/bodies (zero future step-down leaks), and TREC exclusivity guardrails
 - `pricing-analysis.md` — 17+ live Dec 28 HAR/Rent.com 77088 comps, ~$1,936/mo vacancy cost math, calibrated `$1,295` → `$1,195` (Mon Jan 4) → `$1,150` (Tue Jan 5) ladder, parallel HHA Tier D voucher track (`$1,792` gross standard → `$1,350–$1,450` target)
 - `listing-copy.md` — HAR public/agent remarks, Zillow, English + Spanish Facebook/Craigslist ads, AffordableHousing, Nextdoor, 25-photo shot list
-- `messages-to-send.md` — ready-to-send Owner Decision Memo, Shantel Landry Instructions, Contractor RFQ, Agent Bonus Blast, Past-Lead Re-Engagement
+- `messages-to-send.md` — ready-to-send Owner Decision Memo, Shantel Landry Instructions, Contractor RFQ, Agent Outreach, Past-Lead Re-Engagement
 - `make-ready-checklist.md` — photo-audited Dec 29–30 Group A (legal/safety/mailbox/window) & Group B (2 Bed-1 doors, collapsed fence panel, rear siding, bath vanity, utility drywall, soft floor spots) checklist
 - `distribution-playbook.md`, `lead-scripts.md`, `lead-tracker.csv` (template only — never commit real PII), `tenant-selection-criteria.md` (TX Prop. Code §92.3515, $50/adult), `open-house-flyer.md` (incl. 1947 closing compliance checklist)
 - `flyer-printable.html`, `yard-sign-printable.html`, `har-qr.svg` (ISO 18004 V5-M QR verified `RS_OK=true` → `https://www.har.com/homedetail/7101-wendemere-st-houston-tx-77088/11143299`)
@@ -71,7 +73,7 @@
 
 ## 4. Immediate Next Actions (Goal Tracking to Jan 8, 2027)
 
-1. **Track Shantel Landry reply & HAR MLS `#13949166` update:** Confirm owner approvals (`$1,295/mo` + `$300` special + `$500` tenant-agent bonus + withdraw repair-loan addendum + Dec 29–30 make-ready + fridge/stove confirmation) and wait for HAR to reflect `$1,295/mo`.
+1. **HAR MLS #13949166:** Owner confirmed $1,295/mo Jan 1, 2027 10:49 CT. Review terms and appointment availability before outreach.
 2. **Release queued outreach (`35` Wave 0–3 verified emails + `1` SMS/HAR-only Mayra Castro):** All 35 verified-email agents are already queued (`f0b1759`). Once HAR shows `$1,295/mo`, update `projects/zyne-homepage/src/data/properties.mjs` (`priceAmount: 1295`, `promo` banner), rebuild/validate/push `zyne.store`, release the 35 queued Gmail drafts + Mayra Castro (`w1-7`) SMS/HAR note, and track replies/bounces/tours live via `activity-state.json` (always `git fetch origin` / pull before local pushes so browser sync commits are preserved!).
 3. **Dec 29–30 Make-Ready & Photo Reshoot:** Once repairs complete, remove 2029 dates from `docs/property-management/maintenance/repair-schedule.md` & `projects/zyne-homepage/src/data/repair-schedule-content.js` and swap in real Dec 30 daylight photos (and Shantel's headshot once received).
 4. **Enforce Hard Checkpoints:** Wed Dec 30 (`>=12` leads / `>=4` tours) → **Checkpoint 1 Sun Jan 3 6 pm** (`>=1` app OR `>=8` tours → else `$1,195` Mon Jan 4) → **Checkpoint 2 Tue Jan 5 6 pm** (`>=1` qualified app → else `$1,150`) → **Fri Jan 8 6 pm** (signed `TXR-2001` + `TXR-2006` + `TXR-2015` + good funds).
